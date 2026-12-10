@@ -31,43 +31,58 @@ class AgentCoreRecommendationGraph:
             client = boto3.client("bedrock-agentcore", region_name=region)
         self._client = client
         self._lock = threading.Lock()
-        self._session_id = ""
-        self._session_started = self._last_used = 0.0
+        self._idle: list[tuple[str, float, float]] = []  # (session_id, started, last_used)
 
-    def _session(self) -> str:
-        """Reuse one session (a warm microVM) across calls, rotating before it expires."""
+    def _fresh(self, started: float, last_used: float, now: float) -> bool:
+        return now - last_used <= SESSION_IDLE_ROTATE_SECONDS and now - started <= SESSION_MAX_AGE_SECONDS
+
+    def _acquire(self) -> tuple[str, float]:
+        """Borrow a warm session. AgentCore rejects concurrent calls on one session,
+        so each in-flight call gets its own; idle ones are reused to stay warm."""
         now = time.monotonic()
         with self._lock:
-            if (not self._session_id
-                    or now - self._last_used > SESSION_IDLE_ROTATE_SECONDS
-                    or now - self._session_started > SESSION_MAX_AGE_SECONDS):
-                self._session_id = f"nxt24-session-{uuid4()}"  # AgentCore requires >= 33 chars
-                self._session_started = now
-            self._last_used = now
-            return self._session_id
+            while self._idle:
+                session_id, started, last_used = self._idle.pop()
+                if self._fresh(started, last_used, now):
+                    return session_id, started
+        return f"nxt24-session-{uuid4()}", now  # AgentCore requires >= 33 chars
+
+    def _release(self, session_id: str, started: float) -> None:
+        with self._lock:
+            self._idle.append((session_id, started, time.monotonic()))
 
     def invoke(self, state: dict[str, Any], *_, **__) -> dict[str, Any]:
         from botocore.exceptions import BotoCoreError, ClientError
 
         packet = state["recommendation_input"]
+        payload = json.dumps(packet, ensure_ascii=False).encode("utf-8")
+        session_id, started = self._acquire()
         try:
-            response = self._client.invoke_agent_runtime(
-                agentRuntimeArn=self.runtime_arn,
-                qualifier=self.qualifier,
-                runtimeSessionId=self._session(),
-                contentType="application/json",
-                accept="application/json",
-                payload=json.dumps(packet, ensure_ascii=False).encode("utf-8"),
-            )
-            body = response["response"].read()
-        except ClientError as error:
-            code = error.response.get("Error", {}).get("Code", "")
-            log.warning("AgentCore invocation failed: %s %s", code, error)
-            if code == "ValidationException":
-                raise ValueError(f"AgentCore rejected the packet: {error}") from error
-            raise OSError(f"AgentCore runtime unavailable ({code or 'error'})") from error
-        except BotoCoreError as error:
-            raise OSError(f"AgentCore runtime unavailable: {error}") from error
+            for attempt in range(4):
+                try:
+                    response = self._client.invoke_agent_runtime(
+                        agentRuntimeArn=self.runtime_arn,
+                        qualifier=self.qualifier,
+                        runtimeSessionId=session_id,
+                        contentType="application/json",
+                        accept="application/json",
+                        payload=payload,
+                    )
+                    body = response["response"].read()
+                    break
+                except ClientError as error:
+                    code = error.response.get("Error", {}).get("Code", "")
+                    if code in {"RetryableConflictException", "ThrottlingException"} and attempt < 3:
+                        time.sleep(0.5 * 2 ** attempt)
+                        continue
+                    log.warning("AgentCore invocation failed: %s %s", code, error)
+                    if code == "ValidationException":
+                        raise ValueError(f"AgentCore rejected the packet: {error}") from error
+                    raise OSError(f"AgentCore runtime unavailable ({code or 'error'})") from error
+                except BotoCoreError as error:
+                    raise OSError(f"AgentCore runtime unavailable: {error}") from error
+        finally:
+            self._release(session_id, started)
 
         status = response.get("statusCode", 200)
         decision = json.loads(body)

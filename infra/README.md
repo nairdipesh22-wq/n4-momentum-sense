@@ -140,6 +140,40 @@ The test suite forces `local` mode, so it never calls AWS.
   locally. If AgentCore is throttled or unreachable, the request fails. It
   does not silently fall back to local decisions.
 
+## Reasoning step (AI analyst note)
+
+After the policy engine decides, a second LangGraph node, `explain_recommendation`, asks Claude
+for a short analyst note on each offer. It runs wherever the engine runs, locally or in the
+runtime. The note contains:
+
+- **summary**: about 40 words on what the competitor is offering, to whom, where and when.
+- **reasoning**: about 40 words explaining the engine's decision, naming the rule IDs behind it.
+- **watch_next**: up to three items that would change the decision.
+- **suggested trigger**: for `UNMATCHED` offers only. Claude splits a catalog trigger's
+  `condition_text` into its conditions and marks each one met or not met. The suggestion is kept
+  only if it names a catalog trigger and every condition is met. It is labelled unverified and
+  never feeds the decision.
+
+The note never changes the action, its cost, its rule checks or the review ID. If the model
+fails, times out or refuses, the decision is returned without a note.
+
+| Setting | Where | Default |
+|---|---|---|
+| `reasoning_model_id` | Terraform (`envs/dev`) | `us.anthropic.claude-sonnet-5-5` |
+| `reasoning_effort` | Terraform module | `medium` |
+| `REASONING_MODEL_ID` / `--reasoning on\|off` | local engine | on, Sonnet 5.5 |
+| `NXT24_REASONING_CACHE=off` | local app | cache on |
+| `NXT24_REPLAY_WORKERS` | local app | 8 concurrent offers |
+
+- **Model:** Claude Sonnet 5.5 is the strongest Claude model this AWS account can invoke. Its
+  policy explicitly denies the Opus models. If that changes, set `reasoning_model_id` to
+  `us.anthropic.claude-opus-5-5`. Refusals fall back to Claude Sonnet 5 through the Anthropic
+  SDK's client-side fallback middleware.
+- **Cost and speed:** a full 31-offer replay took about 19 s and cost roughly $0.20 at Sonnet 5.5
+  prices. Notes are cached in the run database by packet, engine and prompt version, so
+  repeating a replay is instant and free. Bump `PROMPT_VERSION` in `reasoning.py` whenever
+  the prompt changes.
+
 ## Test locally before deploying
 
 ```bash

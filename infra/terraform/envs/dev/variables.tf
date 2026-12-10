@@ -21,6 +21,12 @@ variable "bedrock_model_id" {
   default     = null
 }
 
+variable "reasoning_model_id" {
+  description = "Bedrock model / inference profile for the reasoning step. Sonnet 5.5 is the strongest Claude model this account may invoke; set null to disable."
+  type        = string
+  default     = "us.anthropic.claude-sonnet-5-5"
+}
+
 variable "log_level" {
   description = "Container log level."
   type        = string

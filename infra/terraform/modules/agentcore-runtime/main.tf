@@ -2,6 +2,11 @@ locals {
   environment = merge(
     var.environment_variables,
     var.bedrock_model_id == null ? {} : { BEDROCK_MODEL_ID = var.bedrock_model_id },
+    var.reasoning_model_id == null ? {} : {
+      REASONING_MODEL_ID   = var.reasoning_model_id
+      REASONING_EFFORT     = var.reasoning_effort
+      REASONING_AWS_REGION = local.region
+    },
   )
 }
 
