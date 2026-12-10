@@ -1,0 +1,4 @@
+**
+!infra/docker/requirements.txt
+!recommendation/
+recommendation/__pycache__/

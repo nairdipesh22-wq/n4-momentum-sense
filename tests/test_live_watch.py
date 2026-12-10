@@ -1,3 +1,4 @@
+import os
 import json
 import unittest
 import tempfile
@@ -5,6 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
 
 from recommendation.api import create_app
 from recommendation.live_sources import is_promotion, run_live_watch

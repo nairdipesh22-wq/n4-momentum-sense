@@ -18,64 +18,12 @@ from .live_sources import run_live_watch
 from .live_comparison import annotate_live_findings, build_live_comparison
 from .dataset import read_pack
 from .cultural_events import cultural_calendar
-from .workflow import build_recommendation_graph
+from .workflow import configured_recommendation_graph
 from .pipeline import IST, run_replay
 from .insights import configured_focus_selector, ranked_facts, summarize_rank
 from .manual_signals import ManualSignalInput, analyze_manual, list_signals, load_signal, save_signal
 from .reviews import FeedbackInput, ReviewInput, list_history, register_decision, review_tables, with_review
-
-Identifier = Annotated[str, Field(min_length=1, max_length=120, pattern=r"\S")]
-CheckText = Annotated[str, Field(min_length=1, max_length=500, pattern=r"\S")]
-
-
-class RuleCheck(BaseModel):
-    rule_id: Identifier
-    reason: CheckText
-
-
-class Candidate(BaseModel):
-    candidate_id: Identifier
-    action_id: Identifier
-    role: Literal["default", "alternative", "monitor"]
-    status: Literal["allowed", "blocked", "needs_data"]
-    total_cost_inr: Annotated[int, Field(strict=True, ge=0)]
-    summary: Annotated[str, Field(max_length=1000)] = ""
-    checks: list[RuleCheck] = Field(default_factory=list, max_length=40)
-    required_approver: str | None = None
-    next_review_at: str | None = None
-
-
-class RecommendationInput(BaseModel):
-    event_id: Identifier
-    trigger_id: Identifier
-    signal_summary: Annotated[str, Field(max_length=2000)] = ""
-    evidence_ids: list[Identifier] = Field(default_factory=list, max_length=40)
-    candidates: list[Candidate] = Field(min_length=1, max_length=20)
-
-
-class RejectedCandidate(BaseModel):
-    candidate_id: Identifier
-    action_id: Identifier
-    status: Literal["blocked", "needs_data"]
-    checks: list[RuleCheck]
-
-
-class RecommendationOutput(BaseModel):
-    event_id: Identifier
-    trigger_id: Identifier
-    candidate_id: Identifier
-    action_id: Identifier
-    status: Literal["monitor", "recommend"]
-    approval_status: Literal["not_required", "pending"]
-    required_approver: str | None
-    total_cost_inr: int
-    evidence_ids: list[Identifier]
-    checks: list[RuleCheck]
-    rejected_candidates: list[RejectedCandidate]
-    next_review_at: str | None
-    justification: str
-    selection_mode: Literal["rules", "ai", "fallback"]
-    review_id: str | None = None
+from .schemas import RecommendationInput, RecommendationOutput  # noqa: F401 (re-exported)
 
 
 class ReplayInput(BaseModel):
@@ -84,7 +32,7 @@ class ReplayInput(BaseModel):
 
 
 def create_app(selector: Selector | None = None, insight_selector=None) -> FastAPI:
-    workflow = build_recommendation_graph(selector)
+    workflow = configured_recommendation_graph(selector)
     insight_selector = insight_selector or configured_focus_selector()
     app = FastAPI(title="NXT24 Recommendation", version="1.0.0")
     origins = [

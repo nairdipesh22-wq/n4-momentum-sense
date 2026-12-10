@@ -6,6 +6,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
+
 from recommendation.api import create_app
 from recommendation.insights import ranked_facts, summarize_rank
 

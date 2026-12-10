@@ -65,6 +65,23 @@ python3 -m pip install -r requirements.txt httpx
 python3 -m unittest discover -s tests -v
 ```
 
+## Run the dashboard
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m recommendation.serve                # decisions on Bedrock AgentCore (default)
+python3 -m recommendation.serve --engine local # decisions in-process
+```
+
+Open http://127.0.0.1:8088/dashboard. AgentCore mode uses your AWS
+credentials. See [infra/README.md](infra/README.md#run-the-dashboard-against-the-deployed-runtime).
+
+## Deploy to Bedrock AgentCore Runtime
+
+The recommendation stage can run as a managed agent on Amazon Bedrock AgentCore
+Runtime. See [infra/README.md](infra/README.md) for the Terraform module, ARM64
+image and the `infra/scripts/deploy.sh` workflow.
+
 ## Workbook replay and presentation dashboard
 
 The dashboard uses the challenge data and runs ingestion, text extraction,

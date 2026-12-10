@@ -1,6 +1,9 @@
+import os
 import unittest
 from pathlib import Path
 from datetime import date
+
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
 
 from recommendation.pipeline import offer_window
 

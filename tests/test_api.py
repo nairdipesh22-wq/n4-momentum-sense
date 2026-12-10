@@ -1,8 +1,11 @@
+import os
 import json
 import unittest
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
 
 from recommendation.api import app, create_app
 

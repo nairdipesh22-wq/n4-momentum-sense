@@ -6,6 +6,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
+
 from recommendation.api import create_app
 
 DATASET = Path(os.getenv("NXT24_DATASET_DIR", Path.home() / "Downloads" / "OneDrive_1_12-10-2026"))

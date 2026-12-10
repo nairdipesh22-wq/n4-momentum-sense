@@ -13,7 +13,7 @@ from .dataset import read_pack
 from .trigger_mapping import (
     apply_trigger_mapping, configured_mapping_path, read_trigger_mapping, resolve_mapped_trigger,
 )
-from .workflow import build_recommendation_graph
+from .workflow import configured_recommendation_graph
 from .insights import signal_summary
 from .reviews import register_decision, review_tables
 from .playbook import action_item, estimate, resolve_playbook
@@ -216,7 +216,7 @@ def run_replay(root: Path, database: Path, as_of: datetime, audience: int, selec
             }
             stage("trigger_mapping_validated", mapped=mapping_report["mapped"],
                   no_trigger=mapping_report["no_trigger"], issues=len(issues))
-        graph = build_recommendation_graph(selector)
+        graph = configured_recommendation_graph(selector)
         events = []
         for (brand, offer_id), observations in groups.items():
             visible = [row for row in observations if datetime.fromisoformat(row["received_at"]) <= as_of]

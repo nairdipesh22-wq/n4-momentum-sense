@@ -1,8 +1,11 @@
+import os
 import json
 import unittest
 from pathlib import Path
 
 from langgraph.graph import END, START, StateGraph
+
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
 
 from recommendation.model import build_model_selector
 from recommendation.workflow import RecommendationState, build_recommendation_graph

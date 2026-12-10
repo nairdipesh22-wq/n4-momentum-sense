@@ -6,6 +6,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
+
 from recommendation.api import create_app
 from recommendation.cultural_events import associated_findings
 

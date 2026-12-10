@@ -1,0 +1,9 @@
+region      = "us-east-1"
+environment = "dev"
+
+# Leave unset for deterministic selection, or set a Bedrock model/inference
+# profile your account has access to, e.g. a Claude cross-region profile ID.
+# List IDs with: aws bedrock list-inference-profiles --query "inferenceProfileSummaries[].inferenceProfileId"
+# bedrock_model_id = "<inference-profile-id>"
+
+# image_tag is supplied by infra/scripts/deploy.sh
