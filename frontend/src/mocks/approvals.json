@@ -1,0 +1,316 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "1.7 Org_Approvals"
+    ]
+  },
+  "teams": [
+    {
+      "id": "TEAM-01",
+      "team": "Loyalty Marketing",
+      "roleOrApprover": "Loyalty Marketing Manager (approves plays under Rs 5,00,000)",
+      "responsibility": "Owns program mechanics, offers and reactive plays",
+      "size": "6 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 2,
+        "id": "Loyalty Marketing"
+      }
+    },
+    {
+      "id": "TEAM-02",
+      "team": "Marketing leadership",
+      "roleOrApprover": "Director of Marketing (approves Rs 5,00,000 to Rs 25,00,000)",
+      "responsibility": "Owns the annual plan and budget",
+      "size": "1 director",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 3,
+        "id": "Marketing leadership"
+      }
+    },
+    {
+      "id": "TEAM-03",
+      "team": "Executive",
+      "roleOrApprover": "VP Marketing plus Finance (approves over Rs 25,00,000)",
+      "responsibility": "Final approval for large spend and pricing communications",
+      "size": "VP, FP&A partner",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 4,
+        "id": "Executive"
+      }
+    },
+    {
+      "id": "TEAM-04",
+      "team": "Campaign Operations",
+      "roleOrApprover": "Campaign Ops lead",
+      "responsibility": "Builds and schedules sends; maintains the send calendar; DLT and WhatsApp template registry",
+      "size": "7 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 5,
+        "id": "Campaign Operations"
+      }
+    },
+    {
+      "id": "TEAM-05",
+      "team": "CRM and Data",
+      "roleOrApprover": "Head of CRM",
+      "responsibility": "Segments, holdouts, measurement, member data, consent records",
+      "size": "9 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 6,
+        "id": "CRM and Data"
+      }
+    },
+    {
+      "id": "TEAM-06",
+      "team": "Insights and Competitive Intelligence",
+      "roleOrApprover": "Insights lead",
+      "responsibility": "Monitors competitors, runs seed phones and mailboxes, social listening",
+      "size": "5 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 7,
+        "id": "Insights and Competitive Intelligence"
+      }
+    },
+    {
+      "id": "TEAM-07",
+      "team": "Social and Content",
+      "roleOrApprover": "Social lead",
+      "responsibility": "Owns brand social accounts and creator partnerships",
+      "size": "8 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 8,
+        "id": "Social and Content"
+      }
+    },
+    {
+      "id": "TEAM-08",
+      "team": "Brand and Creative",
+      "roleOrApprover": "Creative director",
+      "responsibility": "Copy, design, regional language adaptation, cultural review (5 working days for festival content)",
+      "size": "10 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 9,
+        "id": "Brand and Creative"
+      }
+    },
+    {
+      "id": "TEAM-09",
+      "team": "Legal and Compliance",
+      "roleOrApprover": "Marketing counsel",
+      "responsibility": "Terms, points match, TRAI DLT, DPDP consent, ASCI (72 hours for points match terms)",
+      "size": "3 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 10,
+        "id": "Legal and Compliance"
+      }
+    },
+    {
+      "id": "TEAM-10",
+      "team": "Finance",
+      "roleOrApprover": "Pricing and FP&A",
+      "responsibility": "Owns pricing, program liability and budget",
+      "size": "3 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 11,
+        "id": "Finance"
+      }
+    },
+    {
+      "id": "TEAM-11",
+      "team": "Operations",
+      "roleOrApprover": "Regional ops heads (North, South, East, West)",
+      "responsibility": "Store hours, supply, service notices",
+      "size": "per region",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 12,
+        "id": "Operations"
+      }
+    },
+    {
+      "id": "TEAM-12",
+      "team": "Customer Care",
+      "roleOrApprover": "Care lead",
+      "responsibility": "Support tickets, WhatsApp care, escalations, goodwill (CX approves up to 300 points per member)",
+      "size": "60 agents",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 13,
+        "id": "Customer Care"
+      }
+    },
+    {
+      "id": "TEAM-13",
+      "team": "Brand Protection and Comms",
+      "roleOrApprover": "Comms lead",
+      "responsibility": "Misinformation, fraud, crises",
+      "size": "3 people",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 14,
+        "id": "Brand Protection and Comms"
+      }
+    }
+  ],
+  "approvalMatrix": [
+    {
+      "id": "APR-01",
+      "kind": "spend_tier",
+      "decision": "Under Rs 5,00,000",
+      "approver": "Loyalty Marketing Manager",
+      "turnaround": "Within 4 business hours for P1 signals",
+      "minInr": 0,
+      "maxInr": 500000,
+      "boundaryNote": "Source wording: \"Under\" / \"Over\" / \"X to Y\". Edge handling at exact boundaries is not stated; confirm.",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 17,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-02",
+      "kind": "spend_tier",
+      "decision": "Rs 5,00,000 to Rs 25,00,000",
+      "approver": "Director of Marketing",
+      "turnaround": "Within 1 business day",
+      "minInr": 500000,
+      "maxInr": 2500000,
+      "boundaryNote": "Source wording: \"Under\" / \"Over\" / \"X to Y\". Edge handling at exact boundaries is not stated; confirm.",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 18,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-03",
+      "kind": "spend_tier",
+      "decision": "Over Rs 25,00,000",
+      "approver": "VP Marketing and Finance",
+      "turnaround": "Within 2 business days",
+      "minInr": 2500000,
+      "maxInr": null,
+      "boundaryNote": "Source wording: \"Under\" / \"Over\" / \"X to Y\". Edge handling at exact boundaries is not stated; confirm.",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 19,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-04",
+      "kind": "special",
+      "decision": "Points match terms",
+      "approver": "Legal (72 hours)",
+      "turnaround": "Required before any points match launch",
+      "minInr": null,
+      "maxInr": null,
+      "boundaryNote": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 20,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-05",
+      "kind": "special",
+      "decision": "Festival and cultural moments",
+      "approver": "Brand and Inclusion review (5 working days)",
+      "turnaround": "Required for Lohri, Pongal, Sankranti, Christmas, Diwali, Eid, Holi",
+      "minInr": null,
+      "maxInr": null,
+      "boundaryNote": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 21,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-06",
+      "kind": "special",
+      "decision": "Price communications",
+      "approver": "Finance",
+      "turnaround": "No price claims without Finance sign-off",
+      "minInr": null,
+      "maxInr": null,
+      "boundaryNote": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 22,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-07",
+      "kind": "special",
+      "decision": "Operational notices",
+      "approver": "Operations",
+      "turnaround": "Required for any service notice",
+      "minInr": null,
+      "maxInr": null,
+      "boundaryNote": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 23,
+        "id": null
+      }
+    },
+    {
+      "id": "APR-08",
+      "kind": "special",
+      "decision": "WhatsApp and SMS templates",
+      "approver": "Compliance and Campaign Ops",
+      "turnaround": "DLT registration (SMS) and template approval (WhatsApp) before any send",
+      "minInr": null,
+      "maxInr": null,
+      "boundaryNote": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.7 Org_Approvals",
+        "row": 24,
+        "id": null
+      }
+    }
+  ],
+  "note": "Source sheet holds two tables; split at the \"Approval matrix\" row. In the matrix rows the source columns map as: team col = decision, role_or_approver col = approver, responsibility col = turnaround. Team and matrix ids are generated."
+}

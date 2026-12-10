@@ -1,0 +1,2626 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "Offers are DERIVED by grouping messages on offer_id. Every message remains in signals.json and is listed in `evidence`.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "Emails",
+      "SMS",
+      "WhatsApp"
+    ]
+  },
+  "offers": [
+    {
+      "id": "CC01",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "summary": "2X Beans, app payment",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-19",
+        "to": "2026-12-20",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "whatsapp",
+        "sms"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "EML-010",
+          "channel": "email",
+          "receivedAt": "2026-12-08T07:27:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-007",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-08T11:34:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-007",
+          "channel": "sms",
+          "receivedAt": "2026-12-08T12:26:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-010"
+        ],
+        "sms": [
+          "SMS-007"
+        ],
+        "whatsapp": [
+          "WAM-007"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-08T07:27:00+05:30",
+      "lastSeenAt": "2026-12-08T12:26:00+05:30",
+      "posterId": "PST-05",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CC01"
+      }
+    },
+    {
+      "id": "CC02",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "summary": "Rs 2,000 e-gift card, 250 bonus Beans, limit 2",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": "2026-12-24",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-006",
+          "channel": "email",
+          "receivedAt": "2026-12-06T10:32:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-003",
+          "channel": "sms",
+          "receivedAt": "2026-12-06T11:31:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-006"
+        ],
+        "sms": [
+          "SMS-003"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-06T10:32:00+05:30",
+      "lastSeenAt": "2026-12-06T11:31:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CC02"
+      }
+    },
+    {
+      "id": "CC03",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "summary": "3X Beans, app payment, max 300",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "recurrence": null,
+        "timeOfDayNote": "6pm to midnight",
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "whatsapp",
+        "sms",
+        "email"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "WAM-010",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-09T10:35:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-015",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T11:07:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "EML-029",
+          "channel": "email",
+          "receivedAt": "2026-12-09T11:56:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-029"
+        ],
+        "sms": [
+          "SMS-015"
+        ],
+        "whatsapp": [
+          "WAM-010"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T10:35:00+05:30",
+      "lastSeenAt": "2026-12-09T11:56:00+05:30",
+      "posterId": "PST-06",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CC03"
+      }
+    },
+    {
+      "id": "CC04",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "summary": "Republic Day combo Rs 199",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-01-25",
+        "to": "2027-01-26",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-026",
+          "channel": "email",
+          "receivedAt": "2026-12-09T10:56:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-016",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T11:34:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-026"
+        ],
+        "sms": [
+          "SMS-016"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T10:56:00+05:30",
+      "lastSeenAt": "2026-12-09T11:34:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CC04"
+      }
+    },
+    {
+      "id": "CC05",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "summary": "Couple combo Rs 499 + 2X Beans for two",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-02-13",
+        "to": "2027-02-14",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-025",
+          "channel": "email",
+          "receivedAt": "2026-12-09T10:45:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-025"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-09T10:45:00+05:30",
+      "lastSeenAt": "2026-12-09T10:45:00+05:30",
+      "posterId": "PST-07",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CC05"
+      }
+    },
+    {
+      "id": "CH01",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "summary": "Buy 2 chai get 1 free (app)",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms",
+        "whatsapp"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "EML-011",
+          "channel": "email",
+          "receivedAt": "2026-12-08T08:47:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-006",
+          "channel": "sms",
+          "receivedAt": "2026-12-08T10:06:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-008",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-08T11:55:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-011"
+        ],
+        "sms": [
+          "SMS-006"
+        ],
+        "whatsapp": [
+          "WAM-008"
+        ]
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-08T08:47:00+05:30",
+      "lastSeenAt": "2026-12-08T11:55:00+05:30",
+      "posterId": "PST-10",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CH01"
+      }
+    },
+    {
+      "id": "CH02",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "summary": "Winter chai hamper Rs 999",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": null,
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "whatsapp"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-004",
+          "channel": "email",
+          "receivedAt": "2026-12-05T10:09:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-002",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-05T10:23:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-004"
+        ],
+        "sms": [],
+        "whatsapp": [
+          "WAM-002"
+        ]
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-05T10:09:00+05:30",
+      "lastSeenAt": "2026-12-05T10:23:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CH02"
+      }
+    },
+    {
+      "id": "CH03",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "summary": "NYE party combo for 4, Rs 699",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "sms",
+        "email"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "SMS-011",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T09:06:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "EML-028",
+          "channel": "email",
+          "receivedAt": "2026-12-09T11:34:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-028"
+        ],
+        "sms": [
+          "SMS-011"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-09T09:06:00+05:30",
+      "lastSeenAt": "2026-12-09T11:34:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CH03"
+      }
+    },
+    {
+      "id": "CH04",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "summary": "Lohri chai + gajak Rs 199",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-01-13",
+        "to": "2027-01-13",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms",
+        "whatsapp"
+      ],
+      "messageCount": 4,
+      "evidence": [
+        {
+          "signalId": "EML-016",
+          "channel": "email",
+          "receivedAt": "2026-12-09T07:39:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-013",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T10:46:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-022",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T13:07:00+05:30",
+          "language": "Hindi",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-013",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-09T14:37:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-016"
+        ],
+        "sms": [
+          "SMS-013",
+          "SMS-022"
+        ],
+        "whatsapp": [
+          "WAM-013"
+        ]
+      },
+      "languages": [
+        "Hinglish",
+        "Hindi"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR"
+      ],
+      "observedRegionIds": [
+        "N"
+      ],
+      "firstSeenAt": "2026-12-09T07:39:00+05:30",
+      "lastSeenAt": "2026-12-09T14:37:00+05:30",
+      "posterId": "PST-11",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CH04"
+      }
+    },
+    {
+      "id": "CH05",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "summary": "Republic Day flat 15% off app orders above Rs 399",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-01-25",
+        "to": "2027-01-26",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-018",
+          "channel": "email",
+          "receivedAt": "2026-12-09T08:15:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-010",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T08:32:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-018"
+        ],
+        "sms": [
+          "SMS-010"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-09T08:15:00+05:30",
+      "lastSeenAt": "2026-12-09T08:32:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CH05"
+      }
+    },
+    {
+      "id": "CS01",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "summary": "Kulhad chai + snack Rs 99, weekdays",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-07",
+        "to": "2027-01-31",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-005",
+          "channel": "email",
+          "receivedAt": "2026-12-06T08:00:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-001",
+          "channel": "sms",
+          "receivedAt": "2026-12-06T10:16:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-005"
+        ],
+        "sms": [
+          "SMS-001"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-06T08:00:00+05:30",
+      "lastSeenAt": "2026-12-06T10:16:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CS01"
+      }
+    },
+    {
+      "id": "CS02",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "summary": "Party pack 10 kulhad chai Rs 499",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-21",
+        "to": "2026-12-25",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "sms",
+        "email",
+        "whatsapp"
+      ],
+      "messageCount": 4,
+      "evidence": [
+        {
+          "signalId": "SMS-005",
+          "channel": "sms",
+          "receivedAt": "2026-12-08T09:01:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "EML-012",
+          "channel": "email",
+          "receivedAt": "2026-12-08T10:37:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-006",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-08T11:12:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-023",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T15:38:00+05:30",
+          "language": "Hindi",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-012"
+        ],
+        "sms": [
+          "SMS-005",
+          "SMS-023"
+        ],
+        "whatsapp": [
+          "WAM-006"
+        ]
+      },
+      "languages": [
+        "Hinglish",
+        "Hindi"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-08T09:01:00+05:30",
+      "lastSeenAt": "2026-12-09T15:38:00+05:30",
+      "posterId": "PST-12",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CS02"
+      }
+    },
+    {
+      "id": "CS03",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "summary": "Lohri bonfire combo Rs 299",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-01-13",
+        "to": "2027-01-13",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-020",
+          "channel": "email",
+          "receivedAt": "2026-12-09T08:50:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-017",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T12:02:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-020"
+        ],
+        "sms": [
+          "SMS-017"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR"
+      ],
+      "observedRegionIds": [
+        "N"
+      ],
+      "firstSeenAt": "2026-12-09T08:50:00+05:30",
+      "lastSeenAt": "2026-12-09T12:02:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CS03"
+      }
+    },
+    {
+      "id": "CS04",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "summary": "Free snack with 2 kulhad chai",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "sms"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "SMS-012",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T10:38:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [],
+        "sms": [
+          "SMS-012"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T10:38:00+05:30",
+      "lastSeenAt": "2026-12-09T10:38:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CS04"
+      }
+    },
+    {
+      "id": "CS05",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "summary": "Chai for two Rs 149",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-02-13",
+        "to": "2027-02-14",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-027",
+          "channel": "email",
+          "receivedAt": "2026-12-09T11:19:00+05:30",
+          "language": "Hinglish",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-027"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "Hinglish"
+      ],
+      "observedMetroIds": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T11:19:00+05:30",
+      "lastSeenAt": "2026-12-09T11:19:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "CS05"
+      }
+    },
+    {
+      "id": "SB01",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "2X Stars, app payment",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "whatsapp",
+        "sms"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "EML-009",
+          "channel": "email",
+          "receivedAt": "2026-12-08T07:20:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-005",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-08T09:27:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-008",
+          "channel": "sms",
+          "receivedAt": "2026-12-08T12:39:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-009"
+        ],
+        "sms": [
+          "SMS-008"
+        ],
+        "whatsapp": [
+          "WAM-005"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-08T07:20:00+05:30",
+      "lastSeenAt": "2026-12-08T12:39:00+05:30",
+      "posterId": "PST-01",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB01"
+      }
+    },
+    {
+      "id": "SB02",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "Bonus 100 Stars on Rs 2,000+ e-gift cards, limit 2",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-14",
+        "to": "2026-12-23",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "sms",
+        "email",
+        "whatsapp"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "SMS-004",
+          "channel": "sms",
+          "receivedAt": "2026-12-07T11:38:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "EML-008",
+          "channel": "email",
+          "receivedAt": "2026-12-07T11:53:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-004",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-07T12:42:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-008"
+        ],
+        "sms": [
+          "SMS-004"
+        ],
+        "whatsapp": [
+          "WAM-004"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-07T11:38:00+05:30",
+      "lastSeenAt": "2026-12-07T12:42:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB02"
+      }
+    },
+    {
+      "id": "SB03",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "Festive menu",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": "2027-01-05",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-002",
+          "channel": "email",
+          "receivedAt": "2026-12-03T11:05:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-002"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-03T11:05:00+05:30",
+      "lastSeenAt": "2026-12-03T11:05:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB03"
+      }
+    },
+    {
+      "id": "SB04",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "Streak: 5 visits for 150 bonus Stars (opt-in, min Rs 150)",
+      "isTeaser": false,
+      "validity": {
+        "from": "2027-01-04",
+        "to": "2027-01-17",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms",
+        "whatsapp"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "EML-017",
+          "channel": "email",
+          "receivedAt": "2026-12-09T07:52:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-021",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T12:59:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-014",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-09T14:45:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-017"
+        ],
+        "sms": [
+          "SMS-021"
+        ],
+        "whatsapp": [
+          "WAM-014"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T07:52:00+05:30",
+      "lastSeenAt": "2026-12-09T14:45:00+05:30",
+      "posterId": "PST-02",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB04"
+      }
+    },
+    {
+      "id": "SB05",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "Double Stars Day",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-01-26",
+        "to": "2027-01-26",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-022",
+          "channel": "email",
+          "receivedAt": "2026-12-09T09:59:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-018",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T12:13:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-022"
+        ],
+        "sms": [
+          "SMS-018"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "S",
+        "W",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T09:59:00+05:30",
+      "lastSeenAt": "2026-12-09T12:13:00+05:30",
+      "posterId": "PST-03",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB05"
+      }
+    },
+    {
+      "id": "SB06",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "2X Stars for two",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-02-13",
+        "to": "2027-02-14",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-015",
+          "channel": "email",
+          "receivedAt": "2026-12-09T07:35:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-015"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T07:35:00+05:30",
+      "lastSeenAt": "2026-12-09T07:35:00+05:30",
+      "posterId": "PST-04",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB06"
+      }
+    },
+    {
+      "id": "SB07",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "summary": "Complimentary customisations every Monday",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": null,
+        "recurrence": "recurring (Mondays)",
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-007",
+          "channel": "email",
+          "receivedAt": "2026-12-07T09:23:00+05:30",
+          "language": "English",
+          "provenance": "REAL"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-007"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "S",
+        "W",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-07T09:23:00+05:30",
+      "lastSeenAt": "2026-12-07T09:23:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "REAL"
+      ],
+      "dataClass": "mixed_contains_real",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "SB07"
+      }
+    },
+    {
+      "id": "TW01",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "summary": "Winter menu",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": null,
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-001",
+          "channel": "email",
+          "receivedAt": "2026-12-03T10:12:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-001"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-03T10:12:00+05:30",
+      "lastSeenAt": "2026-12-03T10:12:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "TW01"
+      }
+    },
+    {
+      "id": "TW02",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "summary": "Christmas Gift Box Rs 1,499",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": "2026-12-24",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "whatsapp"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-003",
+          "channel": "email",
+          "receivedAt": "2026-12-04T11:29:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-001",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-04T14:20:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-003"
+        ],
+        "sms": [],
+        "whatsapp": [
+          "WAM-001"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-04T11:29:00+05:30",
+      "lastSeenAt": "2026-12-04T14:20:00+05:30",
+      "posterId": "PST-08",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "TW02"
+      }
+    },
+    {
+      "id": "TW03",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "summary": "Rs 100 off app orders above Rs 499",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "whatsapp",
+        "email",
+        "sms"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "WAM-009",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-09T09:14:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "EML-024",
+          "channel": "email",
+          "receivedAt": "2026-12-09T10:32:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-020",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T12:43:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-024"
+        ],
+        "sms": [
+          "SMS-020"
+        ],
+        "whatsapp": [
+          "WAM-009"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T09:14:00+05:30",
+      "lastSeenAt": "2026-12-09T12:43:00+05:30",
+      "posterId": "PST-09",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "TW03"
+      }
+    },
+    {
+      "id": "TW04",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "summary": "Open to 1am, free cookie with 2 drinks",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "EML-021",
+          "channel": "email",
+          "receivedAt": "2026-12-09T09:29:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-019",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T12:18:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-021"
+        ],
+        "sms": [
+          "SMS-019"
+        ],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-09T09:29:00+05:30",
+      "lastSeenAt": "2026-12-09T12:18:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "TW04"
+      }
+    },
+    {
+      "id": "TW05",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "summary": "Valentine's drinks from Rs 305",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-02-12",
+        "to": null,
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-019",
+          "channel": "email",
+          "receivedAt": "2026-12-09T08:27:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-019"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T08:27:00+05:30",
+      "lastSeenAt": "2026-12-09T08:27:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "TW05"
+      }
+    },
+    {
+      "id": "ZC01",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "summary": "Free delivery for Zepto Pass, orders above Rs 149",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms",
+        "whatsapp"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "EML-013",
+          "channel": "email",
+          "receivedAt": "2026-12-09T07:06:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-014",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T10:52:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-012",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-09T11:52:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-013"
+        ],
+        "sms": [
+          "SMS-014"
+        ],
+        "whatsapp": [
+          "WAM-012"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T07:06:00+05:30",
+      "lastSeenAt": "2026-12-09T11:52:00+05:30",
+      "posterId": "PST-13",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "ZC01"
+      }
+    },
+    {
+      "id": "ZC03",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "summary": "No surge fee, open to 1am",
+      "isTeaser": false,
+      "validity": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "recurrence": null,
+        "timeOfDayNote": "8pm to midnight",
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email",
+        "sms",
+        "whatsapp"
+      ],
+      "messageCount": 3,
+      "evidence": [
+        {
+          "signalId": "EML-014",
+          "channel": "email",
+          "receivedAt": "2026-12-09T07:32:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "SMS-009",
+          "channel": "sms",
+          "receivedAt": "2026-12-09T08:19:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-011",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-09T11:34:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-014"
+        ],
+        "sms": [
+          "SMS-009"
+        ],
+        "whatsapp": [
+          "WAM-011"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-09T07:32:00+05:30",
+      "lastSeenAt": "2026-12-09T11:34:00+05:30",
+      "posterId": "PST-14",
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "ZC03"
+      }
+    },
+    {
+      "id": "ZC04",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "summary": "Winter combo, Vietnamese cold coffee + samosa Rs 129",
+      "isTeaser": false,
+      "validity": {
+        "from": null,
+        "to": null,
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "sms",
+        "whatsapp"
+      ],
+      "messageCount": 2,
+      "evidence": [
+        {
+          "signalId": "SMS-002",
+          "channel": "sms",
+          "receivedAt": "2026-12-06T10:37:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        },
+        {
+          "signalId": "WAM-003",
+          "channel": "whatsapp",
+          "receivedAt": "2026-12-06T14:16:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [],
+        "sms": [
+          "SMS-002"
+        ],
+        "whatsapp": [
+          "WAM-003"
+        ]
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S"
+      ],
+      "firstSeenAt": "2026-12-06T10:37:00+05:30",
+      "lastSeenAt": "2026-12-06T14:16:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "ZC04"
+      }
+    },
+    {
+      "id": "ZC05",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "summary": "Valentine's cafe and gift bundle",
+      "isTeaser": true,
+      "validity": {
+        "from": "2027-02-12",
+        "to": "2027-02-14",
+        "recurrence": null,
+        "timeOfDayNote": null,
+        "basis": "message_text",
+        "yearInferred": true,
+        "note": "Curated from message text; null = not stated. Teaser = final terms announced later."
+      },
+      "curation": "manual_summary_from_message_text",
+      "channels": [
+        "email"
+      ],
+      "messageCount": 1,
+      "evidence": [
+        {
+          "signalId": "EML-023",
+          "channel": "email",
+          "receivedAt": "2026-12-09T10:20:00+05:30",
+          "language": "English",
+          "provenance": "SYNTHETIC"
+        }
+      ],
+      "evidenceByChannel": {
+        "email": [
+          "EML-023"
+        ],
+        "sms": [],
+        "whatsapp": []
+      },
+      "languages": [
+        "English"
+      ],
+      "observedMetroIds": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "observedRegionIds": [
+        "N",
+        "W",
+        "S",
+        "E"
+      ],
+      "firstSeenAt": "2026-12-09T10:20:00+05:30",
+      "lastSeenAt": "2026-12-09T10:20:00+05:30",
+      "posterId": null,
+      "provenance": [
+        "SYNTHETIC"
+      ],
+      "dataClass": "synthetic",
+      "evidenceTier": {
+        "value": null,
+        "status": "unavailable",
+        "assumption": "Own-channel receipt assumed Tier 1; unconfirmed, tiers undefined in source."
+      },
+      "source": {
+        "sheets": [
+          "Emails",
+          "SMS",
+          "WhatsApp"
+        ],
+        "offerId": "ZC05"
+      }
+    }
+  ],
+  "note": "Dedupe key = offer_id. ZC02 does not exist (sequence gap). Summary and window are curated readings of message text; verify against signals when in doubt."
+}

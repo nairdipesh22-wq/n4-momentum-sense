@@ -1,0 +1,1170 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "4.2 Triggers"
+    ]
+  },
+  "triggers": [
+    {
+      "id": "T01",
+      "uid": "trigger:T01",
+      "name": "Competitor loyalty devaluation",
+      "signalFamily": "competitor_loyalty",
+      "channelsThatCanRaiseIt": [
+        "Newsroom",
+        "trade media",
+        "social"
+      ],
+      "conditionText": "A competitor announces a loyalty change that lowers member value (shorter expiry, higher thresholds, fewer perks) with an effective date within 60 days",
+      "condition": {
+        "signal_type": "competitor_loyalty",
+        "change": "devaluation",
+        "effective_within_days": 60
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_loyalty\", \"change\": \"devaluation\", \"effective_within_days\": 60}",
+      "minEvidenceText": "Tier 1, or Tier 2 with attribution",
+      "defaultActionId": "A05",
+      "alternativeActionId": "A01",
+      "defaultAudienceText": "S13 plus non-member prospects",
+      "defaultAudienceSegmentIds": [
+        "S13"
+      ],
+      "cooldownDays": 45,
+      "checksBeforeRecommending": "Legal terms 72h; proof of an active competitor account; copy cannot name the competitor",
+      "blockedByGuardrailIds": [
+        "R12",
+        "R20"
+      ],
+      "notes": "Defaults can be overridden by context",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 2,
+        "id": "T01"
+      }
+    },
+    {
+      "id": "T02",
+      "uid": "trigger:T02",
+      "name": "Competitor discount or price cut",
+      "signalFamily": "competitor_pricing",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "SMS",
+        "WhatsApp",
+        "social",
+        "trade media"
+      ],
+      "conditionText": "A competitor cuts price or offers a deep discount in regions where Roast Republic has stores",
+      "condition": {
+        "signal_type": "competitor_pricing",
+        "change": "price_cut",
+        "overlap_regions_min": 1
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_pricing\", \"change\": \"price_cut\", \"overlap_regions_min\": 1}",
+      "minEvidenceText": "Tier 1, or Tier 2 with attribution",
+      "defaultActionId": "A12",
+      "alternativeActionId": "A11",
+      "defaultAudienceText": "Affected region, narrow segment",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "No price claims; do not match",
+      "blockedByGuardrailIds": [
+        "R17",
+        "R21"
+      ],
+      "notes": "Roast Republic does not match discounts as a policy",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 3,
+        "id": "T02"
+      }
+    },
+    {
+      "id": "T03",
+      "uid": "trigger:T03",
+      "name": "Competitor loyalty launch",
+      "signalFamily": "competitor_loyalty",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "SMS",
+        "WhatsApp",
+        "social",
+        "newsroom"
+      ],
+      "conditionText": "A competitor launches or relaunches a loyalty program in a region where Roast Republic has more than 50 stores",
+      "condition": {
+        "signal_type": "competitor_loyalty",
+        "change": "launch",
+        "region_stores_min": 50
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_loyalty\", \"change\": \"launch\", \"region_stores_min\": 50}",
+      "minEvidenceText": "Tier 1",
+      "defaultActionId": "A01",
+      "alternativeActionId": "A12",
+      "defaultAudienceText": "Lapsing and cross-shopping members in the region",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Narrow audience; respect cap",
+      "blockedByGuardrailIds": [
+        "R04",
+        "R29"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 4,
+        "id": "T03"
+      }
+    },
+    {
+      "id": "T04",
+      "uid": "trigger:T04",
+      "name": "Competitor store opening or closing",
+      "signalFamily": "competitor_ops",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "social",
+        "local news"
+      ],
+      "conditionText": "A competitor opens or closes stores in a metro where Roast Republic has stores",
+      "condition": {
+        "signal_type": "competitor_ops",
+        "change": [
+          "opening",
+          "closing"
+        ]
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_ops\", \"change\": [\"opening\", \"closing\"]}",
+      "minEvidenceText": "Tier 1, or Tier 2 with attribution",
+      "defaultActionId": "A08",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "Prospects in trade areas",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 21,
+      "checksBeforeRecommending": "No reference to the competitor, their closures or their staff",
+      "blockedByGuardrailIds": [
+        "R12",
+        "R13"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 5,
+        "id": "T04"
+      }
+    },
+    {
+      "id": "T05",
+      "uid": "trigger:T05",
+      "name": "Official weather alert",
+      "signalFamily": "weather",
+      "channelsThatCanRaiseIt": [
+        "Alert SMS",
+        "alert email",
+        "social"
+      ],
+      "conditionText": "An official cold wave, dense fog, heavy rain or cyclone alert covers pin codes where Roast Republic has stores, with start within 72 hours",
+      "condition": {
+        "signal_type": "weather",
+        "official_alert": true,
+        "start_within_hours": 72
+      },
+      "conditionRaw": "{\"signal_type\": \"weather\", \"official_alert\": true, \"start_within_hours\": 72}",
+      "minEvidenceText": "Tier 1 only",
+      "defaultActionId": "A09",
+      "alternativeActionId": "A15",
+      "defaultAudienceText": "Mobile-order-heavy members in alert pin codes",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 3,
+      "checksBeforeRecommending": "Safety-first copy; confirm alert level at send time",
+      "blockedByGuardrailIds": [
+        "R19",
+        "R13"
+      ],
+      "notes": "Do not run on forecasts alone",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 6,
+        "id": "T05"
+      }
+    },
+    {
+      "id": "T06",
+      "uid": "trigger:T06",
+      "name": "Forecast without official alert",
+      "signalFamily": "weather",
+      "channelsThatCanRaiseIt": [
+        "Social",
+        "forecasts"
+      ],
+      "conditionText": "Extreme weather talk with no official alert",
+      "condition": {
+        "signal_type": "weather",
+        "official_alert": false
+      },
+      "conditionRaw": "{\"signal_type\": \"weather\", \"official_alert\": false}",
+      "minEvidenceText": "n/a",
+      "defaultActionId": "A00",
+      "alternativeActionId": null,
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 3,
+      "checksBeforeRecommending": "Set review date for the alert",
+      "blockedByGuardrailIds": [
+        "R08"
+      ],
+      "notes": "Treat social claims that contradict official forecasts as unverified",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 7,
+        "id": "T06"
+      }
+    },
+    {
+      "id": "T07",
+      "uid": "trigger:T07",
+      "name": "Trend spike",
+      "signalFamily": "cultural_trend",
+      "channelsThatCanRaiseIt": [
+        "Social",
+        "trade media"
+      ],
+      "conditionText": "A topic grows 200% or more week over week with 50% or more India views and fits the menu",
+      "condition": {
+        "signal_type": "cultural_trend",
+        "growth_wow_min_pct": 200,
+        "india_view_share_min_pct": 50,
+        "menu_fit": true
+      },
+      "conditionRaw": "{\"signal_type\": \"cultural_trend\", \"growth_wow_min_pct\": 200, \"india_view_share_min_pct\": 50, \"menu_fit\": true}",
+      "minEvidenceText": "Tier 2 with attribution, or Tier 3 with first-party or calendar corroboration",
+      "defaultActionId": "A07",
+      "alternativeActionId": "A08",
+      "defaultAudienceText": "Segments that over-index; only where the product is sold",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Check product availability by city",
+      "blockedByGuardrailIds": [
+        "R25",
+        "R08"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 8,
+        "id": "T07"
+      }
+    },
+    {
+      "id": "T08",
+      "uid": "trigger:T08",
+      "name": "Scheduled moment",
+      "signalFamily": "scheduled_moment",
+      "channelsThatCanRaiseIt": [
+        "Event calendar"
+      ],
+      "conditionText": "A calendar moment within 21 days that is not covered by a baseline promotion and is not a day of remembrance",
+      "condition": {
+        "signal_type": "scheduled_moment",
+        "within_days": 21,
+        "baseline_overlap": false,
+        "remembrance": false
+      },
+      "conditionRaw": "{\"signal_type\": \"scheduled_moment\", \"within_days\": 21, \"baseline_overlap\": false, \"remembrance\": false}",
+      "minEvidenceText": "Tier 1 (calendar)",
+      "defaultActionId": "A07",
+      "alternativeActionId": "A06",
+      "defaultAudienceText": "Relevant segment",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Send freeze dates; cultural review lead time",
+      "blockedByGuardrailIds": [
+        "R06",
+        "R15",
+        "R16",
+        "R29"
+      ],
+      "notes": "Schedule a decision date for moments further out",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 9,
+        "id": "T08"
+      }
+    },
+    {
+      "id": "T09",
+      "uid": "trigger:T09",
+      "name": "Near-reward nudge",
+      "signalFamily": "own_data",
+      "channelsThatCanRaiseIt": [
+        "CRM analytics",
+        "member history"
+      ],
+      "conditionText": "Active members with 400 to 499 points (within 100 points of a free handcrafted drink) and a visit in the last 30 days",
+      "condition": {
+        "signal_type": "own_data",
+        "metric": "point_balance",
+        "min": 400,
+        "max": 499,
+        "visit_within_days": 30
+      },
+      "conditionRaw": "{\"signal_type\": \"own_data\", \"metric\": \"point_balance\", \"min\": 400, \"max\": 499, \"visit_within_days\": 30}",
+      "minEvidenceText": "Tier 1 (first-party)",
+      "defaultActionId": "A01",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "S16",
+      "defaultAudienceSegmentIds": [
+        "S16"
+      ],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Frequency cap; holdout; keep the offer small because the member is already close to a reward",
+      "blockedByGuardrailIds": [
+        "R04",
+        "R07"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 10,
+        "id": "T09"
+      }
+    },
+    {
+      "id": "T10",
+      "uid": "trigger:T10",
+      "name": "Lapsing cohort growth",
+      "signalFamily": "own_data",
+      "channelsThatCanRaiseIt": [
+        "Member history"
+      ],
+      "conditionText": "Share of members 30 to 60 days since last visit rises 15% or more over 4 weeks in a region",
+      "condition": {
+        "signal_type": "own_data",
+        "lapsing_growth_pct_min": 15,
+        "window_weeks": 4
+      },
+      "conditionRaw": "{\"signal_type\": \"own_data\", \"lapsing_growth_pct_min\": 15, \"window_weeks\": 4}",
+      "minEvidenceText": "Tier 1 (first-party)",
+      "defaultActionId": "A04",
+      "alternativeActionId": "A01",
+      "defaultAudienceText": "S05, S06 in the region",
+      "defaultAudienceSegmentIds": [
+        "S05",
+        "S06"
+      ],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Offer needs an expiry",
+      "blockedByGuardrailIds": [
+        "R04",
+        "R07"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 11,
+        "id": "T10"
+      }
+    },
+    {
+      "id": "T11",
+      "uid": "trigger:T11",
+      "name": "Competitor gift voucher promotion",
+      "signalFamily": "competitor_promo",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "SMS",
+        "WhatsApp",
+        "social",
+        "trade media"
+      ],
+      "conditionText": "A competitor runs a gift voucher bonus during the Dec festive season or around Valentine's Day and Rakhi",
+      "condition": {
+        "signal_type": "competitor_promo",
+        "theme": "gift_voucher"
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_promo\", \"theme\": \"gift_voucher\"}",
+      "minEvidenceText": "Tier 1, or Tier 2 with attribution",
+      "defaultActionId": "A14",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "S11",
+      "defaultAudienceSegmentIds": [
+        "S11"
+      ],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Last send before the freeze",
+      "blockedByGuardrailIds": [
+        "R06"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 12,
+        "id": "T11"
+      }
+    },
+    {
+      "id": "T12",
+      "uid": "trigger:T12",
+      "name": "Own app incident",
+      "signalFamily": "own_brand",
+      "channelsThatCanRaiseIt": [
+        "Support tickets",
+        "social listening",
+        "member replies"
+      ],
+      "conditionText": "Ticket or mention volume 3x baseline for 24 hours with a confirmed defect (for example UPI payment failures)",
+      "condition": {
+        "signal_type": "own_brand",
+        "volume_multiple_min": 3,
+        "confirmed_cause": true
+      },
+      "conditionRaw": "{\"signal_type\": \"own_brand\", \"volume_multiple_min\": 3, \"confirmed_cause\": true}",
+      "minEvidenceText": "Tier 1 (first-party)",
+      "defaultActionId": "A13",
+      "alternativeActionId": "A01",
+      "defaultAudienceText": "Affected members",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 7,
+      "checksBeforeRecommending": "Operations sign-off; goodwill needs CX approval",
+      "blockedByGuardrailIds": [
+        "R28"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 13,
+        "id": "T12"
+      }
+    },
+    {
+      "id": "T13",
+      "uid": "trigger:T13",
+      "name": "Supply constraint",
+      "signalFamily": "supply_ops",
+      "channelsThatCanRaiseIt": [
+        "Supplier message",
+        "trade media"
+      ],
+      "conditionText": "A supplier notifies a constraint on a menu item in regions where Roast Republic has stores",
+      "condition": {
+        "signal_type": "supply_ops",
+        "affects_menu_item": true
+      },
+      "conditionRaw": "{\"signal_type\": \"supply_ops\", \"affects_menu_item\": true}",
+      "minEvidenceText": "Tier 1 (supplier) or Tier 2 with attribution",
+      "defaultActionId": "A13",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "Affected stores or region",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Factual notice; no promotion of the constrained item",
+      "blockedByGuardrailIds": [
+        "R25",
+        "R28"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 14,
+        "id": "T13"
+      }
+    },
+    {
+      "id": "T14",
+      "uid": "trigger:T14",
+      "name": "Delivery partner promotion",
+      "signalFamily": "partner_ecosystem",
+      "channelsThatCanRaiseIt": [
+        "Partner message",
+        "trade media"
+      ],
+      "conditionText": "A delivery partner offers a fee waiver with an opt-in deadline",
+      "condition": {
+        "signal_type": "partner_ecosystem",
+        "opt_in_deadline": true
+      },
+      "conditionRaw": "{\"signal_type\": \"partner_ecosystem\", \"opt_in_deadline\": true}",
+      "minEvidenceText": "Tier 1 (partner message) or two Tier 2",
+      "defaultActionId": "A15",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "S14, S09",
+      "defaultAudienceSegmentIds": [
+        "S14",
+        "S09"
+      ],
+      "cooldownDays": 7,
+      "checksBeforeRecommending": "Check opt-in deadline against decision time",
+      "blockedByGuardrailIds": [
+        "R23"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 15,
+        "id": "T14"
+      }
+    },
+    {
+      "id": "T15",
+      "uid": "trigger:T15",
+      "name": "Own brand viral moment",
+      "signalFamily": "own_brand",
+      "channelsThatCanRaiseIt": [
+        "Social"
+      ],
+      "conditionText": "Own-brand content passes 1M views in 7 days with purchase-intent comments",
+      "condition": {
+        "signal_type": "own_brand",
+        "views_min": 1000000,
+        "days": 7,
+        "purchase_intent": true
+      },
+      "conditionRaw": "{\"signal_type\": \"own_brand\", \"views_min\": 1000000, \"days\": 7, \"purchase_intent\": true}",
+      "minEvidenceText": "Tier 1 (first-party corroboration)",
+      "defaultActionId": "A07",
+      "alternativeActionId": "A02",
+      "defaultAudienceText": "S12, S10",
+      "defaultAudienceSegmentIds": [
+        "S12",
+        "S10"
+      ],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Item must be available",
+      "blockedByGuardrailIds": [
+        "R25"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 16,
+        "id": "T15"
+      }
+    },
+    {
+      "id": "T16",
+      "uid": "trigger:T16",
+      "name": "Own brand misinformation or fraud",
+      "signalFamily": "own_brand",
+      "channelsThatCanRaiseIt": [
+        "WhatsApp",
+        "SMS",
+        "email",
+        "social"
+      ],
+      "conditionText": "Messages or posts using the Roast Republic name that are false, spoofed or fraudulent",
+      "condition": {
+        "signal_type": "misinformation",
+        "own_brand": true
+      },
+      "conditionRaw": "{\"signal_type\": \"misinformation\", \"own_brand\": true}",
+      "minEvidenceText": "Any evidence tier",
+      "defaultActionId": "A17",
+      "alternativeActionId": "A00",
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 7,
+      "checksBeforeRecommending": "Route to Brand Protection and Comms",
+      "blockedByGuardrailIds": [
+        "R18"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 17,
+        "id": "T16"
+      }
+    },
+    {
+      "id": "T17",
+      "uid": "trigger:T17",
+      "name": "Brand-risk topic",
+      "signalFamily": "brand_risk",
+      "channelsThatCanRaiseIt": [
+        "Social",
+        "news"
+      ],
+      "conditionText": "Tragedy, politics, communal or religious controversy, labour dispute, remembrance day or mental-health framing",
+      "condition": {
+        "signal_type": "brand_risk"
+      },
+      "conditionRaw": "{\"signal_type\": \"brand_risk\"}",
+      "minEvidenceText": "Any evidence tier",
+      "defaultActionId": "A00",
+      "alternativeActionId": "A17",
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Never promotional; Ops notice only if stores are affected",
+      "blockedByGuardrailIds": [
+        "R13",
+        "R14",
+        "R15"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 18,
+        "id": "T17"
+      }
+    },
+    {
+      "id": "T18",
+      "uid": "trigger:T18",
+      "name": "Community need",
+      "signalFamily": "cultural_trend",
+      "channelsThatCanRaiseIt": [
+        "Local news"
+      ],
+      "conditionText": "A local charitable need aligned to the Community pillar in a state where Roast Republic has stores",
+      "condition": {
+        "signal_type": "cultural_trend",
+        "pillar": "Community"
+      },
+      "conditionRaw": "{\"signal_type\": \"cultural_trend\", \"pillar\": \"Community\"}",
+      "minEvidenceText": "Tier 2 with attribution",
+      "defaultActionId": "A10",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "Members in the state",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Lead time 72 hours",
+      "blockedByGuardrailIds": [
+        "R24"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 19,
+        "id": "T18"
+      }
+    },
+    {
+      "id": "T19",
+      "uid": "trigger:T19",
+      "name": "Competitor outage",
+      "signalFamily": "competitor_ops",
+      "channelsThatCanRaiseIt": [
+        "Social",
+        "trade media"
+      ],
+      "conditionText": "A competitor app or store outage that is likely to end within 24 hours",
+      "condition": {
+        "signal_type": "competitor_ops",
+        "change": "outage"
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_ops\", \"change\": \"outage\"}",
+      "minEvidenceText": "Tier 1 or two Tier 2",
+      "defaultActionId": "A06",
+      "alternativeActionId": "A00",
+      "defaultAudienceText": "S07",
+      "defaultAudienceSegmentIds": [
+        "S07"
+      ],
+      "cooldownDays": 3,
+      "checksBeforeRecommending": "Lead time must fit the outage window",
+      "blockedByGuardrailIds": [
+        "R10"
+      ],
+      "notes": "Usually too late to act",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 20,
+        "id": "T19"
+      }
+    },
+    {
+      "id": "T20",
+      "uid": "trigger:T20",
+      "name": "Competitor price increase",
+      "signalFamily": "competitor_pricing",
+      "channelsThatCanRaiseIt": [
+        "Trade media"
+      ],
+      "conditionText": "A competitor announces a price increase",
+      "condition": {
+        "signal_type": "competitor_pricing",
+        "change": "price_increase"
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_pricing\", \"change\": \"price_increase\"}",
+      "minEvidenceText": "Tier 2 with attribution",
+      "defaultActionId": "A12",
+      "alternativeActionId": "A00",
+      "defaultAudienceText": "S01 in affected regions",
+      "defaultAudienceSegmentIds": [
+        "S01"
+      ],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Never claim a freeze or lowest price",
+      "blockedByGuardrailIds": [
+        "R17"
+      ],
+      "notes": "Roast Republic has its own planned revision",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 21,
+        "id": "T20"
+      }
+    },
+    {
+      "id": "T21",
+      "uid": "trigger:T21",
+      "name": "Competitor free item or daypart offer",
+      "signalFamily": "competitor_promo",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "SMS",
+        "WhatsApp",
+        "social"
+      ],
+      "conditionText": "A competitor runs a free item or daypart deal in a metro where Roast Republic has stores",
+      "condition": {
+        "signal_type": "competitor_promo",
+        "change": "free_item_or_daypart"
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_promo\", \"change\": \"free_item_or_daypart\"}",
+      "minEvidenceText": "Tier 1, or Tier 2 with attribution",
+      "defaultActionId": "A06",
+      "alternativeActionId": "A08",
+      "defaultAudienceText": "S07 in the metro",
+      "defaultAudienceSegmentIds": [
+        "S07"
+      ],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Check remaining window against lead time",
+      "blockedByGuardrailIds": [
+        "R10",
+        "R04"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 22,
+        "id": "T21"
+      }
+    },
+    {
+      "id": "T22",
+      "uid": "trigger:T22",
+      "name": "Competitor product launch",
+      "signalFamily": "competitor_product",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "social",
+        "trade media"
+      ],
+      "conditionText": "A competitor launches a seasonal item where Roast Republic has an equivalent",
+      "condition": {
+        "signal_type": "competitor_product",
+        "roast_republic_equivalent": true
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_product\", \"roast_republic_equivalent\": true}",
+      "minEvidenceText": "Tier 2 with attribution",
+      "defaultActionId": "A07",
+      "alternativeActionId": "A02",
+      "defaultAudienceText": "S01",
+      "defaultAudienceSegmentIds": [
+        "S01"
+      ],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Product in stock; no competitor name in copy",
+      "blockedByGuardrailIds": [
+        "R12",
+        "R25"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 23,
+        "id": "T22"
+      }
+    },
+    {
+      "id": "T23",
+      "uid": "trigger:T23",
+      "name": "Partner opportunity",
+      "signalFamily": "partner_ecosystem",
+      "channelsThatCanRaiseIt": [
+        "Partner message",
+        "trade media"
+      ],
+      "conditionText": "A partner, bank or streaming RFP or co-promotion request",
+      "condition": {
+        "signal_type": "partner_ecosystem",
+        "rfp": true
+      },
+      "conditionRaw": "{\"signal_type\": \"partner_ecosystem\", \"rfp\": true}",
+      "minEvidenceText": "Tier 1 or Tier 2",
+      "defaultActionId": "A00",
+      "alternativeActionId": "A16",
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Lead time 21 days; route to Partnerships if too short",
+      "blockedByGuardrailIds": [
+        "R27",
+        "R10"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 24,
+        "id": "T23"
+      }
+    },
+    {
+      "id": "T24",
+      "uid": "trigger:T24",
+      "name": "Earn rate dip",
+      "signalFamily": "own_data",
+      "channelsThatCanRaiseIt": [
+        "Daily aggregates"
+      ],
+      "conditionText": "7-day average points earned per active member is 8% or more below the 28-day average in a region, excluding festivals and holidays",
+      "condition": {
+        "signal_type": "own_data",
+        "metric": "points_earned_per_active_member",
+        "drop_pct_min": 8,
+        "baseline_days": 28
+      },
+      "conditionRaw": "{\"signal_type\": \"own_data\", \"metric\": \"points_earned_per_active_member\", \"drop_pct_min\": 8, \"baseline_days\": 28}",
+      "minEvidenceText": "Tier 1 (first-party)",
+      "defaultActionId": "A01",
+      "alternativeActionId": "A06",
+      "defaultAudienceText": "Affected region, S05 and S04",
+      "defaultAudienceSegmentIds": [
+        "S05",
+        "S04"
+      ],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Check calendar for festivals and baseline promotions",
+      "blockedByGuardrailIds": [
+        "R29"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 25,
+        "id": "T24"
+      }
+    },
+    {
+      "id": "T25",
+      "uid": "trigger:T25",
+      "name": "Liability spike",
+      "signalFamily": "own_data",
+      "channelsThatCanRaiseIt": [
+        "Daily aggregates"
+      ],
+      "conditionText": "7-day points burned exceeds 130% of points earned in a region",
+      "condition": {
+        "signal_type": "own_data",
+        "metric": "burn_to_earn_ratio",
+        "min": 1.3,
+        "window_days": 7
+      },
+      "conditionRaw": "{\"signal_type\": \"own_data\", \"metric\": \"burn_to_earn_ratio\", \"min\": 1.3, \"window_days\": 7}",
+      "minEvidenceText": "Tier 1 (first-party)",
+      "defaultActionId": "A00",
+      "alternativeActionId": "A17",
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 7,
+      "checksBeforeRecommending": "Alert Finance; hold new bonus plays",
+      "blockedByGuardrailIds": [
+        "R02"
+      ],
+      "notes": "Financial exposure, not a customer play",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 26,
+        "id": "T25"
+      }
+    },
+    {
+      "id": "T26",
+      "uid": "trigger:T26",
+      "name": "Negative store incident",
+      "signalFamily": "own_brand",
+      "channelsThatCanRaiseIt": [
+        "Social"
+      ],
+      "conditionText": "Viral video or post about a Roast Republic store incident or employee behaviour",
+      "condition": {
+        "signal_type": "brand_risk",
+        "own_brand": true
+      },
+      "conditionRaw": "{\"signal_type\": \"brand_risk\", \"own_brand\": true}",
+      "minEvidenceText": "Any evidence tier",
+      "defaultActionId": "A17",
+      "alternativeActionId": "A00",
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 7,
+      "checksBeforeRecommending": "Escalate to Comms and HR",
+      "blockedByGuardrailIds": [
+        "R13"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 27,
+        "id": "T26"
+      }
+    },
+    {
+      "id": "T27",
+      "uid": "trigger:T27",
+      "name": "Insufficient evidence",
+      "signalFamily": "evidence",
+      "channelsThatCanRaiseIt": [
+        "Any"
+      ],
+      "conditionText": "Claim from Tier 3 or Tier 4 alone with no corroboration",
+      "condition": {
+        "signal_type": "any",
+        "evidence_ok": false
+      },
+      "conditionRaw": "{\"signal_type\": \"any\", \"evidence_ok\": false}",
+      "minEvidenceText": "n/a",
+      "defaultActionId": "A00",
+      "alternativeActionId": null,
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 3,
+      "checksBeforeRecommending": "Log as WATCH; set a review date",
+      "blockedByGuardrailIds": [
+        "R08"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 28,
+        "id": "T27"
+      }
+    },
+    {
+      "id": "T28",
+      "uid": "trigger:T28",
+      "name": "Competitor festival points promotion",
+      "signalFamily": "competitor_promo",
+      "channelsThatCanRaiseIt": [
+        "Email",
+        "SMS",
+        "WhatsApp",
+        "social",
+        "web"
+      ],
+      "conditionText": "A competitor announces a festival points multiplier or bonus (for example 2X on Christmas Eve) starting within 21 days in regions where Roast Republic has stores",
+      "condition": {
+        "signal_type": "competitor_promo",
+        "change": "festival_points",
+        "start_within_days": 21
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_promo\", \"change\": \"festival_points\", \"start_within_days\": 21}",
+      "minEvidenceText": "Tier 1 (competitor message or page), ideally seen in two channels",
+      "defaultActionId": "A06",
+      "alternativeActionId": "A11",
+      "defaultAudienceText": "S07 and S09 in affected regions",
+      "defaultAudienceSegmentIds": [
+        "S07",
+        "S09"
+      ],
+      "cooldownDays": 7,
+      "checksBeforeRecommending": "Send freeze dates; baseline overlap; capacity limits; frequency cap; read the competitor's exclusions and caps",
+      "blockedByGuardrailIds": [
+        "R04",
+        "R06",
+        "R29",
+        "R30"
+      ],
+      "notes": "Points mechanics only. Not a price match",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 29,
+        "id": "T28"
+      }
+    },
+    {
+      "id": "T29",
+      "uid": "trigger:T29",
+      "name": "Competitor holiday hours gap",
+      "signalFamily": "competitor_ops",
+      "channelsThatCanRaiseIt": [
+        "News",
+        "competitor sites"
+      ],
+      "conditionText": "A competitor is open when Roast Republic stores are closed or shortened on a holiday",
+      "condition": {
+        "signal_type": "competitor_ops",
+        "change": "hours_gap"
+      },
+      "conditionRaw": "{\"signal_type\": \"competitor_ops\", \"change\": \"hours_gap\"}",
+      "minEvidenceText": "Tier 2 with attribution",
+      "defaultActionId": "A13",
+      "alternativeActionId": "A07",
+      "defaultAudienceText": "Members near affected stores",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 14,
+      "checksBeforeRecommending": "Operations confirms Roast Republic hours",
+      "blockedByGuardrailIds": [
+        "R28"
+      ],
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 30,
+        "id": "T29"
+      }
+    },
+    {
+      "id": "T30",
+      "uid": "trigger:T30",
+      "name": "Conflicting offer terms across sources",
+      "signalFamily": "evidence",
+      "channelsThatCanRaiseIt": [
+        "Any"
+      ],
+      "conditionText": "Two or more sources disagree on a multiplier, date or region for the same offer",
+      "condition": {
+        "signal_type": "any",
+        "conflict": true
+      },
+      "conditionRaw": "{\"signal_type\": \"any\", \"conflict\": true}",
+      "minEvidenceText": "Resolve against the primary source (competitor site, WhatsApp, SMS or email)",
+      "defaultActionId": "A00",
+      "alternativeActionId": null,
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 3,
+      "checksBeforeRecommending": "Prefer the competitor's own channel; record which source was used",
+      "blockedByGuardrailIds": [
+        "R08",
+        "R09"
+      ],
+      "notes": "Aggregators often omit exclusions or mix dates",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 31,
+        "id": "T30"
+      }
+    },
+    {
+      "id": "T31",
+      "uid": "trigger:T31",
+      "name": "Regional festival moment",
+      "signalFamily": "scheduled_moment",
+      "channelsThatCanRaiseIt": [
+        "Event calendar"
+      ],
+      "conditionText": "A regional festival (Lohri, Makar Sankranti, Pongal, Onam, Durga Puja) within 21 days in cities where Roast Republic has stores",
+      "condition": {
+        "signal_type": "scheduled_moment",
+        "festival_regional": true,
+        "within_days": 21
+      },
+      "conditionRaw": "{\"signal_type\": \"scheduled_moment\", \"festival_regional\": true, \"within_days\": 21}",
+      "minEvidenceText": "Tier 1 (calendar)",
+      "defaultActionId": "A07",
+      "alternativeActionId": "A06",
+      "defaultAudienceText": "Members in the region",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Cultural review 5 working days; no religious claims",
+      "blockedByGuardrailIds": [
+        "R16",
+        "R13"
+      ],
+      "notes": "Use approved festive content only",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 32,
+        "id": "T31"
+      }
+    },
+    {
+      "id": "T32",
+      "uid": "trigger:T32",
+      "name": "Rival TRAI or consent breach reported",
+      "signalFamily": "brand_risk",
+      "channelsThatCanRaiseIt": [
+        "News",
+        "forums"
+      ],
+      "conditionText": "Reports of a competitor message or data practice problem",
+      "condition": {
+        "signal_type": "brand_risk",
+        "competitor_breach": true
+      },
+      "conditionRaw": "{\"signal_type\": \"brand_risk\", \"competitor_breach\": true}",
+      "minEvidenceText": "Any evidence tier",
+      "defaultActionId": "A00",
+      "alternativeActionId": "A17",
+      "defaultAudienceText": "None",
+      "defaultAudienceSegmentIds": [],
+      "cooldownDays": 30,
+      "checksBeforeRecommending": "Never use competitor problems in copy",
+      "blockedByGuardrailIds": [
+        "R12",
+        "R13"
+      ],
+      "notes": "Stay out; consider an internal compliance review",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.2 Triggers",
+        "row": 33,
+        "id": "T32"
+      }
+    }
+  ],
+  "evaluability": {
+    "note": "No data supplied for these in the workbooks; the UI must show \"cannot evaluate: no data supplied\" rather than a score.",
+    "noDataTriggerIds": [
+      "T05",
+      "T07",
+      "T10",
+      "T12",
+      "T15",
+      "T24",
+      "T25"
+    ],
+    "basis": "Step 1 data-inventory section 8 gaps 1-3 (weather feed, trend, own-data time series, support/social-listening feeds). T09 is only roughly evaluable via S16 size."
+  }
+}

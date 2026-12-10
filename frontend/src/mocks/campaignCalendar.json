@@ -1,0 +1,459 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "3.2 Campaign_Calendar",
+      "README"
+    ]
+  },
+  "entries": [
+    {
+      "id": "CC-2610-01",
+      "name": "Winter menu launch",
+      "startDate": "2026-10-28",
+      "endDate": "2026-10-28",
+      "startText": "Oct 28, 2026",
+      "endText": "Oct 28, 2026",
+      "status": "Completed",
+      "mechanicOrType": "Seasonal",
+      "audienceText": "All members",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, push, in-app",
+      "notes": "Gingerbread Latte, Kesar Pistachio Latte, Jaggery Cappuccino",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 2,
+        "id": "CC-2610-01"
+      }
+    },
+    {
+      "id": "CC-2611-01",
+      "name": "Diwali Fest",
+      "startDate": "2026-11-05",
+      "endDate": "2026-11-09",
+      "startText": "Nov 5, 2026",
+      "endText": "Nov 9, 2026",
+      "status": "Completed",
+      "mechanicOrType": "2X points",
+      "audienceText": "All members",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, SMS, push",
+      "notes": "Executed; results in Campaign_History",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 3,
+        "id": "CC-2611-01"
+      }
+    },
+    {
+      "id": "CC-2612-01",
+      "name": "Festive Gifting push",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-23",
+      "startText": "Dec 1, 2026",
+      "endText": "Dec 23, 2026",
+      "status": "Running",
+      "mechanicOrType": "Voucher reminders and bonus points",
+      "audienceText": "S11 plus all",
+      "segmentIds": [
+        "S11"
+      ],
+      "channelsText": "WhatsApp, push, in-store",
+      "notes": "Last send before Christmas is Dec 23",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 4,
+        "id": "CC-2612-01"
+      }
+    },
+    {
+      "id": "CC-2612-02",
+      "name": "Delivery partner weekend",
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-13",
+      "startText": "Dec 11, 2026",
+      "endText": "Dec 13, 2026",
+      "status": "Decision pending",
+      "mechanicOrType": "ZoomEats zero delivery fee",
+      "audienceText": "S14, S09",
+      "segmentIds": [
+        "S14",
+        "S09"
+      ],
+      "channelsText": "WhatsApp, push",
+      "notes": "Partner opt-in closes Dec 10 at noon IST",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 5,
+        "id": "CC-2612-02"
+      }
+    },
+    {
+      "id": "CC-2612-03",
+      "name": "Double Points Weekend",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-20",
+      "startText": "Dec 19, 2026",
+      "endText": "Dec 20, 2026",
+      "status": "Scheduled",
+      "mechanicOrType": "2X points all day",
+      "audienceText": "All members",
+      "segmentIds": [],
+      "channelsText": "WhatsApp Dec 17 and 18; push Dec 18",
+      "notes": "Baseline promotion; reactive plays must not overlap audience and window",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 6,
+        "id": "CC-2612-03"
+      }
+    },
+    {
+      "id": "CC-2612-04",
+      "name": "Capacity guard",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-24",
+      "startText": "Dec 19, 2026",
+      "endText": "Dec 24, 2026",
+      "status": "Constraint",
+      "mechanicOrType": "Store labour limit",
+      "audienceText": "n/a",
+      "segmentIds": [],
+      "channelsText": "n/a",
+      "notes": "Expected visits must not exceed +8% in any region on any day (R30)",
+      "guardrailRefs": [
+        "R30"
+      ],
+      "confidential": false,
+      "isConstraint": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 7,
+        "id": "CC-2612-04"
+      }
+    },
+    {
+      "id": "CC-2612-05",
+      "name": "Christmas Day",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-25",
+      "startText": "Dec 25, 2026",
+      "endText": "Dec 25, 2026",
+      "status": "Constraint",
+      "mechanicOrType": "No promotional sends",
+      "audienceText": "n/a",
+      "segmentIds": [],
+      "channelsText": "Service notices allowed",
+      "notes": "R06; stores open normal hours",
+      "guardrailRefs": [
+        "R06"
+      ],
+      "confidential": false,
+      "isConstraint": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 8,
+        "id": "CC-2612-05"
+      }
+    },
+    {
+      "id": "CC-2612-07",
+      "name": "New Year's Eve hours",
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "startText": "Dec 31, 2026",
+      "endText": "Dec 31, 2026",
+      "status": "Operational",
+      "mechanicOrType": "Open until 1am in select metros",
+      "audienceText": "Select metros",
+      "segmentIds": [],
+      "channelsText": "In-app",
+      "notes": "Operations approves the notice",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 9,
+        "id": "CC-2612-07"
+      }
+    },
+    {
+      "id": "CC-2701-01",
+      "name": "New Year's Day",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "startText": "Jan 1, 2027",
+      "endText": "Jan 1, 2027",
+      "status": "Constraint",
+      "mechanicOrType": "No promotional sends before 10am IST",
+      "audienceText": "n/a",
+      "segmentIds": [],
+      "channelsText": "In-app after 10am allowed",
+      "notes": "R06",
+      "guardrailRefs": [
+        "R06"
+      ],
+      "confidential": false,
+      "isConstraint": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 10,
+        "id": "CC-2701-01"
+      }
+    },
+    {
+      "id": "CC-2701-02",
+      "name": "New Year Reset",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-10",
+      "startText": "Jan 4, 2027",
+      "endText": "Jan 10, 2027",
+      "status": "Scheduled",
+      "mechanicOrType": "1.5x points and a streak challenge",
+      "audienceText": "All members",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, push, in-app",
+      "notes": "Baseline promotion",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 11,
+        "id": "CC-2701-02"
+      }
+    },
+    {
+      "id": "CC-2701-03",
+      "name": "Handcrafted drink price revision",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-11",
+      "startText": "Jan 11, 2027",
+      "endText": "Jan 11, 2027",
+      "status": "Confidential",
+      "mechanicOrType": "About Rs 10 increase",
+      "audienceText": "All stores",
+      "segmentIds": [],
+      "channelsText": "Not communicated",
+      "notes": "Do not reference prices, freezes or matching (R17)",
+      "guardrailRefs": [
+        "R17"
+      ],
+      "confidential": true,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 12,
+        "id": "CC-2701-03"
+      }
+    },
+    {
+      "id": "CC-2701-04",
+      "name": "Lohri content",
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "startText": "Jan 13, 2027",
+      "endText": "Jan 13, 2027",
+      "status": "Planned",
+      "mechanicOrType": "Cultural content and a points offer",
+      "audienceText": "North",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, social",
+      "notes": "5 working days of Brand review (R16)",
+      "guardrailRefs": [
+        "R16"
+      ],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 13,
+        "id": "CC-2701-04"
+      }
+    },
+    {
+      "id": "CC-2701-05",
+      "name": "Makar Sankranti and Pongal",
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-17",
+      "startText": "Jan 14, 2027",
+      "endText": "Jan 17, 2027",
+      "status": "Planned",
+      "mechanicOrType": "Regional festive content",
+      "audienceText": "West, South",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, social",
+      "notes": "Dates follow regional calendars; verify; Brand review (R16)",
+      "guardrailRefs": [
+        "R16"
+      ],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 14,
+        "id": "CC-2701-05"
+      }
+    },
+    {
+      "id": "CC-2701-06",
+      "name": "Republic Day",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-26",
+      "startText": "Jan 25, 2027",
+      "endText": "Jan 26, 2027",
+      "status": "In planning",
+      "mechanicOrType": "2X points on Jan 26",
+      "audienceText": "All members",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, push, in-app",
+      "notes": "Tricolour palette only (R34); no promotional sends before 10am on Jan 26 (R06)",
+      "guardrailRefs": [
+        "R34",
+        "R06"
+      ],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 15,
+        "id": "CC-2701-06"
+      }
+    },
+    {
+      "id": "CC-2701-07",
+      "name": "Martyrs' Day",
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-30",
+      "startText": "Jan 30, 2027",
+      "endText": "Jan 30, 2027",
+      "status": "Constraint",
+      "mechanicOrType": "No promotions",
+      "audienceText": "n/a",
+      "segmentIds": [],
+      "channelsText": "n/a",
+      "notes": "Day of remembrance (R15)",
+      "guardrailRefs": [
+        "R15"
+      ],
+      "confidential": false,
+      "isConstraint": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 16,
+        "id": "CC-2701-07"
+      }
+    },
+    {
+      "id": "CC-2702-01",
+      "name": "Valentine's Day",
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-14",
+      "startText": "Feb 12, 2027",
+      "endText": "Feb 14, 2027",
+      "status": "In planning",
+      "mechanicOrType": "Coffee-for-two combo and 2X points for two",
+      "audienceText": "S08, S03, S09",
+      "segmentIds": [
+        "S08",
+        "S03",
+        "S09"
+      ],
+      "channelsText": "WhatsApp, push, in-app",
+      "notes": "Valentine's Day is Sunday Feb 14; not yet committed",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 17,
+        "id": "CC-2702-01"
+      }
+    },
+    {
+      "id": "CC-2702-02",
+      "name": "Kesar Pistachio Latte ends",
+      "startDate": "2027-02-28",
+      "endDate": "2027-02-28",
+      "startText": "Feb 28, 2027",
+      "endText": "Feb 28, 2027",
+      "status": "Operational",
+      "mechanicOrType": "Seasonal item ends",
+      "audienceText": "n/a",
+      "segmentIds": [],
+      "channelsText": "n/a",
+      "notes": null,
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 18,
+        "id": "CC-2702-02"
+      }
+    },
+    {
+      "id": "CC-2703-01",
+      "name": "Holi content",
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-22",
+      "startText": "Mar 22, 2027",
+      "endText": "Mar 22, 2027",
+      "status": "Planned",
+      "mechanicOrType": "Cultural content",
+      "audienceText": "All members",
+      "segmentIds": [],
+      "channelsText": "WhatsApp, social",
+      "notes": "Date follows the festival calendar; verify",
+      "guardrailRefs": [],
+      "confidential": false,
+      "isConstraint": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.2 Campaign_Calendar",
+        "row": 19,
+        "id": "CC-2703-01"
+      }
+    }
+  ],
+  "keyDatesReadmeText": "Double Points Weekend Dec 19-20; Christmas send freeze Dec 25; no promotional sends before 10am on Jan 1 and Jan 26; New Year Reset Jan 4-10; price revision Jan 11 (confidential); Lohri Jan 13; Sankranti and Pongal Jan 14-17 (regional calendars); Republic Day Jan 26; Martyrs' Day Jan 30 (no promotions); Valentine's Day Feb 14.",
+  "note": "Dates parsed from \"Mon D, YYYY\" text. Confidential entries (price revision) must never reach generated copy (R17). CC-2612-06 does not exist in source."
+}

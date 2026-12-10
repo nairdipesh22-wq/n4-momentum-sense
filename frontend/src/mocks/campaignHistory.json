@@ -1,0 +1,2099 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "Recorded results inside the SYNTHETIC dataset. Treat as \"historical (dataset)\" values, not real-world measurements.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "3.3 Campaign_History"
+    ]
+  },
+  "records": [
+    {
+      "id": "BP-2024-12-DPW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Double Points Weekend",
+      "startDate": "2024-12-21",
+      "endDate": "2024-12-22",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 2,
+        "id": "BP-2024-12-DPW"
+      }
+    },
+    {
+      "id": "BP-2025-01-NYR",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "New Year Reset",
+      "startDate": "2025-01-06",
+      "endDate": "2025-01-12",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 8,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 3,
+        "id": "BP-2025-01-NYR"
+      }
+    },
+    {
+      "id": "BP-2025-03-DPW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Double Points Weekend",
+      "startDate": "2025-03-15",
+      "endDate": "2025-03-16",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 4,
+        "id": "BP-2025-03-DPW"
+      }
+    },
+    {
+      "id": "BP-2025-05-DPW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Double Points Weekend",
+      "startDate": "2025-05-10",
+      "endDate": "2025-05-11",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 5,
+        "id": "BP-2025-05-DPW"
+      }
+    },
+    {
+      "id": "PP-001",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Operational service notice: Bun delivery delay",
+      "startDate": "2025-06-11",
+      "endDate": "2025-06-14",
+      "actionId": "A13",
+      "segmentId": "S01",
+      "regionScope": "West",
+      "audienceSize": 345800,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp (utility template)",
+        "push"
+      ],
+      "costInr": 144000,
+      "primaryKpi": "support_ticket_deflection_pct",
+      "liftVsHoldoutPct": 28.7,
+      "incrementalRevenueInr": 0,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": 271,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 6,
+        "id": "PP-001"
+      }
+    },
+    {
+      "id": "PP-002",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Operational service notice: UPI payment failures after an app release",
+      "startDate": "2025-06-18",
+      "endDate": "2025-06-22",
+      "actionId": "A13",
+      "segmentId": "S09",
+      "regionScope": "National",
+      "audienceSize": 393800,
+      "holdoutPct": 12,
+      "channels": [
+        "In-app",
+        "WhatsApp (utility template)",
+        "push"
+      ],
+      "costInr": 166000,
+      "primaryKpi": "support_ticket_deflection_pct",
+      "liftVsHoldoutPct": 25.5,
+      "incrementalRevenueInr": 0,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": 200,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 7,
+        "id": "PP-002"
+      }
+    },
+    {
+      "id": "PP-003",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Value reassurance messaging: Rival Rs 49 offer in two cities",
+      "startDate": "2025-06-27",
+      "endDate": "2025-07-04",
+      "actionId": "A12",
+      "segmentId": "S01",
+      "regionScope": "West",
+      "audienceSize": 297700,
+      "holdoutPct": 15,
+      "channels": [
+        "In-app",
+        "organic social"
+      ],
+      "costInr": 131000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 0.4,
+      "incrementalRevenueInr": 171000,
+      "revenuePerCostRupee": 1.31,
+      "signalToLaunchHours": 211,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 8,
+        "id": "PP-003"
+      }
+    },
+    {
+      "id": "PP-004",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Geo-targeted paid media burst: Local festival in Kolkata",
+      "startDate": "2025-07-03",
+      "endDate": "2025-07-10",
+      "actionId": "A08",
+      "segmentId": "S01",
+      "regionScope": "East",
+      "audienceSize": 72900,
+      "holdoutPct": 10,
+      "channels": [
+        "Paid social",
+        "paid search on generic terms"
+      ],
+      "costInr": 1590000,
+      "primaryKpi": "visit_lift_pct_in_trade_area",
+      "liftVsHoldoutPct": 2.8,
+      "incrementalRevenueInr": 176000,
+      "revenuePerCostRupee": 0.11,
+      "signalToLaunchHours": 313,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 9,
+        "id": "PP-004"
+      }
+    },
+    {
+      "id": "PP-005",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Daypart points boost: Back-to-college mornings",
+      "startDate": "2025-07-13",
+      "endDate": "2025-07-17",
+      "actionId": "A06",
+      "segmentId": "S10",
+      "regionScope": "National",
+      "audienceSize": 94200,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 389000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4.5,
+      "incrementalRevenueInr": 360000,
+      "revenuePerCostRupee": 0.93,
+      "signalToLaunchHours": 264,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 10,
+        "id": "PP-005"
+      }
+    },
+    {
+      "id": "PP-006",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Win-back offer: Rival lapsed-member WhatsApp offer",
+      "startDate": "2025-09-02",
+      "endDate": "2025-09-15",
+      "actionId": "A04",
+      "segmentId": "S06",
+      "regionScope": "South",
+      "audienceSize": 32800,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS"
+      ],
+      "costInr": 263000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 11.1,
+      "incrementalRevenueInr": 29000,
+      "revenuePerCostRupee": 0.11,
+      "signalToLaunchHours": 287,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 11,
+        "id": "PP-006"
+      }
+    },
+    {
+      "id": "PP-007",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Delivery partner promotion: Delivery partner fee waiver weekend",
+      "startDate": "2025-09-06",
+      "endDate": "2025-09-09",
+      "actionId": "A15",
+      "segmentId": "S14",
+      "regionScope": "National",
+      "audienceSize": 146700,
+      "holdoutPct": 10,
+      "channels": [
+        "Partner app",
+        "push"
+      ],
+      "costInr": 649000,
+      "primaryKpi": "delivery_order_lift_pct",
+      "liftVsHoldoutPct": 2.2,
+      "incrementalRevenueInr": 288000,
+      "revenuePerCostRupee": 0.44,
+      "signalToLaunchHours": 212,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 12,
+        "id": "PP-007"
+      }
+    },
+    {
+      "id": "PP-008",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Weather-triggered offer: Heat wave alert in the West, cold drink focus",
+      "startDate": "2025-09-08",
+      "endDate": "2025-09-10",
+      "actionId": "A09",
+      "segmentId": "S12",
+      "regionScope": "West",
+      "audienceSize": 78000,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 477000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 8.7,
+      "incrementalRevenueInr": 320000,
+      "revenuePerCostRupee": 0.67,
+      "signalToLaunchHours": 279,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 13,
+        "id": "PP-008"
+      }
+    },
+    {
+      "id": "PP-009",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Win-back offer: Lapsing members after the April price revision",
+      "startDate": "2025-09-15",
+      "endDate": "2025-09-27",
+      "actionId": "A04",
+      "segmentId": "S05",
+      "regionScope": "National",
+      "audienceSize": 64700,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "SMS"
+      ],
+      "costInr": 419000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 11.2,
+      "incrementalRevenueInr": 216000,
+      "revenuePerCostRupee": 0.52,
+      "signalToLaunchHours": 210,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 14,
+        "id": "PP-009"
+      }
+    },
+    {
+      "id": "PP-010",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Geo-targeted paid media burst: Rival closed six stores in the West",
+      "startDate": "2025-09-15",
+      "endDate": "2025-09-21",
+      "actionId": "A08",
+      "segmentId": "S01",
+      "regionScope": "West",
+      "audienceSize": 251200,
+      "holdoutPct": 10,
+      "channels": [
+        "Paid social",
+        "paid search on generic terms"
+      ],
+      "costInr": 1140000,
+      "primaryKpi": "visit_lift_pct_in_trade_area",
+      "liftVsHoldoutPct": 0.6,
+      "incrementalRevenueInr": 112000,
+      "revenuePerCostRupee": 0.1,
+      "signalToLaunchHours": 252,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 15,
+        "id": "PP-010"
+      }
+    },
+    {
+      "id": "PP-011",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Bonus points on qualifying visits: Back-to-college week",
+      "startDate": "2025-09-17",
+      "endDate": "2025-09-23",
+      "actionId": "A01",
+      "segmentId": "S10",
+      "regionScope": "National",
+      "audienceSize": 109500,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 810000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 6.4,
+      "incrementalRevenueInr": 892000,
+      "revenuePerCostRupee": 1.1,
+      "signalToLaunchHours": 338,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 16,
+        "id": "PP-011"
+      }
+    },
+    {
+      "id": "PP-012",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Menu spotlight: New Year fitness resolutions",
+      "startDate": "2025-09-29",
+      "endDate": "2025-10-04",
+      "actionId": "A07",
+      "segmentId": "S09",
+      "regionScope": "National",
+      "audienceSize": 353700,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "costInr": 171000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3.4,
+      "incrementalRevenueInr": 1843000,
+      "revenuePerCostRupee": 10.78,
+      "signalToLaunchHours": 158,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 17,
+        "id": "PP-012"
+      }
+    },
+    {
+      "id": "PP-013",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Bonus points on qualifying visits: Rival ran a 2X points week in the North",
+      "startDate": "2025-10-08",
+      "endDate": "2025-10-13",
+      "actionId": "A01",
+      "segmentId": "S05",
+      "regionScope": "North",
+      "audienceSize": 19200,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 264000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 9.5,
+      "incrementalRevenueInr": 23000,
+      "revenuePerCostRupee": 0.09,
+      "signalToLaunchHours": 243,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 18,
+        "id": "PP-013"
+      }
+    },
+    {
+      "id": "PP-014",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Weather-triggered offer: Dense fog alert in the North",
+      "startDate": "2025-10-15",
+      "endDate": "2025-10-17",
+      "actionId": "A09",
+      "segmentId": "S09",
+      "regionScope": "North",
+      "audienceSize": 92500,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 520000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 13.4,
+      "incrementalRevenueInr": 760000,
+      "revenuePerCostRupee": 1.46,
+      "signalToLaunchHours": 180,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 19,
+        "id": "PP-014"
+      }
+    },
+    {
+      "id": "BP-2025-10-DIW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Diwali Fest",
+      "startDate": "2025-10-18",
+      "endDate": "2025-10-22",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 16,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 20,
+        "id": "BP-2025-10-DIW"
+      }
+    },
+    {
+      "id": "PP-015",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Win-back offer: Post-festive win-back",
+      "startDate": "2025-10-25",
+      "endDate": "2025-11-09",
+      "actionId": "A04",
+      "segmentId": "S05",
+      "regionScope": "National",
+      "audienceSize": 79100,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "SMS"
+      ],
+      "costInr": 485000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14.4,
+      "incrementalRevenueInr": 425000,
+      "revenuePerCostRupee": 0.88,
+      "signalToLaunchHours": 251,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 21,
+        "id": "PP-015"
+      }
+    },
+    {
+      "id": "PP-016",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Win-back offer: Rival win-back campaign in the North",
+      "startDate": "2025-10-25",
+      "endDate": "2025-11-07",
+      "actionId": "A04",
+      "segmentId": "S05",
+      "regionScope": "North",
+      "audienceSize": 24500,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "SMS"
+      ],
+      "costInr": 219000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 7.7,
+      "incrementalRevenueInr": 61000,
+      "revenuePerCostRupee": 0.28,
+      "signalToLaunchHours": 275,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 22,
+        "id": "PP-016"
+      }
+    },
+    {
+      "id": "PP-017",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Win-back offer: Lapsed members in the West",
+      "startDate": "2025-11-14",
+      "endDate": "2025-11-29",
+      "actionId": "A04",
+      "segmentId": "S06",
+      "regionScope": "West",
+      "audienceSize": 24000,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "SMS"
+      ],
+      "costInr": 245000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 5,
+      "incrementalRevenueInr": 11000,
+      "revenuePerCostRupee": 0.04,
+      "signalToLaunchHours": 311,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 23,
+        "id": "PP-017"
+      }
+    },
+    {
+      "id": "PP-018",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Daypart points boost: Rival free coffee Fridays in four metros",
+      "startDate": "2025-11-30",
+      "endDate": "2025-12-04",
+      "actionId": "A06",
+      "segmentId": "S07",
+      "regionScope": "National",
+      "audienceSize": 100300,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 418000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3.1,
+      "incrementalRevenueInr": 832000,
+      "revenuePerCostRupee": 1.99,
+      "signalToLaunchHours": 273,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 24,
+        "id": "PP-018"
+      }
+    },
+    {
+      "id": "BP-2025-12-FG",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Festive Gifting push",
+      "startDate": "2025-12-01",
+      "endDate": "2025-12-23",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 25,
+        "id": "BP-2025-12-FG"
+      }
+    },
+    {
+      "id": "PP-019",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Daypart points boost: Evening traffic softness",
+      "startDate": "2025-12-04",
+      "endDate": "2025-12-10",
+      "actionId": "A06",
+      "segmentId": "S08",
+      "regionScope": "National",
+      "audienceSize": 123200,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 522000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4,
+      "incrementalRevenueInr": 1064000,
+      "revenuePerCostRupee": 2.04,
+      "signalToLaunchHours": 240,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 26,
+        "id": "PP-019"
+      }
+    },
+    {
+      "id": "PP-020",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Menu spotlight: Rival monsoon launch",
+      "startDate": "2025-12-15",
+      "endDate": "2025-12-20",
+      "actionId": "A07",
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 970100,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "costInr": 368000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 1.9,
+      "incrementalRevenueInr": 1896000,
+      "revenuePerCostRupee": 5.15,
+      "signalToLaunchHours": 179,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 27,
+        "id": "PP-020"
+      }
+    },
+    {
+      "id": "PP-021",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Daypart points boost: Exam season trend",
+      "startDate": "2025-12-16",
+      "endDate": "2025-12-21",
+      "actionId": "A06",
+      "segmentId": "S10",
+      "regionScope": "National",
+      "audienceSize": 105900,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 463000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 2.4,
+      "incrementalRevenueInr": 270000,
+      "revenuePerCostRupee": 0.58,
+      "signalToLaunchHours": 181,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 28,
+        "id": "PP-021"
+      }
+    },
+    {
+      "id": "PP-022",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Daypart points boost: Rival morning combo",
+      "startDate": "2025-12-19",
+      "endDate": "2025-12-23",
+      "actionId": "A06",
+      "segmentId": "S07",
+      "regionScope": "North",
+      "audienceSize": 33500,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 178000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4.6,
+      "incrementalRevenueInr": 412000,
+      "revenuePerCostRupee": 2.31,
+      "signalToLaunchHours": 217,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 29,
+        "id": "PP-022"
+      }
+    },
+    {
+      "id": "PP-023",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Value reassurance messaging: Rival 'lowest price' claim",
+      "startDate": "2025-12-20",
+      "endDate": "2025-12-27",
+      "actionId": "A12",
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 737900,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "organic social"
+      ],
+      "costInr": 290000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 1.3,
+      "incrementalRevenueInr": 1381000,
+      "revenuePerCostRupee": 4.76,
+      "signalToLaunchHours": 173,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 30,
+        "id": "PP-023"
+      }
+    },
+    {
+      "id": "BP-2025-12-DPW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Double Points Weekend",
+      "startDate": "2025-12-20",
+      "endDate": "2025-12-21",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 31,
+        "id": "BP-2025-12-DPW"
+      }
+    },
+    {
+      "id": "PP-024",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Points match for competitor loyalty members: Rival shortened points expiry (2025)",
+      "startDate": "2025-12-27",
+      "endDate": "2026-01-25",
+      "actionId": "A05",
+      "segmentId": "S13",
+      "regionScope": "National",
+      "audienceSize": 41300,
+      "holdoutPct": 10,
+      "channels": [
+        "Paid social",
+        "WhatsApp",
+        "landing page"
+      ],
+      "costInr": 1746000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 12.8,
+      "incrementalRevenueInr": 4336000,
+      "revenuePerCostRupee": 2.48,
+      "signalToLaunchHours": 655,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 32,
+        "id": "PP-024"
+      }
+    },
+    {
+      "id": "BP-2026-01-NYR",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "New Year Reset",
+      "startDate": "2026-01-05",
+      "endDate": "2026-01-11",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 8,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 33,
+        "id": "BP-2026-01-NYR"
+      }
+    },
+    {
+      "id": "PP-025",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Weather-triggered offer: Heavy rain alert in Mumbai",
+      "startDate": "2026-02-09",
+      "endDate": "2026-02-11",
+      "actionId": "A09",
+      "segmentId": "S09",
+      "regionScope": "West",
+      "audienceSize": 123900,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 587000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 10.2,
+      "incrementalRevenueInr": 775000,
+      "revenuePerCostRupee": 1.32,
+      "signalToLaunchHours": 231,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 34,
+        "id": "PP-025"
+      }
+    },
+    {
+      "id": "PP-026",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Menu spotlight: Long weekend travel surge",
+      "startDate": "2026-03-10",
+      "endDate": "2026-03-14",
+      "actionId": "A07",
+      "segmentId": "S09",
+      "regionScope": "National",
+      "audienceSize": 362400,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "costInr": 161000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 2.8,
+      "incrementalRevenueInr": 1244000,
+      "revenuePerCostRupee": 7.73,
+      "signalToLaunchHours": 263,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 35,
+        "id": "PP-026"
+      }
+    },
+    {
+      "id": "BP-2026-03-DPW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Double Points Weekend",
+      "startDate": "2026-03-14",
+      "endDate": "2026-03-15",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 36,
+        "id": "BP-2026-03-DPW"
+      }
+    },
+    {
+      "id": "PP-027",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Menu spotlight: Rival gingerbread launch",
+      "startDate": "2026-03-16",
+      "endDate": "2026-03-21",
+      "actionId": "A07",
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1051800,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "costInr": 465000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 2.8,
+      "incrementalRevenueInr": 3029000,
+      "revenuePerCostRupee": 6.51,
+      "signalToLaunchHours": 248,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 37,
+        "id": "PP-027"
+      }
+    },
+    {
+      "id": "PP-028",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Streak challenge: Near-reward streak reminder",
+      "startDate": "2026-03-18",
+      "endDate": "2026-04-01",
+      "actionId": "A11",
+      "segmentId": "S16",
+      "regionScope": "National",
+      "audienceSize": 66000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 604000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4,
+      "incrementalRevenueInr": 929000,
+      "revenuePerCostRupee": 1.54,
+      "signalToLaunchHours": 423,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 38,
+        "id": "PP-028"
+      }
+    },
+    {
+      "id": "PP-029",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Bonus points on qualifying visits: Rival free snack week in the West",
+      "startDate": "2026-04-21",
+      "endDate": "2026-04-26",
+      "actionId": "A01",
+      "segmentId": "S03",
+      "regionScope": "West",
+      "audienceSize": 54600,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 477000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4.4,
+      "incrementalRevenueInr": 340000,
+      "revenuePerCostRupee": 0.71,
+      "signalToLaunchHours": 176,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 39,
+        "id": "PP-029"
+      }
+    },
+    {
+      "id": "PP-030",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Streak challenge: Rival discount in the South",
+      "startDate": "2026-04-24",
+      "endDate": "2026-05-06",
+      "actionId": "A11",
+      "segmentId": "S03",
+      "regionScope": "South",
+      "audienceSize": 57800,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 607000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 9,
+      "incrementalRevenueInr": 1766000,
+      "revenuePerCostRupee": 2.91,
+      "signalToLaunchHours": 457,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 40,
+        "id": "PP-030"
+      }
+    },
+    {
+      "id": "PP-031",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Menu spotlight: Filter coffee organic moment",
+      "startDate": "2026-04-27",
+      "endDate": "2026-05-01",
+      "actionId": "A07",
+      "segmentId": "S15",
+      "regionScope": "National",
+      "audienceSize": 202800,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "costInr": 111000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3.8,
+      "incrementalRevenueInr": 594000,
+      "revenuePerCostRupee": 5.35,
+      "signalToLaunchHours": 112,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 41,
+        "id": "PP-031"
+      }
+    },
+    {
+      "id": "BP-2026-05-DPW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Double Points Weekend",
+      "startDate": "2026-05-09",
+      "endDate": "2026-05-10",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 14,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 42,
+        "id": "BP-2026-05-DPW"
+      }
+    },
+    {
+      "id": "PP-032",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Delivery partner promotion: Delivery partner festive promotion",
+      "startDate": "2026-05-14",
+      "endDate": "2026-05-17",
+      "actionId": "A15",
+      "segmentId": "S14",
+      "regionScope": "National",
+      "audienceSize": 114100,
+      "holdoutPct": 12,
+      "channels": [
+        "Partner app",
+        "push"
+      ],
+      "costInr": 500000,
+      "primaryKpi": "delivery_order_lift_pct",
+      "liftVsHoldoutPct": 6.6,
+      "incrementalRevenueInr": 671000,
+      "revenuePerCostRupee": 1.34,
+      "signalToLaunchHours": 234,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 43,
+        "id": "PP-032"
+      }
+    },
+    {
+      "id": "PP-033",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Community giving round-up: Flood relief drive in the East",
+      "startDate": "2026-05-23",
+      "endDate": "2026-06-04",
+      "actionId": "A10",
+      "segmentId": "S01",
+      "regionScope": "East",
+      "audienceSize": 88400,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "in-store"
+      ],
+      "costInr": 700000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 0.8,
+      "incrementalRevenueInr": 175000,
+      "revenuePerCostRupee": 0.25,
+      "signalToLaunchHours": 269,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 44,
+        "id": "PP-033"
+      }
+    },
+    {
+      "id": "PP-034",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Weather-triggered offer: Cold wave alert in the North",
+      "startDate": "2026-05-25",
+      "endDate": "2026-05-27",
+      "actionId": "A09",
+      "segmentId": "S09",
+      "regionScope": "North",
+      "audienceSize": 76600,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 391000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 13.1,
+      "incrementalRevenueInr": 615000,
+      "revenuePerCostRupee": 1.57,
+      "signalToLaunchHours": 139,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 45,
+        "id": "PP-034"
+      }
+    },
+    {
+      "id": "PP-035",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Geo-targeted paid media burst: Rival openings in Gurugram",
+      "startDate": "2026-06-27",
+      "endDate": "2026-07-04",
+      "actionId": "A08",
+      "segmentId": "S01",
+      "regionScope": "North",
+      "audienceSize": 295200,
+      "holdoutPct": 10,
+      "channels": [
+        "Paid social",
+        "paid search on generic terms"
+      ],
+      "costInr": 1416000,
+      "primaryKpi": "visit_lift_pct_in_trade_area",
+      "liftVsHoldoutPct": 1,
+      "incrementalRevenueInr": 255000,
+      "revenuePerCostRupee": 0.18,
+      "signalToLaunchHours": 254,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 46,
+        "id": "PP-035"
+      }
+    },
+    {
+      "id": "BP-2026-07-CCW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Cold Coffee Week",
+      "startDate": "2026-07-06",
+      "endDate": "2026-07-12",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 5,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 47,
+        "id": "BP-2026-07-CCW"
+      }
+    },
+    {
+      "id": "PP-036",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Weather-triggered offer: Cyclone alert in Tamil Nadu",
+      "startDate": "2026-07-20",
+      "endDate": "2026-07-22",
+      "actionId": "A09",
+      "segmentId": "S09",
+      "regionScope": "South",
+      "audienceSize": 123700,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 560000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 6.5,
+      "incrementalRevenueInr": 493000,
+      "revenuePerCostRupee": 0.88,
+      "signalToLaunchHours": 155,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 48,
+        "id": "PP-036"
+      }
+    },
+    {
+      "id": "PP-037",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Drink plus snack combo: Valentine's Day drink and snack combo",
+      "startDate": "2026-07-25",
+      "endDate": "2026-08-02",
+      "actionId": "A03",
+      "segmentId": "S08",
+      "regionScope": "National",
+      "audienceSize": 136000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 694000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 8,
+      "incrementalRevenueInr": 3133000,
+      "revenuePerCostRupee": 4.51,
+      "signalToLaunchHours": 355,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 49,
+        "id": "PP-037"
+      }
+    },
+    {
+      "id": "PP-038",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Menu spotlight: Cold coffee social trend",
+      "startDate": "2026-07-31",
+      "endDate": "2026-08-06",
+      "actionId": "A07",
+      "segmentId": "S12",
+      "regionScope": "National",
+      "audienceSize": 208100,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "costInr": 111000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3,
+      "incrementalRevenueInr": 883000,
+      "revenuePerCostRupee": 7.95,
+      "signalToLaunchHours": 217,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 50,
+        "id": "PP-038"
+      }
+    },
+    {
+      "id": "PP-039",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Streak challenge: Frequent member retention",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-13",
+      "actionId": "A11",
+      "segmentId": "S02",
+      "regionScope": "National",
+      "audienceSize": 121500,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 964000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 7.6,
+      "incrementalRevenueInr": 9118000,
+      "revenuePerCostRupee": 9.46,
+      "signalToLaunchHours": 462,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 51,
+        "id": "PP-039"
+      }
+    },
+    {
+      "id": "PP-040",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Free add-on with a handcrafted drink: Rival gingerbread cold foam launch",
+      "startDate": "2026-08-22",
+      "endDate": "2026-08-27",
+      "actionId": "A02",
+      "segmentId": "S12",
+      "regionScope": "National",
+      "audienceSize": 200000,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 879000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 2.3,
+      "incrementalRevenueInr": 542000,
+      "revenuePerCostRupee": 0.62,
+      "signalToLaunchHours": 260,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 52,
+        "id": "PP-040"
+      }
+    },
+    {
+      "id": "PP-041",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Drink plus snack combo: Raksha Bandhan combo",
+      "startDate": "2026-08-27",
+      "endDate": "2026-09-04",
+      "actionId": "A03",
+      "segmentId": "S08",
+      "regionScope": "National",
+      "audienceSize": 145300,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 794000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4.9,
+      "incrementalRevenueInr": 2050000,
+      "revenuePerCostRupee": 2.58,
+      "signalToLaunchHours": 317,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 53,
+        "id": "PP-041"
+      }
+    },
+    {
+      "id": "BP-2026-09-BTC",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Back to College Week",
+      "startDate": "2026-09-08",
+      "endDate": "2026-09-14",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 4,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 54,
+        "id": "BP-2026-09-BTC"
+      }
+    },
+    {
+      "id": "PP-042",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Geo-targeted paid media burst: Rival opened stores in Hyderabad",
+      "startDate": "2026-09-18",
+      "endDate": "2026-09-24",
+      "actionId": "A08",
+      "segmentId": "S01",
+      "regionScope": "South",
+      "audienceSize": 293400,
+      "holdoutPct": 15,
+      "channels": [
+        "Paid social",
+        "paid search on generic terms"
+      ],
+      "costInr": 763000,
+      "primaryKpi": "visit_lift_pct_in_trade_area",
+      "liftVsHoldoutPct": 0.7,
+      "incrementalRevenueInr": 152000,
+      "revenuePerCostRupee": 0.2,
+      "signalToLaunchHours": 189,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 55,
+        "id": "PP-042"
+      }
+    },
+    {
+      "id": "PP-043",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Drink plus snack combo: Rival breakfast combo",
+      "startDate": "2026-09-21",
+      "endDate": "2026-09-28",
+      "actionId": "A03",
+      "segmentId": "S07",
+      "regionScope": "North",
+      "audienceSize": 39300,
+      "holdoutPct": 12,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 312000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 6.8,
+      "incrementalRevenueInr": 1251000,
+      "revenuePerCostRupee": 4.01,
+      "signalToLaunchHours": 371,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 56,
+        "id": "PP-043"
+      }
+    },
+    {
+      "id": "PP-044",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Free add-on with a handcrafted drink: Monsoon special drinks trend",
+      "startDate": "2026-10-02",
+      "endDate": "2026-10-06",
+      "actionId": "A02",
+      "segmentId": "S10",
+      "regionScope": "National",
+      "audienceSize": 125400,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 525000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 7.3,
+      "incrementalRevenueInr": 777000,
+      "revenuePerCostRupee": 1.48,
+      "signalToLaunchHours": 297,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 57,
+        "id": "PP-044"
+      }
+    },
+    {
+      "id": "PP-045",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Points match for competitor loyalty members: Regional rival loyalty app shut down in the South",
+      "startDate": "2026-10-09",
+      "endDate": "2026-11-08",
+      "actionId": "A05",
+      "segmentId": "S13",
+      "regionScope": "South",
+      "audienceSize": 12400,
+      "holdoutPct": 10,
+      "channels": [
+        "Paid social",
+        "WhatsApp",
+        "landing page"
+      ],
+      "costInr": 2274000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 12.5,
+      "incrementalRevenueInr": 1315000,
+      "revenuePerCostRupee": 0.58,
+      "signalToLaunchHours": 596,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 58,
+        "id": "PP-045"
+      }
+    },
+    {
+      "id": "PP-046",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Free add-on with a handcrafted drink: Rival kesar latte launch",
+      "startDate": "2026-10-12",
+      "endDate": "2026-10-16",
+      "actionId": "A02",
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 906200,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "costInr": 3599000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 6.9,
+      "incrementalRevenueInr": 5145000,
+      "revenuePerCostRupee": 1.43,
+      "signalToLaunchHours": 283,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 59,
+        "id": "PP-046"
+      }
+    },
+    {
+      "id": "PP-047",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Gifting boost: Rival gift voucher bonus, festive season",
+      "startDate": "2026-10-18",
+      "endDate": "2026-10-28",
+      "actionId": "A14",
+      "segmentId": "S11",
+      "regionScope": "National",
+      "audienceSize": 70600,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "email",
+        "push",
+        "in-app"
+      ],
+      "costInr": 399000,
+      "primaryKpi": "gift_voucher_sales_lift_pct",
+      "liftVsHoldoutPct": 16.5,
+      "incrementalRevenueInr": 3395000,
+      "revenuePerCostRupee": 8.51,
+      "signalToLaunchHours": 231,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 60,
+        "id": "PP-047"
+      }
+    },
+    {
+      "id": "PP-048",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Bonus points on qualifying visits: Rival cut cold coffee prices in the South",
+      "startDate": "2026-10-24",
+      "endDate": "2026-10-29",
+      "actionId": "A01",
+      "segmentId": "S12",
+      "regionScope": "South",
+      "audienceSize": 71100,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 529000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3.7,
+      "incrementalRevenueInr": 310000,
+      "revenuePerCostRupee": 0.59,
+      "signalToLaunchHours": 178,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 61,
+        "id": "PP-048"
+      }
+    },
+    {
+      "id": "PP-049",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Gifting boost: Rakhi gifting",
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-10",
+      "actionId": "A14",
+      "segmentId": "S11",
+      "regionScope": "National",
+      "audienceSize": 71200,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "email",
+        "push",
+        "in-app"
+      ],
+      "costInr": 377000,
+      "primaryKpi": "gift_voucher_sales_lift_pct",
+      "liftVsHoldoutPct": 15.6,
+      "incrementalRevenueInr": 2913000,
+      "revenuePerCostRupee": 7.73,
+      "signalToLaunchHours": 156,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 62,
+        "id": "PP-049"
+      }
+    },
+    {
+      "id": "BP-2026-11-DIW",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Diwali Fest",
+      "startDate": "2026-11-05",
+      "endDate": "2026-11-09",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 16,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 63,
+        "id": "BP-2026-11-DIW"
+      }
+    },
+    {
+      "id": "PP-050",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Bonus points on qualifying visits: Summer cold coffee trend spike",
+      "startDate": "2026-11-09",
+      "endDate": "2026-11-15",
+      "actionId": "A01",
+      "segmentId": "S12",
+      "regionScope": "National",
+      "audienceSize": 236000,
+      "holdoutPct": 15,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 1716000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 8.1,
+      "incrementalRevenueInr": 2704000,
+      "revenuePerCostRupee": 1.58,
+      "signalToLaunchHours": 316,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 64,
+        "id": "PP-050"
+      }
+    },
+    {
+      "id": "PP-051",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Community giving round-up: School meals drive in the South",
+      "startDate": "2026-11-11",
+      "endDate": "2026-11-27",
+      "actionId": "A10",
+      "segmentId": "S01",
+      "regionScope": "South",
+      "audienceSize": 331100,
+      "holdoutPct": 12,
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "in-store"
+      ],
+      "costInr": 978000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 0.8,
+      "incrementalRevenueInr": 872000,
+      "revenuePerCostRupee": 0.89,
+      "signalToLaunchHours": 491,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 65,
+        "id": "PP-051"
+      }
+    },
+    {
+      "id": "PP-052",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Bonus points on qualifying visits: Occasional member visit softness mid-quarter",
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-20",
+      "actionId": "A01",
+      "segmentId": "S04",
+      "regionScope": "West",
+      "audienceSize": 198900,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 1513000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 9.5,
+      "incrementalRevenueInr": 583000,
+      "revenuePerCostRupee": 0.39,
+      "signalToLaunchHours": 165,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 66,
+        "id": "PP-052"
+      }
+    },
+    {
+      "id": "PP-053",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Drink plus snack combo: Back-to-college combo",
+      "startDate": "2026-11-18",
+      "endDate": "2026-11-27",
+      "actionId": "A03",
+      "segmentId": "S10",
+      "regionScope": "National",
+      "audienceSize": 98000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": 662000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 6.9,
+      "incrementalRevenueInr": 1291000,
+      "revenuePerCostRupee": 1.95,
+      "signalToLaunchHours": 299,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 67,
+        "id": "PP-053"
+      }
+    },
+    {
+      "id": "PP-054",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Value reassurance messaging: Rival price increase",
+      "startDate": "2026-11-19",
+      "endDate": "2026-11-28",
+      "actionId": "A12",
+      "segmentId": "S01",
+      "regionScope": "North",
+      "audienceSize": 288700,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "organic social"
+      ],
+      "costInr": 131000,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 1.2,
+      "incrementalRevenueInr": 641000,
+      "revenuePerCostRupee": 4.89,
+      "signalToLaunchHours": 173,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 68,
+        "id": "PP-054"
+      }
+    },
+    {
+      "id": "PP-055",
+      "kind": "reactive_play",
+      "type": "Reactive play",
+      "name": "Operational service notice: Oat milk constraint",
+      "startDate": "2026-11-19",
+      "endDate": "2026-11-22",
+      "actionId": "A13",
+      "segmentId": "S12",
+      "regionScope": "South",
+      "audienceSize": 46900,
+      "holdoutPct": 10,
+      "channels": [
+        "In-app",
+        "WhatsApp (utility template)",
+        "push"
+      ],
+      "costInr": 44000,
+      "primaryKpi": "support_ticket_deflection_pct",
+      "liftVsHoldoutPct": 15,
+      "incrementalRevenueInr": 0,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": 196,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 69,
+        "id": "PP-055"
+      }
+    },
+    {
+      "id": "BP-2026-12-FG",
+      "kind": "baseline_promotion",
+      "type": "Baseline promotion",
+      "name": "Festive Gifting push",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-23",
+      "actionId": null,
+      "segmentId": "S01",
+      "regionScope": "National",
+      "audienceSize": 1200000,
+      "holdoutPct": 10,
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "costInr": null,
+      "primaryKpi": "visit_lift_pct",
+      "liftVsHoldoutPct": 3,
+      "incrementalRevenueInr": null,
+      "revenuePerCostRupee": null,
+      "signalToLaunchHours": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.3 Campaign_History",
+        "row": 70,
+        "id": "BP-2026-12-FG"
+      }
+    }
+  ],
+  "note": "Names do not match dates for many reactive plays (e.g. PP-037); use history for action performance only. Baseline rows have null cost/revenue by design. BP-2026-12-FG carries a lift value although still running."
+}

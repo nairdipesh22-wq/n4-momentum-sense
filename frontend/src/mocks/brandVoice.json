@@ -1,0 +1,271 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "1.5 Brand_Voice"
+    ]
+  },
+  "entries": [
+    {
+      "id": "BV-01",
+      "type": "Pillar",
+      "text": "Craft",
+      "note": "We care about the details of a good cup.",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 2,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-02",
+      "type": "Pillar",
+      "text": "Adda",
+      "note": "We are a place to meet, talk and linger.",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 3,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-03",
+      "type": "Pillar",
+      "text": "Comfort",
+      "note": "Warm, familiar, a pause in a busy day.",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 4,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-04",
+      "type": "Pillar",
+      "text": "Everyday ritual",
+      "note": "Your usual, made well.",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 5,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-05",
+      "type": "Tone",
+      "text": "Warm, witty, desi. Short sentences. Hinglish is welcome in WhatsApp, SMS and social. Talk to one person.",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 6,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-06",
+      "type": "Punctuation",
+      "text": "At most one exclamation mark per message; at most one emoji per WhatsApp message.",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 7,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-07",
+      "type": "Words we use",
+      "text": "chai-time, adda, your usual, on us, bonus points, Republic Points",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 8,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-08",
+      "type": "Words we avoid",
+      "text": "cheapest, lowest price, price match, killer deal, mental-health terms, religious claims, competitor names",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 9,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-09",
+      "type": "Languages",
+      "text": "English by default; Hinglish for North and West; Tamil, Kannada and Telugu greetings for the South; Bengali for Kolkata festive content",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 10,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-10",
+      "type": "Channel style: WhatsApp",
+      "text": "Under 300 characters; one call-to-action button; approved template only",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 11,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-11",
+      "type": "Channel style: SMS",
+      "text": "Under 160 characters in English (70 in Hindi or Unicode); DLT sender ID first; end with the opt-out text",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 12,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-12",
+      "type": "Channel style: email",
+      "text": "Subject under 45 characters; preheader under 90; one call to action",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 13,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-13",
+      "type": "Channel style: social",
+      "text": "One idea per post; reels under 30 seconds; no more than 3 hashtags",
+      "note": null,
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 14,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-14",
+      "type": "On-brand",
+      "text": "Cold wave in Delhi? Order ahead, pick up warm. 2X Republic Points till 8pm.",
+      "note": "Weather play",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 15,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-15",
+      "type": "On-brand",
+      "text": "Aap ek free drink se bas 100 points door ho! Is hafte aaiye, baaki hum sambhal lenge.",
+      "note": "Reward nudge, Hinglish",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 16,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-16",
+      "type": "On-brand",
+      "text": "Gingerbread Latte is back till Jan 5. Same adda, festive twist.",
+      "note": "Seasonal",
+      "guardrailRefs": [],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 17,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-17",
+      "type": "Off-brand",
+      "text": "[Competitor] walon, ab yahin aao, sabse sasta!!!",
+      "note": "Names a competitor, price claim (R12, R17)",
+      "guardrailRefs": [
+        "R12",
+        "R17"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 18,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-18",
+      "type": "Off-brand",
+      "text": "Feeling low this Monday? Treat yourself.",
+      "note": "Mental-health framing (R14)",
+      "guardrailRefs": [
+        "R14"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 19,
+        "id": null
+      }
+    },
+    {
+      "id": "BV-19",
+      "type": "Off-brand",
+      "text": "Wrap our flag around your cup this Republic Day.",
+      "note": "National flag use (R34)",
+      "guardrailRefs": [
+        "R34"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.5 Brand_Voice",
+        "row": 20,
+        "id": null
+      }
+    }
+  ],
+  "note": "Entry ids BV-nn are generated sequence ids (source has none); the source row is in `source.row`. Channel limits are entries with a channel-style `type`."
+}

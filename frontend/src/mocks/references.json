@@ -1,0 +1,237 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "real_reference",
+    "dataClassNote": "Publicly reported facts with URLs, as supplied. Context only, not signal evidence. Some undated; verify before relying on them.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "Real_References"
+    ]
+  },
+  "references": [
+    {
+      "id": "RR01",
+      "brandName": "Starbucks India",
+      "brandId": "SB",
+      "statement": "Starbucks Rewards revamped with Green, Gold and a new Reserve tier; Gold by accumulating 1,000 Stars within a year of joining; lower redemption thresholds; Double Stars Days; complimentary drink customisations every Monday",
+      "dateOrBasis": "June 26, 2026",
+      "sourceUrl": "https://theprint.in/ani-press-releases/tata-starbucks-reimagines-its-loyalty-program-with-new-rewards-and-enhanced-benefits/2970810/ ; https://indiantelevision.com/mam/tata-starbucks-brews-up-rewards-revamp-with-new-reserve-membership-tier/",
+      "howItIsUsed": "Basis for the Starbucks Rewards mechanics used in the synthetic offers",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 2,
+        "id": "RR01"
+      }
+    },
+    {
+      "id": "RR02",
+      "brandName": "Starbucks India",
+      "brandId": "SB",
+      "statement": "Tata Starbucks operates over 390 stores across 54 Indian cities (50:50 joint venture of Tata Consumer Products and Starbucks)",
+      "dateOrBasis": "Company page, date not stated",
+      "sourceUrl": "https://about.starbucks.com/?p=188573",
+      "howItIsUsed": "Scale reference",
+      "dataClass": "real_reference",
+      "undated": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 3,
+        "id": "RR02"
+      }
+    },
+    {
+      "id": "RR03",
+      "brandName": "Third Wave Coffee",
+      "brandId": "TW",
+      "statement": "Winter limited-time collection with the Tiramisu Frappe, peppermint drinks and festive bakes; new all-day breakfast menu",
+      "dateOrBasis": "December 3, 2025",
+      "sourceUrl": "https://www.passionateinmarketing.com/third-wave-coffee-introduces-holiday-specials-featuring-the-viral-tiramisu-frappe/",
+      "howItIsUsed": "Pattern used for the synthetic 2026 winter menu",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 4,
+        "id": "RR03"
+      }
+    },
+    {
+      "id": "RR04",
+      "brandName": "Third Wave Coffee",
+      "brandId": "TW",
+      "statement": "Christmas Gift Box at Rs 1,499 (festive mug, s'mores, plum cake), merchandise from Rs 699 and drinks and food from Rs 289, in cafes and on the app",
+      "dateOrBasis": "About December 2024",
+      "sourceUrl": "https://www.konexionetwork.com/NewsDetails.aspx?newsid=d2fd4e82-c3d0-4504-842f-25f2532ce749",
+      "howItIsUsed": "Pattern used for the synthetic 2026 gift box",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 5,
+        "id": "RR04"
+      }
+    },
+    {
+      "id": "RR05",
+      "brandName": "Third Wave Coffee",
+      "brandId": "TW",
+      "statement": "Reached its 250th cafe; CEO says it can create offerings around Christmas, Diwali and Valentine's Day, with about 56 limited-time offerings last year",
+      "dateOrBasis": "About autumn 2026",
+      "sourceUrl": "https://www.businessworld.in/article/third-wave-coffee-s-decade-long-brew-reaches-250-caf-s-625484",
+      "howItIsUsed": "Shows that festival LTOs are routine",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 6,
+        "id": "RR05"
+      }
+    },
+    {
+      "id": "RR06",
+      "brandName": "Third Wave Coffee",
+      "brandId": "TW",
+      "statement": "Valentine's drinks announced with prices starting at Rs 305 (year not stated on the listing)",
+      "dateOrBasis": "Not stated",
+      "sourceUrl": "https://qsrmedia.com/company/third-wave-coffee",
+      "howItIsUsed": "Pattern used for the synthetic Valentine's teaser",
+      "dataClass": "real_reference",
+      "undated": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 7,
+        "id": "RR06"
+      }
+    },
+    {
+      "id": "RR07",
+      "brandName": "Zepto Cafe",
+      "brandId": "ZC",
+      "statement": "Nationwide rollout of Zepto Cafe with 148+ items including chai, coffee, breakfast and snacks",
+      "dateOrBasis": "November 2024",
+      "sourceUrl": "https://india.entrepreneur.com/news-and-trends/zepto-cafe-rolls-out-nationwide-delivering-cafe-quality/483050",
+      "howItIsUsed": "Real; the Zepto Cafe product range",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 8,
+        "id": "RR07"
+      }
+    },
+    {
+      "id": "RR08",
+      "brandName": "Zepto Cafe",
+      "brandId": "ZC",
+      "statement": "App Store listing mentions up to 40% off on the first cafe order and a signature Vietnamese cold coffee",
+      "dateOrBasis": "App Store listing, date not stated",
+      "sourceUrl": "https://apps.apple.com/us/app/-/id6683306445",
+      "howItIsUsed": "Real; the first-order offer is a continuing mechanic",
+      "dataClass": "real_reference",
+      "undated": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 9,
+        "id": "RR08"
+      }
+    },
+    {
+      "id": "RR09",
+      "brandName": "Zepto",
+      "brandId": null,
+      "statement": "Zepto Pass launched with an introductory price of Rs 19 to Rs 39 a month for most customers, offering free delivery and discounts",
+      "dateOrBasis": "February 2024",
+      "sourceUrl": "https://www.business-standard.com/companies/news/zepto-launches-loyalty-programme-offering-free-delivery-discounts-124022900611_1.html",
+      "howItIsUsed": "Basis for the Zepto Pass mechanics",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 10,
+        "id": "RR09"
+      }
+    },
+    {
+      "id": "RR10",
+      "brandName": "Zepto",
+      "brandId": null,
+      "statement": "Zepto dropped its specific 10-minute delivery claim in January 2026 after a government order to instant-delivery platforms",
+      "dateOrBasis": "January 2026 (per a research report)",
+      "sourceUrl": "https://research.contrary.com/report/zepto",
+      "howItIsUsed": "Do not use '10-minute' claims in copy",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 11,
+        "id": "RR10"
+      }
+    },
+    {
+      "id": "RR11",
+      "brandName": "Cafe Coffee Day",
+      "brandId": "CC",
+      "statement": "Third-party offer sites describe CCD Beans (1 Bean = Rs 1; up to 10% back) and app offers; confirm in the app",
+      "dateOrBasis": "Undated listing",
+      "sourceUrl": "https://www.grabon.in/cafecoffeeday-coupons/",
+      "howItIsUsed": "Basis for the Beans mechanics",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 12,
+        "id": "RR11"
+      }
+    },
+    {
+      "id": "RR12",
+      "brandName": "Chai Sutta Bar",
+      "brandId": "CS",
+      "statement": "Reached 500 stores in India in July 2023 and says it operates across about 300 cities; franchise-led",
+      "dateOrBasis": "July 2023",
+      "sourceUrl": "https://worldcoffeeportal.com/Latest/News/2023/July/Chai-Sutta-Bar-reaches-500-stores-in-India-and-pla",
+      "howItIsUsed": "Scale reference",
+      "dataClass": "real_reference",
+      "undated": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 13,
+        "id": "RR12"
+      }
+    },
+    {
+      "id": "RR13",
+      "brandName": "Chaayos",
+      "brandId": "CH",
+      "statement": "App Store listing describes India's most loved chai cafe with 80+ cafes across Delhi NCR, Mumbai, Chandigarh and Bangalore at the time",
+      "dateOrBasis": "Listing, date not stated",
+      "sourceUrl": "https://apps.apple.com/in/app/chaayos-india/id1521406820",
+      "howItIsUsed": "Scale reference (dated)",
+      "dataClass": "real_reference",
+      "undated": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Real_References",
+        "row": 14,
+        "id": "RR13"
+      }
+    }
+  ]
+}

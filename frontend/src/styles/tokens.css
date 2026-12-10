@@ -1,0 +1,102 @@
+/* Design tokens. Components read these via var(--...). No hex values in component CSS. */
+:root {
+  /* Palette: espresso, ivory, caramel */
+  --color-espresso-950: #1c110c;
+  --color-espresso-900: #26180f;
+  --color-espresso-800: #33221a;
+  --color-espresso-700: #4a3328;
+  --color-espresso-600: #66493a;
+  --color-ivory-50: #fdfaf4;
+  --color-ivory-100: #faf5ec;
+  --color-ivory-200: #f2eadb;
+  --color-ivory-300: #e7dcc7;
+  --color-caramel-300: #d9b88a;
+  --color-caramel-400: #c79f68;
+  --color-caramel-500: #b08550;
+  --color-caramel-600: #8f6a3a;
+  --color-ink-900: #2a1f19;
+  --color-ink-700: #52443b;
+  --color-ink-500: #7d6e63;
+  --color-ink-400: #9c8e83;
+
+  /* Semantic */
+  --color-bg: var(--color-ivory-100);
+  --color-surface: var(--color-ivory-50);
+  --color-surface-sunken: var(--color-ivory-200);
+  --color-border: var(--color-ivory-300);
+  --color-text: var(--color-ink-900);
+  --color-text-muted: var(--color-ink-500);
+  --color-accent: var(--color-caramel-500);
+  --color-accent-strong: var(--color-caramel-600);
+  --color-accent-soft: #f1e4cf;
+  --color-sidebar-bg: var(--color-espresso-900);
+  --color-sidebar-text: #d9cbbb;
+  --color-sidebar-text-strong: #fbf3e6;
+  --color-sidebar-active: var(--color-espresso-700);
+
+  /* Status */
+  --status-ok: #5f8567;
+  --status-ok-bg: #e4eee3;
+  --status-warn: #a9741f;
+  --status-warn-bg: #f7ead0;
+  --status-risk: #a8452f;
+  --status-risk-bg: #f5ddd5;
+  --status-info: #4f6f82;
+  --status-info-bg: #dde8ee;
+  --status-neutral: var(--color-ink-500);
+  --status-neutral-bg: var(--color-ivory-200);
+
+  /* Chart series (muted, distinguishable) */
+  --chart-1: #8f6a3a;
+  --chart-2: #4f6f82;
+  --chart-3: #5f8567;
+  --chart-4: #a8452f;
+  --chart-5: #7a5c8a;
+  --chart-6: #c79f68;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Borders and radii */
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-border);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows (warm) */
+  --shadow-sm: 0 1px 2px rgb(42 31 25 / 0.06);
+  --shadow-md: 0 4px 14px rgb(42 31 25 / 0.08);
+  --shadow-lg: 0 14px 34px rgb(42 31 25 / 0.14);
+
+  /* Layout */
+  --sidebar-width: 15.5rem;
+  --sidebar-width-rail: 4.5rem;
+  --topbar-height: 4rem;
+  --content-max: 76rem;
+  --focus-ring: 0 0 0 3px rgb(176 133 80 / 0.4);
+}

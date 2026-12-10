@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "demo_simulated",
+    "dataClassNote": "DEMO ONLY. No real campaign outcomes. Entries are illustrative UI states for the LEARN screen and carry no metrics.",
+    "generatedBy": "scripts/build-mocks.cjs"
+  },
+  "label": "SIMULATED DEMO FEEDBACK - NOT MEASURED",
+  "records": [
+    {
+      "id": "DEMO-FB-001",
+      "simulated": true,
+      "kind": "reviewer_note",
+      "refType": "offer",
+      "refId": "CC01",
+      "note": "Demo: reviewer marked this offer as overlapping Double Points Weekend (CC-2612-03).",
+      "metrics": null
+    },
+    {
+      "id": "DEMO-FB-002",
+      "simulated": true,
+      "kind": "reviewer_note",
+      "refType": "offer",
+      "refId": "SB01",
+      "note": "Demo: reviewer flagged capacity guard window (CC-2612-04).",
+      "metrics": null
+    },
+    {
+      "id": "DEMO-FB-003",
+      "simulated": true,
+      "kind": "reviewer_note",
+      "refType": "action",
+      "refId": "A15",
+      "note": "Demo: reviewer noted lead time exceeds time left to opt-in close.",
+      "metrics": null
+    }
+  ],
+  "outcomes": [],
+  "outcomesNote": "Intentionally empty: outcome measurement for new plays does not exist in the dataset."
+}

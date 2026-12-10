@@ -1,0 +1,1084 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "4.1 Action_Library",
+      "README",
+      "2.8 Channels_Comms"
+    ]
+  },
+  "costModel": {
+    "formulaText": "Cost = fixed cost + audience x send cost per 1,000 / 1,000 + audience x participation rate x reward cost per participant + media budget (A05 and A08 only). Use the midpoint of the participation range.",
+    "formula": "fixedInr + audience * sendCostPer1000Inr / 1000 + audience * ((participationLowPct + participationHighPct) / 2 / 100) * rewardCostPerParticipantInr + mediaBudgetInr",
+    "participation": "midpoint of low/high",
+    "mediaApplicableActions": [
+      "A05",
+      "A08"
+    ],
+    "blendedSendCostPer1000Inr": 350,
+    "accuracyNote": "Reproduces historical play costs about -11% to +23% for non-media actions (Step 1 check). Estimates only.",
+    "source": {
+      "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+      "sheet": "README",
+      "row": 13,
+      "id": null
+    }
+  },
+  "actions": [
+    {
+      "id": "A00",
+      "uid": "action:A00",
+      "name": "Do nothing (log and monitor)",
+      "category": "None",
+      "description": "Record the signal, set a review date, no customer-facing action.",
+      "whenToUse": "Evidence is weak, the lead time is too long, a baseline promotion already covers it, or rules block action",
+      "triggerIds": {
+        "primary": [
+          "T06",
+          "T17",
+          "T23",
+          "T25",
+          "T27",
+          "T30",
+          "T32"
+        ],
+        "alternatives": [
+          "T16",
+          "T19",
+          "T20",
+          "T26"
+        ]
+      },
+      "triggersRaw": "T06, T17, T23, T25, T27, T30, T32 (alt: T16, T19, T20, T26)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [],
+      "minLeadTimeHours": 0,
+      "typicalDurationDays": 0,
+      "costModelText": "none",
+      "cost": {
+        "fixedInr": 0,
+        "sendCostPer1000Inr": 0,
+        "rewardCostPerParticipantInr": 0,
+        "participationLowPct": 0,
+        "participationHighPct": 0,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Always a valid answer; use when evidence, fit, timing or rules do not support action.",
+      "guardrailRefs": [],
+      "earnRuleRefs": [],
+      "primaryKpi": "n/a",
+      "history": {
+        "pastPlaysN": 0,
+        "liftP25Pct": null,
+        "liftMedianPct": null,
+        "liftP75Pct": null
+      },
+      "example": "Log, set a review date",
+      "mainRisk": "Missing a real opportunity",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 2,
+        "id": "A00"
+      }
+    },
+    {
+      "id": "A01",
+      "uid": "action:A01",
+      "name": "Bonus points on qualifying visits",
+      "category": "Loyalty",
+      "description": "2X or 3X Republic Points on visits in a defined window for a targeted segment.",
+      "whenToUse": "Competitor loyalty launch, earn-rate dip, goodwill after an incident",
+      "triggerIds": {
+        "primary": [
+          "T03",
+          "T09",
+          "T24"
+        ],
+        "alternatives": [
+          "T01",
+          "T10",
+          "T12"
+        ]
+      },
+      "triggersRaw": "T03, T09, T24 (alt: T01, T10, T12)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any segment except those blocked by Rule R29 in baseline windows",
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 5,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 100000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 50,
+        "participationLowPct": 10,
+        "participationHighPct": 16,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Cannot overlap Double Points Weekend (Dec 19-20) or New Year Reset (Jan 4-10) for the same audience (R29).",
+      "guardrailRefs": [
+        "R29"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 6,
+        "liftP25Pct": 4.4,
+        "liftMedianPct": 7.2,
+        "liftP75Pct": 9.5
+      },
+      "example": "2X points on visits until Sunday for lapsing members in the North",
+      "mainRisk": "Cannibalizes baseline promotions; liability grows with participation",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 3,
+        "id": "A01"
+      }
+    },
+    {
+      "id": "A02",
+      "uid": "action:A02",
+      "name": "Free add-on with a handcrafted drink",
+      "category": "Loyalty",
+      "description": "Free extra shot, oat milk, syrup or cold foam with any handcrafted drink.",
+      "whenToUse": "Competitor product launch, trend where add-ons fit",
+      "triggerIds": {
+        "primary": [],
+        "alternatives": [
+          "T15",
+          "T22"
+        ]
+      },
+      "triggersRaw": "(alt: T15, T22)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 4,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 80000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 40,
+        "participationLowPct": 6,
+        "participationHighPct": 10,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Add-on value capped at Rs 60 (R21).",
+      "guardrailRefs": [
+        "R21"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 3,
+        "liftP25Pct": 2.3,
+        "liftMedianPct": 6.9,
+        "liftP75Pct": 7.3
+      },
+      "example": "Free cold foam with any handcrafted drink this weekend",
+      "mainRisk": "Margin if take rate is high",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 4,
+        "id": "A02"
+      }
+    },
+    {
+      "id": "A03",
+      "uid": "action:A03",
+      "name": "Drink plus snack combo",
+      "category": "Loyalty",
+      "description": "Fixed-price drink and snack pairing for a targeted segment.",
+      "whenToUse": "Scheduled moments where pairing helps (Valentine's Day, Rakhi)",
+      "triggerIds": {
+        "primary": [],
+        "alternatives": []
+      },
+      "triggersRaw": null,
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [
+        "WhatsApp",
+        "SMS",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 48,
+      "typicalDurationDays": 7,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 150000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 70,
+        "participationLowPct": 4,
+        "participationHighPct": 8,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Discount depth up to 25% (R21). Do not feature items with active stock-outs.",
+      "guardrailRefs": [
+        "R21"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 4,
+        "liftP25Pct": 6.8,
+        "liftMedianPct": 6.8,
+        "liftP75Pct": 6.9
+      },
+      "example": "Gingerbread Latte and a Bun Maska for Rs 299",
+      "mainRisk": "Discount depth rule (25%)",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 5,
+        "id": "A03"
+      }
+    },
+    {
+      "id": "A04",
+      "uid": "action:A04",
+      "name": "Win-back offer",
+      "category": "Loyalty",
+      "description": "300 bonus points after the next visit for lapsing and lapsed members.",
+      "whenToUse": "Lapsing or lapsed cohort growth; competitor win-back campaigns",
+      "triggerIds": {
+        "primary": [
+          "T10"
+        ],
+        "alternatives": []
+      },
+      "triggersRaw": "T10",
+      "eligibleSegmentIds": [
+        "S05",
+        "S06"
+      ],
+      "eligibleSegmentsText": "S05, S06",
+      "channels": [
+        "WhatsApp",
+        "SMS"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 14,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 125000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 30,
+        "participationLowPct": 9,
+        "participationHighPct": 14,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Needs an expiry date on the offer (14 days is the norm).",
+      "guardrailRefs": [],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 5,
+        "liftP25Pct": 7.7,
+        "liftMedianPct": 11.1,
+        "liftP75Pct": 11.2
+      },
+      "example": "300 bonus points after your next visit, good for 14 days",
+      "mainRisk": "Needs an expiry; low-value visits",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 6,
+        "id": "A04"
+      }
+    },
+    {
+      "id": "A05",
+      "uid": "action:A05",
+      "name": "Points match for competitor loyalty members",
+      "category": "Loyalty",
+      "description": "1,500 bonus points (valid 30 days) for members who show an active account with another coffee loyalty program.",
+      "whenToUse": "Competitor loyalty devaluation or shutdown with a primary source",
+      "triggerIds": {
+        "primary": [
+          "T01"
+        ],
+        "alternatives": []
+      },
+      "triggersRaw": "T01",
+      "eligibleSegmentIds": [
+        "S13"
+      ],
+      "eligibleSegmentsText": "S13 plus non-member prospects",
+      "channels": [
+        "Paid social",
+        "WhatsApp",
+        "landing page"
+      ],
+      "minLeadTimeHours": 120,
+      "typicalDurationDays": 30,
+      "costModelText": "fixed + sends + participation x reward + media",
+      "cost": {
+        "fixedInr": 750000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 350,
+        "participationLowPct": 0.5,
+        "participationHighPct": 1.5,
+        "mediaBudgetLowInr": 600000,
+        "mediaBudgetHighInr": 1500000
+      },
+      "legalReviewRequired": true,
+      "restrictionsText": "Legal terms 72h, proof of an active competitor account required, max 25,000 matches, never name the competitor (R12, R20).",
+      "guardrailRefs": [
+        "R12",
+        "R20"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 2,
+        "liftP25Pct": 12.5,
+        "liftMedianPct": 12.7,
+        "liftP75Pct": 12.8
+      },
+      "example": "Show an active account with another coffee loyalty program and get 1,500 bonus points",
+      "mainRisk": "Legal terms; cap 25,000; competitor naming ban",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 7,
+        "id": "A05"
+      }
+    },
+    {
+      "id": "A06",
+      "uid": "action:A06",
+      "name": "Daypart points boost",
+      "category": "Loyalty",
+      "description": "2X points in a 3-hour window (morning or evening) for a targeted segment.",
+      "whenToUse": "Competitor free-item or daypart offers; morning or evening softness",
+      "triggerIds": {
+        "primary": [
+          "T19",
+          "T21",
+          "T28"
+        ],
+        "alternatives": [
+          "T08",
+          "T24",
+          "T31"
+        ]
+      },
+      "triggersRaw": "T19, T21, T28 (alt: T08, T24, T31)",
+      "eligibleSegmentIds": [
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S12"
+      ],
+      "eligibleSegmentsText": "S07, S08, S09, S10, S12 or any",
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 5,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 60000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 30,
+        "participationLowPct": 8,
+        "participationHighPct": 12,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Respect the 9am to 9pm promotional window and caps (R04, R05).",
+      "guardrailRefs": [
+        "R04",
+        "R05"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 5,
+        "liftP25Pct": 3.1,
+        "liftMedianPct": 4,
+        "liftP75Pct": 4.5
+      },
+      "example": "2X points from 7 to 10am on Fridays in six cities",
+      "mainRisk": "9am to 9pm window and frequency cap",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 8,
+        "id": "A06"
+      }
+    },
+    {
+      "id": "A07",
+      "uid": "action:A07",
+      "name": "Menu spotlight",
+      "category": "Content",
+      "description": "In-app hero, WhatsApp and organic social featuring a menu item. No discount.",
+      "whenToUse": "Menu launches, trends, scheduled moments. No discount",
+      "triggerIds": {
+        "primary": [
+          "T07",
+          "T08",
+          "T15",
+          "T22",
+          "T31"
+        ],
+        "alternatives": [
+          "T04",
+          "T09",
+          "T11",
+          "T13",
+          "T14",
+          "T18",
+          "T29"
+        ]
+      },
+      "triggersRaw": "T07, T08, T15, T22, T31 (alt: T04, T09, T11, T13, T14, T18, T29)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "organic social"
+      ],
+      "minLeadTimeHours": 12,
+      "typicalDurationDays": 5,
+      "costModelText": "fixed + sends",
+      "cost": {
+        "fixedInr": 40000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 0,
+        "participationLowPct": 0,
+        "participationHighPct": 0,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Only items available in the targeted geography (R25) and in stock.",
+      "guardrailRefs": [
+        "R25"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 6,
+        "liftP25Pct": 2.8,
+        "liftMedianPct": 2.9,
+        "liftP75Pct": 3.4
+      },
+      "example": "Hero card and WhatsApp for the Gingerbread Latte, no discount",
+      "mainRisk": "Item must be available and in stock",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 9,
+        "id": "A07"
+      }
+    },
+    {
+      "id": "A08",
+      "uid": "action:A08",
+      "name": "Geo-targeted paid media burst",
+      "category": "Media",
+      "description": "Paid social and maps ads in defined trade areas or metros.",
+      "whenToUse": "Competitor openings or closings; local events",
+      "triggerIds": {
+        "primary": [
+          "T04"
+        ],
+        "alternatives": [
+          "T07",
+          "T21"
+        ]
+      },
+      "triggersRaw": "T04 (alt: T07, T21)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Prospects and members in geo",
+      "channels": [
+        "Paid social",
+        "paid search on generic terms"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 7,
+      "costModelText": "media budget",
+      "cost": {
+        "fixedInr": 0,
+        "sendCostPer1000Inr": 0,
+        "rewardCostPerParticipantInr": 0,
+        "participationLowPct": 0,
+        "participationHighPct": 0,
+        "mediaBudgetLowInr": 200000,
+        "mediaBudgetHighInr": 1500000
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "No competitor brand terms, no competitor references (R12, R23).",
+      "guardrailRefs": [
+        "R12",
+        "R23"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct_in_trade_area",
+      "history": {
+        "pastPlaysN": 4,
+        "liftP25Pct": 0.7,
+        "liftMedianPct": 0.8,
+        "liftP75Pct": 1
+      },
+      "example": "Paid social around six new competitor stores in Chennai",
+      "mainRisk": "No competitor references",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 10,
+        "id": "A08"
+      }
+    },
+    {
+      "id": "A09",
+      "uid": "action:A09",
+      "name": "Weather-triggered offer",
+      "category": "Engagement",
+      "description": "Hot drink points boost with an order-ahead nudge in pin codes under an official alert (cold wave, fog, cyclone, heavy rain).",
+      "whenToUse": "Official cold wave, fog, heavy rain or cyclone alert in covered pin codes",
+      "triggerIds": {
+        "primary": [
+          "T05"
+        ],
+        "alternatives": []
+      },
+      "triggersRaw": "T05",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any, filtered to alert pin codes",
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 12,
+      "typicalDurationDays": 2,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 100000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 35,
+        "participationLowPct": 8,
+        "participationHighPct": 14,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Official alert required; safety-first copy (R19).",
+      "guardrailRefs": [
+        "R19"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 5,
+        "liftP25Pct": 8.7,
+        "liftMedianPct": 10.2,
+        "liftP75Pct": 13.1
+      },
+      "example": "Cold wave in Delhi: order ahead, 2X points until 8pm in alert pin codes",
+      "mainRisk": "Safety copy; alert must be active",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 11,
+        "id": "A09"
+      }
+    },
+    {
+      "id": "A10",
+      "uid": "action:A10",
+      "name": "Community giving round-up",
+      "category": "Engagement",
+      "description": "Round-up donation at checkout with points match for members.",
+      "whenToUse": "Community need in a state with stores",
+      "triggerIds": {
+        "primary": [
+          "T18"
+        ],
+        "alternatives": []
+      },
+      "triggersRaw": "T18",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [
+        "In-app",
+        "WhatsApp",
+        "in-store"
+      ],
+      "minLeadTimeHours": 72,
+      "typicalDurationDays": 14,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 500000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 25,
+        "participationLowPct": 3,
+        "participationHighPct": 6,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Fixed cost includes up to Rs 3,00,000 donation match. Brand pillar: Community (adda).",
+      "guardrailRefs": [],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 2,
+        "liftP25Pct": 0.8,
+        "liftMedianPct": 0.8,
+        "liftP75Pct": 0.8
+      },
+      "example": "Round up for Meals for Many, we match in points",
+      "mainRisk": "Legal for chance-based mechanics",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 12,
+        "id": "A10"
+      }
+    },
+    {
+      "id": "A11",
+      "uid": "action:A11",
+      "name": "Streak challenge",
+      "category": "Engagement",
+      "description": "Complete a set number of visits in 14 days to earn bonus points.",
+      "whenToUse": "Frequent-member retention; points expiry nudges; retention against competitor price cuts",
+      "triggerIds": {
+        "primary": [],
+        "alternatives": [
+          "T02",
+          "T28"
+        ]
+      },
+      "triggersRaw": "(alt: T02, T28)",
+      "eligibleSegmentIds": [
+        "S16"
+      ],
+      "eligibleSegmentsText": "Any segment, S16 for near-reward nudges",
+      "channels": [
+        "WhatsApp",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 48,
+      "typicalDurationDays": 14,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 150000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 80,
+        "participationLowPct": 6,
+        "participationHighPct": 10,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "No chance-based mechanics (R24).",
+      "guardrailRefs": [
+        "R24"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 3,
+        "liftP25Pct": 4,
+        "liftMedianPct": 7.6,
+        "liftP75Pct": 9
+      },
+      "example": "5 visits in 14 days for 300 bonus points",
+      "mainRisk": "Frequency cap; no chance-based rewards",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 13,
+        "id": "A11"
+      }
+    },
+    {
+      "id": "A12",
+      "uid": "action:A12",
+      "name": "Value reassurance messaging",
+      "category": "Content",
+      "description": "In-app card and organic social about quality and perks. No discount and no price claims.",
+      "whenToUse": "Competitor price cut or price increase. Never match or claim a price",
+      "triggerIds": {
+        "primary": [
+          "T02",
+          "T20"
+        ],
+        "alternatives": [
+          "T03"
+        ]
+      },
+      "triggersRaw": "T02, T20 (alt: T03)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [
+        "In-app",
+        "organic social"
+      ],
+      "minLeadTimeHours": 12,
+      "typicalDurationDays": 7,
+      "costModelText": "fixed + sends",
+      "cost": {
+        "fixedInr": 40000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 0,
+        "participationLowPct": 0,
+        "participationHighPct": 0,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "No lowest price, price freeze or price match claims (R17).",
+      "guardrailRefs": [
+        "R17"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 3,
+        "liftP25Pct": 0.4,
+        "liftMedianPct": 1.2,
+        "liftP75Pct": 1.3
+      },
+      "example": "In-app card about perks and quality; no price claims",
+      "mainRisk": "Price claim breach",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 14,
+        "id": "A12"
+      }
+    },
+    {
+      "id": "A13",
+      "uid": "action:A13",
+      "name": "Operational service notice",
+      "category": "Service",
+      "description": "Factual notice about availability, hours, app issues or closures with substitutions.",
+      "whenToUse": "App incident, supply constraint, holiday hours",
+      "triggerIds": {
+        "primary": [
+          "T12",
+          "T13",
+          "T29"
+        ],
+        "alternatives": []
+      },
+      "triggersRaw": "T12, T13, T29",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Affected members",
+      "channels": [
+        "In-app",
+        "WhatsApp (utility template)",
+        "push"
+      ],
+      "minLeadTimeHours": 6,
+      "typicalDurationDays": 3,
+      "costModelText": "fixed + sends",
+      "cost": {
+        "fixedInr": 30000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 0,
+        "participationLowPct": 0,
+        "participationHighPct": 0,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Operations sign-off; no promotional content (R28).",
+      "guardrailRefs": [
+        "R28"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "support_ticket_deflection_pct",
+      "history": {
+        "pastPlaysN": 3,
+        "liftP25Pct": 15,
+        "liftMedianPct": 25.5,
+        "liftP75Pct": 28.7
+      },
+      "example": "UPI payment issue notice with fix date",
+      "mainRisk": "Needs Operations sign-off",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 15,
+        "id": "A13"
+      }
+    },
+    {
+      "id": "A14",
+      "uid": "action:A14",
+      "name": "Gifting boost",
+      "category": "Loyalty",
+      "description": "Bonus points or bonus voucher value on e-gift voucher purchases.",
+      "whenToUse": "Gifting season; competitor voucher promotions",
+      "triggerIds": {
+        "primary": [
+          "T11"
+        ],
+        "alternatives": []
+      },
+      "triggersRaw": "T11",
+      "eligibleSegmentIds": [
+        "S11",
+        "S01"
+      ],
+      "eligibleSegmentsText": "S11, S01",
+      "channels": [
+        "WhatsApp",
+        "email",
+        "push",
+        "in-app"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 10,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 100000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 80,
+        "participationLowPct": 3,
+        "participationHighPct": 6,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "RBI rules for vouchers apply; last send before the Dec 25 freeze (R06).",
+      "guardrailRefs": [
+        "R06"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "gift_voucher_sales_lift_pct",
+      "history": {
+        "pastPlaysN": 2,
+        "liftP25Pct": 15.6,
+        "liftMedianPct": 16.1,
+        "liftP75Pct": 16.5
+      },
+      "example": "500 bonus points on Rs 2,000 of e-gift vouchers",
+      "mainRisk": "Send freeze on Dec 25; RBI voucher rules",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 16,
+        "id": "A14"
+      }
+    },
+    {
+      "id": "A15",
+      "uid": "action:A15",
+      "name": "Delivery partner promotion",
+      "category": "Partner",
+      "description": "Reduced or free delivery fees on partner apps with featured placement.",
+      "whenToUse": "Delivery partner promotions with an opt-in deadline",
+      "triggerIds": {
+        "primary": [
+          "T14"
+        ],
+        "alternatives": [
+          "T05"
+        ]
+      },
+      "triggersRaw": "T14 (alt: T05)",
+      "eligibleSegmentIds": [
+        "S14",
+        "S09"
+      ],
+      "eligibleSegmentsText": "S14, S09",
+      "channels": [
+        "Partner app",
+        "push"
+      ],
+      "minLeadTimeHours": 24,
+      "typicalDurationDays": 3,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 250000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 70,
+        "participationLowPct": 2,
+        "participationHighPct": 4,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Partner opt-in deadlines apply; check the signal for dates.",
+      "guardrailRefs": [],
+      "earnRuleRefs": [],
+      "primaryKpi": "delivery_order_lift_pct",
+      "history": {
+        "pastPlaysN": 2,
+        "liftP25Pct": 2.2,
+        "liftMedianPct": 4.4,
+        "liftP75Pct": 6.6
+      },
+      "example": "Zero delivery fee on ZoomEats for the weekend",
+      "mainRisk": "Partner opt-in deadline",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 17,
+        "id": "A15"
+      }
+    },
+    {
+      "id": "A16",
+      "uid": "action:A16",
+      "name": "Partner co-promotion",
+      "category": "Partner",
+      "description": "Co-branded perk with a streaming, music, bank or fitness partner.",
+      "whenToUse": "Partner RFP or co-promotion with 21 or more days of lead time",
+      "triggerIds": {
+        "primary": [],
+        "alternatives": [
+          "T23"
+        ]
+      },
+      "triggersRaw": "(alt: T23)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "Any",
+      "channels": [
+        "Partner channels",
+        "WhatsApp",
+        "in-app"
+      ],
+      "minLeadTimeHours": 504,
+      "typicalDurationDays": 28,
+      "costModelText": "fixed + sends + participation x reward",
+      "cost": {
+        "fixedInr": 1800000,
+        "sendCostPer1000Inr": 350,
+        "rewardCostPerParticipantInr": 45,
+        "participationLowPct": 3,
+        "participationHighPct": 5,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": true,
+      "restrictionsText": "21-day lead time and signed agreement (R27).",
+      "guardrailRefs": [
+        "R27"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "visit_lift_pct",
+      "history": {
+        "pastPlaysN": 0,
+        "liftP25Pct": null,
+        "liftMedianPct": null,
+        "liftP75Pct": null
+      },
+      "example": "Co-branded perk with a streaming partner",
+      "mainRisk": "21-day lead time and contract",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 18,
+        "id": "A16"
+      }
+    },
+    {
+      "id": "A17",
+      "uid": "action:A17",
+      "name": "Hold and escalate",
+      "category": "Governance",
+      "description": "No customer-facing action. Escalate to Brand, Comms, Security, HR or Legal.",
+      "whenToUse": "Brand risk, misinformation, fraud, crises",
+      "triggerIds": {
+        "primary": [
+          "T16",
+          "T26"
+        ],
+        "alternatives": [
+          "T17",
+          "T25",
+          "T32"
+        ]
+      },
+      "triggersRaw": "T16, T26 (alt: T17, T25, T32)",
+      "eligibleSegmentIds": [],
+      "eligibleSegmentsText": "n/a",
+      "channels": [
+        "Internal"
+      ],
+      "minLeadTimeHours": 2,
+      "typicalDurationDays": 0,
+      "costModelText": "none",
+      "cost": {
+        "fixedInr": 0,
+        "sendCostPer1000Inr": 0,
+        "rewardCostPerParticipantInr": 0,
+        "participationLowPct": 0,
+        "participationHighPct": 0,
+        "mediaBudgetLowInr": 0,
+        "mediaBudgetHighInr": 0
+      },
+      "legalReviewRequired": false,
+      "restrictionsText": "Use for brand risk, misinformation about Roast Republic, fraud, crises (R13, R18).",
+      "guardrailRefs": [
+        "R13",
+        "R18"
+      ],
+      "earnRuleRefs": [],
+      "primaryKpi": "n/a",
+      "history": {
+        "pastPlaysN": 0,
+        "liftP25Pct": null,
+        "liftMedianPct": null,
+        "liftP75Pct": null
+      },
+      "example": "Escalate to Comms and Brand Protection; no customer message",
+      "mainRisk": "None; defensive",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "4.1 Action_Library",
+        "row": 19,
+        "id": "A17"
+      }
+    }
+  ],
+  "note": "A00 = do nothing; A17 = hold and escalate. Null lift = not in source. n < 5 past plays should show a small-sample warning."
+}
