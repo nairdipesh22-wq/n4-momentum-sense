@@ -5,10 +5,8 @@ import json
 import logging
 import os
 import re
-import sqlite3
 import threading
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -20,7 +18,8 @@ from .trigger_mapping import (
 )
 from .workflow import configured_recommendation_graph, engine_identity
 from .insights import signal_summary
-from .reviews import register_decision, review_tables
+from .reviews import review_snapshot
+from .store import as_store
 from .playbook import action_item, estimate, resolve_playbook
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -43,34 +42,25 @@ class CachedGraph:
     Set NXT24_REASONING_CACHE=off to disable.
     """
 
-    def __init__(self, graph, database: Path, namespace: str):
-        self.graph, self.database, self.namespace = graph, database, namespace
+    def __init__(self, graph, store, namespace: str):
+        self.graph, self.store, self.namespace = graph, as_store(store), namespace
         self.enabled = os.getenv("NXT24_REASONING_CACHE", "on").strip().lower() != "off"
         self.hits = 0
         self._lock = threading.Lock()
-
-    def _connect(self):
-        self.database.parent.mkdir(parents=True, exist_ok=True)
-        connection = sqlite3.connect(self.database, timeout=30)
-        connection.execute("CREATE TABLE IF NOT EXISTS reasoning_cache (key TEXT PRIMARY KEY, result TEXT NOT NULL)")
-        return connection
 
     def invoke(self, state):
         if not self.enabled:
             return self.graph.invoke(state)
         canonical = json.dumps(state["recommendation_input"], sort_keys=True, default=str)
         key = hashlib.sha256(f"{self.namespace}\n{canonical}".encode()).hexdigest()
-        with closing(self._connect()) as connection:
-            row = connection.execute("SELECT result FROM reasoning_cache WHERE key=?", (key,)).fetchone()
-        if row:
+        cached = self.store.cache_get(key)
+        if cached is not None:
             with self._lock:
                 self.hits += 1
-            return {**state, "recommendation": json.loads(row[0])}
+            return {**state, "recommendation": cached}
         result = self.graph.invoke(state)
         if result["recommendation"].get("reasoning"):
-            with closing(self._connect()) as connection, connection:
-                connection.execute("INSERT OR REPLACE INTO reasoning_cache VALUES (?, ?)",
-                                   (key, json.dumps(result["recommendation"])))
+            self.store.cache_put(key, result["recommendation"])
         return result
 
 
@@ -243,7 +233,8 @@ def evaluate_event(brand, offer_id, observations, as_of, sheets, graph, audience
             "poster_ids": sorted({item["poster_id"] for item in rows if item["poster_id"]})}
 
 
-def run_replay(root: Path, database: Path, as_of: datetime, audience: int, selector=None):
+def run_replay(root: Path, store, as_of: datetime, audience: int, selector=None):
+    store = as_store(store)
     run_id = uuid4().hex
     stages = []
 
@@ -269,7 +260,7 @@ def run_replay(root: Path, database: Path, as_of: datetime, audience: int, selec
             }
             stage("trigger_mapping_validated", mapped=mapping_report["mapped"],
                   no_trigger=mapping_report["no_trigger"], issues=len(issues))
-        graph = CachedGraph(configured_recommendation_graph(selector), database, engine_identity())
+        graph = CachedGraph(configured_recommendation_graph(selector), store, engine_identity())
         offers = []
         for (brand, offer_id), observations in groups.items():
             visible = [row for row in observations if datetime.fromisoformat(row["received_at"]) <= as_of]
@@ -291,17 +282,16 @@ def run_replay(root: Path, database: Path, as_of: datetime, audience: int, selec
                   "trigger_labels": {row["trigger_id"]: row["name"] for row in sheets["brand", "4.2 Triggers"]},
                   "counts": {"sheets": len(sheets), "offers": len(events), "images": len(photos),
                              "messages": sum(len(e["evidence"]) for e in events)}}
-        database.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(database) as connection:
-            connection.execute("PRAGMA journal_mode=WAL")
-            connection.execute("CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
-            review_tables(connection)
-            for event in events:
-                event["review_id"] = register_decision(connection, event["decision"], {
-                    "source": "workbook_replay", "as_of": result["as_of"], "audience": audience,
-                    "action_items": event["action_items"],
-                })
-            connection.execute("INSERT INTO runs VALUES (?, ?)", (run_id, json.dumps(result)))
+        reviews = []
+        for event in events:
+            event["review_id"], snapshot = review_snapshot(event["decision"], {
+                "source": "workbook_replay", "as_of": result["as_of"], "audience": audience,
+                "action_items": event["action_items"],
+            })
+            reviews.append((event["review_id"], snapshot))
+        store.register_reviews(reviews)
+        store.save_run(result)
+        log.info("run=%s stored in %s", run_id, store.name)
         return result
     except Exception:
         log.exception("run=%s stage=failed", run_id)

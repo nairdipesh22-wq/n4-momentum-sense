@@ -174,6 +174,41 @@ fails, times out or refuses, the decision is returned without a note.
   repeating a replay is instant and free. Bump `PROMPT_VERSION` in `reasoning.py` whenever
   the prompt changes.
 
+## App state: DynamoDB + S3
+
+The dashboard's state is shared through AWS instead of a local SQLite file:
+
+| Data | Where |
+|---|---|
+| Reviews, feedback, decision history | DynamoDB `nxt24-momentum-sense-dev` |
+| Manual signals and their analyses | DynamoDB |
+| Latest Live Watch scan | DynamoDB |
+| Reasoning-note cache (30-day TTL) | DynamoDB |
+| Full replay runs (gzip JSON) | S3 `nxt24-momentum-sense-dev-881904536864-us-west-2`, indexed in DynamoDB |
+
+Runs go to S3 because one run is about 5 KB per offer, and a DynamoDB item stops at 400 KB.
+The item layout is documented at the top of
+[`recommendation/store.py`](../recommendation/store.py). Both resources are in
+`envs/dev/main.tf`.
+
+```bash
+python3 -m recommendation.serve                  # DynamoDB + S3 (default)
+python3 -m recommendation.serve --store sqlite   # local file runtime/nxt24.sqlite3
+```
+
+With plain uvicorn or in tests, the default is SQLite. Set `NXT24_STORE=dynamodb` to switch.
+Override the resource names with `NXT24_DYNAMODB_TABLE`, `NXT24_RUNS_BUCKET` and
+`NXT24_AWS_REGION`.
+
+- **Review rules hold in DynamoDB.** A decision can be reviewed only once (a conditional
+  write; the concurrent-review test lets exactly one of five reviewers win). Re-registering a
+  replayed decision never resets its review.
+- **Latency is mostly distance.** From India each DynamoDB call takes about 270 ms to
+  us-west-2. A cached replay takes about 3 s and opening the dashboard about 0.6 s. Running the
+  app in AWS, or moving the table and bucket to `ap-south-1`, would bring calls to about 10–30 ms.
+- **Tests** run the same storage contract against SQLite and against DynamoDB + S3 mocked by
+  `moto` (`pip install -r requirements-dev.txt`). They never touch real AWS.
+
 ## Test locally before deploying
 
 ```bash
@@ -204,6 +239,7 @@ To add another environment, copy `envs/dev` to `envs/<name>` and change
 terraform -chdir=infra/terraform/envs/dev destroy -var image_tag=unused
 ```
 
-In `dev`, the ECR repository is force-deleted along with its images.
+In `dev`, the ECR repository is force-deleted along with its images, and the S3 bucket
+with its runs. The DynamoDB table has deletion protection off in `dev` only.
 AgentCore's CloudWatch log groups are created by the service and are left
 behind.
