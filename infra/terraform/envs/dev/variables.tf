@@ -32,3 +32,21 @@ variable "log_level" {
   type        = string
   default     = "INFO"
 }
+
+variable "api_image_tag" {
+  description = "Tag of the FastAPI image in the API ECR repository. Defaults to image_tag."
+  type        = string
+  default     = null
+}
+
+variable "site_username" {
+  description = "Basic-auth user name for the web app. The password is generated; read it with `terraform output -raw site_password`."
+  type        = string
+  default     = "momentum"
+}
+
+variable "site_auth_enabled" {
+  description = "Require the basic-auth password at CloudFront. Turn off only for a site with its own login."
+  type        = bool
+  default     = true
+}

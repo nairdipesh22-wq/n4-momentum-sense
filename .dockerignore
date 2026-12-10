@@ -1,4 +1,8 @@
 **
 !infra/docker/requirements.txt
+!infra/docker/api_entrypoint.py
+!requirements.txt
 !recommendation/
-recommendation/__pycache__/
+!web/
+**/__pycache__/
+**/.DS_Store

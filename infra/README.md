@@ -209,6 +209,41 @@ Override the resource names with `NXT24_DYNAMODB_TABLE`, `NXT24_RUNS_BUCKET` and
 - **Tests** run the same storage contract against SQLite and against DynamoDB + S3 mocked by
   `moto` (`pip install -r requirements-dev.txt`). They never touch real AWS.
 
+## Web app: React frontend + FastAPI on AWS
+
+`infra/scripts/deploy.sh` also deploys the web app behind a single CloudFront URL:
+
+```
+Browser -> CloudFront (basic auth) -+- /*                                -> S3 (React build, private, OAC)
+                                    +- /api/* /health /docs /openapi.json -> ALB -> ECS Fargate (FastAPI, ARM64)
+                                                                              -> AgentCore runtime, DynamoDB, S3
+```
+
+- **Frontend** (`modules/frontend-site`): `frontend/dist` in a private bucket. A CloudFront Function checks the
+  basic-auth password on every request and serves `index.html` for React routes. API paths are never cached.
+- **API** (`modules/api-service`): `infra/docker/Dockerfile.api` on Fargate in the default VPC, one task
+  (1 vCPU, 2 GB). The load balancer only accepts CloudFront's origin-facing addresses and a secret
+  `X-Origin-Verify` header, so the API is not reachable around the password.
+- **Dataset**: the Excel workbooks and posters are not in the image. `deploy.sh` syncs `DATASET_DIR`
+  (default `$NXT24_DATASET_DIR` or `~/Downloads/OneDrive_1_12-10-2026`) to `s3://<runs bucket>/dataset/`, and the
+  container copies it to `/tmp/dataset` at startup. After changing the workbooks, re-run the deploy or
+  force a new ECS deployment.
+
+```bash
+infra/scripts/deploy.sh dev                                      # everything
+AGENT_IMAGE_TAG=<running tag> infra/scripts/deploy.sh dev        # leave the AgentCore image as is
+infra/scripts/deploy-frontend.sh dev                             # frontend only
+
+terraform -chdir=infra/terraform/envs/dev output -raw site_url
+terraform -chdir=infra/terraform/envs/dev output -raw site_password   # user: momentum
+aws logs tail "$(terraform -chdir=infra/terraform/envs/dev output -raw api_log_group)" --follow
+```
+
+Cost while running is roughly $25-40/month (load balancer and one Fargate task); CloudFront and S3 are
+pennies at demo traffic. The password lives in Terraform state and in the CloudFront Function code;
+rotate it with `terraform apply -replace=random_password.site`. For anything beyond a demo, put Cognito
+or another login in front instead.
+
 ## Test locally before deploying
 
 ```bash
