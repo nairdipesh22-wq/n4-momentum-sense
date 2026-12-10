@@ -1,0 +1,422 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "Posters sheet is empty. Metadata below was transcribed visually from the 14 images (Step 1 section 5) and linked via related_poster_id. Each image carries a \"SYNTHETIC SAMPLE\" overlay.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "Posters (empty)",
+      "Emails",
+      "SMS",
+      "WhatsApp"
+    ]
+  },
+  "posters": [
+    {
+      "id": "PST-01",
+      "offerId": "SB01",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "fileName": "PST-01_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-01_photo.jpg",
+      "widthPx": 1800,
+      "heightPx": 1200,
+      "orientation": "landscape",
+      "headline": "Double Stars on Christmas Eve",
+      "keyTerms": "Dec 24 only, pay with app, 2X",
+      "hasHindiLine": false,
+      "altText": "Double Stars on Christmas Eve. Dec 24 only, pay with app, 2X. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-009",
+        "WAM-005",
+        "SMS-008"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": false,
+      "source": {
+        "image": "PST-01_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-02",
+      "offerId": "SB04",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "fileName": "PST-02_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-02_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Stars Streak for 2027",
+      "keyTerms": "Jan 4-17, 5 visits, 150 bonus Stars, opt in",
+      "hasHindiLine": false,
+      "altText": "Stars Streak for 2027. Jan 4-17, 5 visits, 150 bonus Stars, opt in. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-017",
+        "SMS-021",
+        "WAM-014"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-02_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-03",
+      "offerId": "SB05",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "fileName": "PST-03_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-03_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Double Stars on Republic Day",
+      "keyTerms": "Jan 26, save the date",
+      "hasHindiLine": true,
+      "altText": "Double Stars on Republic Day. Jan 26, save the date. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-022",
+        "SMS-018"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-03_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-04",
+      "offerId": "SB06",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "fileName": "PST-04_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-04_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "2X Stars for Two",
+      "keyTerms": "Feb 13-14, save the date",
+      "hasHindiLine": false,
+      "altText": "2X Stars for Two. Feb 13-14, save the date. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-015"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-04_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-05",
+      "offerId": "CC01",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "fileName": "PST-05_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-05_photo.jpg",
+      "widthPx": 1800,
+      "heightPx": 1200,
+      "orientation": "landscape",
+      "headline": "2X Beans This Weekend",
+      "keyTerms": "Dec 19-20, pay through app",
+      "hasHindiLine": false,
+      "altText": "2X Beans This Weekend. Dec 19-20, pay through app. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-010",
+        "WAM-007",
+        "SMS-007"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": false,
+      "source": {
+        "image": "PST-05_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-06",
+      "offerId": "CC03",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "fileName": "PST-06_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-06_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "3X Beans Tonight",
+      "keyTerms": "Dec 31, 6pm-midnight, max 300",
+      "hasHindiLine": true,
+      "altText": "3X Beans Tonight. Dec 31, 6pm-midnight, max 300. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "WAM-010",
+        "SMS-015",
+        "EML-029"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-06_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-07",
+      "offerId": "CC05",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "fileName": "PST-07_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-07_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Couple Combo",
+      "keyTerms": "Rs 499, 2X Beans for two, Feb 13-14",
+      "hasHindiLine": false,
+      "altText": "Couple Combo. Rs 499, 2X Beans for two, Feb 13-14. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-025"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-07_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-08",
+      "offerId": "TW02",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "fileName": "PST-08_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-08_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "The Christmas Gift Box",
+      "keyTerms": "Rs 1,499, till Dec 24",
+      "hasHindiLine": false,
+      "altText": "The Christmas Gift Box. Rs 1,499, till Dec 24. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-003",
+        "WAM-001"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-08_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-09",
+      "offerId": "TW03",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "fileName": "PST-09_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-09_photo.jpg",
+      "widthPx": 1800,
+      "heightPx": 1200,
+      "orientation": "landscape",
+      "headline": "Rs 100 Off App Orders",
+      "keyTerms": "Above Rs 499, Dec 21-27",
+      "hasHindiLine": false,
+      "altText": "Rs 100 Off App Orders. Above Rs 499, Dec 21-27. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "WAM-009",
+        "EML-024",
+        "SMS-020"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": false,
+      "source": {
+        "image": "PST-09_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-10",
+      "offerId": "CH01",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "fileName": "PST-10_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-10_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Buy 2 Chai Get 1 Free",
+      "keyTerms": "Dec 21-27, app only",
+      "hasHindiLine": false,
+      "altText": "Buy 2 Chai Get 1 Free. Dec 21-27, app only. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-011",
+        "SMS-006",
+        "WAM-008"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-10_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-11",
+      "offerId": "CH04",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "fileName": "PST-11_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-11_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Lohri Chai + Gajak",
+      "keyTerms": "Rs 199, Wed Jan 13, save the date",
+      "hasHindiLine": true,
+      "altText": "Lohri Chai + Gajak. Rs 199, Wed Jan 13, save the date. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-016",
+        "SMS-013",
+        "SMS-022",
+        "WAM-013"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-11_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-12",
+      "offerId": "CS02",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "fileName": "PST-12_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-12_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Party Pack 10 Kulhad Chai",
+      "keyTerms": "Rs 499, Dec 21-25",
+      "hasHindiLine": false,
+      "altText": "Party Pack 10 Kulhad Chai. Rs 499, Dec 21-25. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "SMS-005",
+        "EML-012",
+        "WAM-006",
+        "SMS-023"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-12_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-13",
+      "offerId": "ZC01",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "fileName": "PST-13_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-13_photo.jpg",
+      "widthPx": 1400,
+      "heightPx": 1800,
+      "orientation": "portrait",
+      "headline": "Free Delivery on Cafe Orders",
+      "keyTerms": "Zepto Pass, above Rs 149, Dec 21-27",
+      "hasHindiLine": false,
+      "altText": "Free Delivery on Cafe Orders. Zepto Pass, above Rs 149, Dec 21-27. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-013",
+        "SMS-014",
+        "WAM-012"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": true,
+      "source": {
+        "image": "PST-13_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    },
+    {
+      "id": "PST-14",
+      "offerId": "ZC03",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "fileName": "PST-14_photo.jpg",
+      "sourcePath": "reference-data/02 Competitor information and sample signals/Posters/PST-14_photo.jpg",
+      "widthPx": 1800,
+      "heightPx": 1200,
+      "orientation": "landscape",
+      "headline": "No Surge Fee on NYE",
+      "keyTerms": "Dec 31, 8pm-midnight",
+      "hasHindiLine": false,
+      "altText": "No Surge Fee on NYE. Dec 31, 8pm-midnight. Synthetic sample poster.",
+      "sceneType": "staged_photo_of_poster",
+      "syntheticOverlay": "SYNTHETIC SAMPLE",
+      "provenance": "SYNTHETIC",
+      "linkedSignalIds": [
+        "EML-014",
+        "SMS-009",
+        "WAM-011"
+      ],
+      "metadataBasis": "visual_transcription",
+      "finePrintLegible": false,
+      "source": {
+        "image": "PST-14_photo.jpg",
+        "via": "related_poster_id on messages"
+      }
+    }
+  ],
+  "note": "Image files are not copied here. Copy to public/ when the app is scaffolded. Landscape images have small poster areas; rely on message text for terms."
+}

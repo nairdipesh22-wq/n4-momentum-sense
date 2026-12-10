@@ -1,0 +1,2289 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "provenance preserved per message: 65 SYNTHETIC, 1 REAL (EML-007). receivedAt is receipt time on a seed account, not proven send time.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "Emails",
+      "SMS",
+      "WhatsApp"
+    ]
+  },
+  "signals": [
+    {
+      "id": "EML-001",
+      "channel": "email",
+      "receivedAt": "2026-12-03T10:12:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "name": "Third Wave Coffee",
+        "address": "news@mail.thirdwavecoffee.example"
+      },
+      "content": {
+        "subject": "Our winter menu is here",
+        "preheader": "Festive drinks and bakes",
+        "bodyText": "Hi,\r\n\r\nOur winter collection brings back the Tiramisu Frappe with peppermint favourites and festive bakes. Order in the Third Wave Coffee app.\r\n\r\nTerms: Limited-time items while stocks last. Menu varies by cafe.\r\n\r\nYou are receiving this email because you subscribed to Third Wave Coffee updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "offerId": "TW01",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 2,
+        "id": "EML-001"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-002",
+      "channel": "email",
+      "receivedAt": "2026-12-03T11:05:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "The festive menu is here",
+        "preheader": "Seasonal drinks and bakes through January 5",
+        "bodyText": "Hello,\r\n\r\nOur festive beverages and bakes are in stores and in the app through January 5. Order ahead in the Starbucks India app and earn Stars on every order.\r\n\r\nTerms: Seasonal items while stocks last. Menu varies by store.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "offerId": "SB03",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 3,
+        "id": "EML-002"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-003",
+      "channel": "email",
+      "receivedAt": "2026-12-04T11:29:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "name": "Third Wave Coffee",
+        "address": "news@mail.thirdwavecoffee.example"
+      },
+      "content": {
+        "subject": "The Christmas Gift Box",
+        "preheader": "Mug, s'mores and plum cake",
+        "bodyText": "Hi,\r\n\r\nA festive mug, indulgent s'mores, rich plum cake and more, in one box for Rs 1,499. Order in cafes or in the app.\r\n\r\nTerms: Veg. Limited quantity. Available till December 24.\r\n\r\nYou are receiving this email because you subscribed to Third Wave Coffee updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Pre-order or buy"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "TW02",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-08",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 4,
+        "id": "EML-003"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-001",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-04T14:20:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "businessProfile": "Third Wave Coffee (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "A festive mug, indulgent s'mores, rich plum cake and more, in one box for Rs 1,499. Order in cafes or in the app.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Pune"
+      ],
+      "offerId": "TW02",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-08",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 2,
+        "id": "WAM-001"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-004",
+      "channel": "email",
+      "receivedAt": "2026-12-05T10:09:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "name": "Chaayos",
+        "address": "news@mail.chaayos.example"
+      },
+      "content": {
+        "subject": "The winter chai hamper, Rs 999",
+        "preheader": "Chai-at-home gift",
+        "bodyText": "Hey chai lover,\r\n\r\nA gift hamper of chai blends, a mug and snacks for Rs 999. Perfect for gifting.\r\n\r\nTerms: Veg. Limited quantity. Order on the app or website.\r\n\r\nYou are receiving this email because you subscribed to Chaayos updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Pre-order or buy"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "offerId": "CH02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 5,
+        "id": "EML-004"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-002",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-05T10:23:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "businessProfile": "Chaayos (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "A gift hamper of chai blends, a mug and snacks for Rs 999. Perfect for gifting.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "offerId": "CH02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 3,
+        "id": "WAM-002"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-005",
+      "channel": "email",
+      "receivedAt": "2026-12-06T08:00:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "name": "Chai Sutta Bar",
+        "address": "news@mail.chaisuttabar.example"
+      },
+      "content": {
+        "subject": "Kulhad chai combo for Rs 99",
+        "preheader": "Weekdays, Dec 7 to Jan 31",
+        "bodyText": "Hey chai lover,\r\n\r\nA kulhad chai and a snack for Rs 99 on weekdays from December 7 to January 31.\r\n\r\nTerms: Participating stores. Franchise stores may vary. Veg.\r\n\r\nYou are receiving this email because you subscribed to Chai Sutta Bar updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "CS01",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 6,
+        "id": "EML-005"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-001",
+      "channel": "sms",
+      "receivedAt": "2026-12-06T10:16:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "header": "AD-CHSUTT",
+        "dltTemplateId": "110701240788232181"
+      },
+      "content": {
+        "messageText": "CHSUTT: Kulhad chai + snack Rs 99, Mon-Fri, 7-Dec to 31-Jan. T&C apply. Opt out: STOP",
+        "characters": 85
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "CS01",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 2,
+        "id": "SMS-001"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-006",
+      "channel": "email",
+      "receivedAt": "2026-12-06T10:32:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "name": "Cafe Coffee Day",
+        "address": "news@mail.cafecoffeeday.example"
+      },
+      "content": {
+        "subject": "Gift a coffee, get 250 Beans",
+        "preheader": "E-gift cards, through Dec 24",
+        "bodyText": "Hi there,\r\n\r\nBuy a Rs 2,000 CCD e-gift card by December 24 and get 250 bonus Beans. Limit 2 per member.\r\n\r\nTerms: E-gift cards are valid for 12 months and are not redeemable on combos. Bonus Beans post within 7 days.\r\n\r\nYou are receiving this email because you subscribed to Cafe Coffee Day updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "CC02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 7,
+        "id": "EML-006"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-002",
+      "channel": "sms",
+      "receivedAt": "2026-12-06T10:37:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "header": "AD-ZEPTOC",
+        "dltTemplateId": "110701360360471323"
+      },
+      "content": {
+        "messageText": "ZEPTOC: Winter combo: Vietnamese cold coffee + samosa Rs 129. T&C apply. Opt out: STOP",
+        "characters": 86
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "ZC04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 3,
+        "id": "SMS-002"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-003",
+      "channel": "sms",
+      "receivedAt": "2026-12-06T11:31:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "header": "AD-CCDCAF",
+        "dltTemplateId": "110708313534710397"
+      },
+      "content": {
+        "messageText": "CCDCAF: Buy a Rs 2000 e-gift card by 24-Dec, get 250 bonus Beans. Limit 2. Opt out: STOP",
+        "characters": 88
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Ahmedabad"
+      ],
+      "offerId": "CC02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 4,
+        "id": "SMS-003"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-003",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-06T14:16:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "businessProfile": "Zepto Cafe (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "The Zepto Cafe winter combo: Vietnamese cold coffee with a samosa for Rs 129.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Chennai",
+        "Ahmedabad"
+      ],
+      "offerId": "ZC04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 4,
+        "id": "WAM-003"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-007",
+      "channel": "email",
+      "receivedAt": "2026-12-07T09:23:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "Your Monday customisation is on us",
+        "preheader": "Complimentary customisations every Monday",
+        "bodyText": "Hello,\r\n\r\nStarbucks Rewards members get complimentary drink customisations every Monday. A reminder from your Starbucks India app.\r\n\r\nTerms: Starbucks Rewards members. Terms apply.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "SB07",
+      "provenance": "REAL",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 8,
+        "id": "EML-007"
+      },
+      "dataClass": "real"
+    },
+    {
+      "id": "SMS-004",
+      "channel": "sms",
+      "receivedAt": "2026-12-07T11:38:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "header": "AD-STRBKS",
+        "dltTemplateId": "110702222823929930"
+      },
+      "content": {
+        "messageText": "STRBKS: Buy Rs 2000+ in e-gift cards 14-23 Dec, get 100 bonus Stars. Limit 2. T&C apply. Opt out: STOP",
+        "characters": 102
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "SB02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 5,
+        "id": "SMS-004"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-008",
+      "channel": "email",
+      "receivedAt": "2026-12-07T11:53:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "Give a gift, get 100 bonus Stars",
+        "preheader": "Starbucks e-gift cards, Dec 14 to 23",
+        "bodyText": "Hello,\r\n\r\nBuy Rs 2,000 or more in Starbucks e-gift cards between December 14 and 23 and earn 100 bonus Stars. Limit 2 per member.\r\n\r\nTerms: Starbucks Rewards members. Bonus Stars post within 7 days. Gift card purchases do not earn base Stars.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "SB02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 9,
+        "id": "EML-008"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-004",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-07T12:42:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "businessProfile": "Starbucks India (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Buy Rs 2,000 or more in Starbucks e-gift cards between December 14 and 23 and earn 100 bonus Stars. Limit 2 per member.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "offerId": "SB02",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 5,
+        "id": "WAM-004"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-009",
+      "channel": "email",
+      "receivedAt": "2026-12-08T07:20:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "Double Stars on Christmas Eve",
+        "preheader": "Pay with the app on Dec 24",
+        "bodyText": "Hello,\r\n\r\nPay with the Starbucks India app on December 24 and earn 2X Stars on every purchase. A small festive treat for Starbucks Rewards members.\r\n\r\nTerms: Starbucks Rewards members only. Pay with the app or a registered card. Gift card purchases excluded. Terms apply.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Earn in the app"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "SB01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-01",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 10,
+        "id": "EML-009"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-010",
+      "channel": "email",
+      "receivedAt": "2026-12-08T07:27:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "name": "Cafe Coffee Day",
+        "address": "news@mail.cafecoffeeday.example"
+      },
+      "content": {
+        "subject": "2X Beans this weekend",
+        "preheader": "Dec 19 and 20, pay with the app",
+        "bodyText": "Hi there,\r\n\r\nEarn 2X Beans on all purchases at CCD cafes on December 19 and 20 when you pay through the CCD app.\r\n\r\nTerms: App payments only. Excludes gift card purchases. Beans post within 24 hours.\r\n\r\nYou are receiving this email because you subscribed to Cafe Coffee Day updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Earn in the app"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "CC01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-05",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 11,
+        "id": "EML-010"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-011",
+      "channel": "email",
+      "receivedAt": "2026-12-08T08:47:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "name": "Chaayos",
+        "address": "news@mail.chaayos.example"
+      },
+      "content": {
+        "subject": "Do chai lo, ek free paao",
+        "preheader": "Dec 21 to 27, app orders",
+        "bodyText": "Hey chai lover,\r\n\r\nOrder any two chai on the Chaayos app between December 21 and 27 and get the third free.\r\n\r\nTerms: App orders only. Lowest priced chai is free. Delivery and dine-in.\r\n\r\nYou are receiving this email because you subscribed to Chaayos updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "CH01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-10",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 12,
+        "id": "EML-011"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-005",
+      "channel": "sms",
+      "receivedAt": "2026-12-08T09:01:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "header": "AD-CHSUTT",
+        "dltTemplateId": "110703161699640463"
+      },
+      "content": {
+        "messageText": "CHSUTT: Xmas party pack of 10 kulhad chai Rs 499, 21-25 Dec. Opt out: STOP",
+        "characters": 74
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune"
+      ],
+      "offerId": "CS02",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-12",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 6,
+        "id": "SMS-005"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-005",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-08T09:27:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "businessProfile": "Starbucks India (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Pay with the Starbucks India app on December 24 and earn 2X Stars on every purchase. A small festive treat for Starbucks Rewards members.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "SB01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-01",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 6,
+        "id": "WAM-005"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-006",
+      "channel": "sms",
+      "receivedAt": "2026-12-08T10:06:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "header": "AD-CHAAYS",
+        "dltTemplateId": "110708674912750441"
+      },
+      "content": {
+        "messageText": "CHAAYS: 2 chai lo, 1 free! App orders 21-27 Dec. T&C apply. Opt out: STOP",
+        "characters": 73
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "CH01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-10",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 7,
+        "id": "SMS-006"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-012",
+      "channel": "email",
+      "receivedAt": "2026-12-08T10:37:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "name": "Chai Sutta Bar",
+        "address": "news@mail.chaisuttabar.example"
+      },
+      "content": {
+        "subject": "Christmas party pack, 10 kulhad chai",
+        "preheader": "Rs 499, Dec 21 to 25",
+        "bodyText": "Hey chai lover,\r\n\r\nTen kulhad chai for Rs 499, for the whole office or family. Dec 21 to 25.\r\n\r\nTerms: Participating stores. Order 1 hour ahead. Veg.\r\n\r\nYou are receiving this email because you subscribed to Chai Sutta Bar updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Pre-order or buy"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "offerId": "CS02",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-12",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 13,
+        "id": "EML-012"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-006",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-08T11:12:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "businessProfile": "Chai Sutta Bar (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Ten kulhad chai for Rs 499, for the whole office or family. Dec 21 to 25.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Kolkata"
+      ],
+      "offerId": "CS02",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-12",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 7,
+        "id": "WAM-006"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-007",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-08T11:34:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "businessProfile": "Cafe Coffee Day (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Earn 2X Beans on all purchases at CCD cafes on December 19 and 20 when you pay through the CCD app.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "CC01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-05",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 8,
+        "id": "WAM-007"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-008",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-08T11:55:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "businessProfile": "Chaayos (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Order any two chai on the Chaayos app between December 21 and 27 and get the third free.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "CH01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-10",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 9,
+        "id": "WAM-008"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-007",
+      "channel": "sms",
+      "receivedAt": "2026-12-08T12:26:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "header": "AD-CCDCAF",
+        "dltTemplateId": "110702386707698273"
+      },
+      "content": {
+        "messageText": "CCDCAF: 2X Beans on 19-20 Dec when you pay via the CCD app. T&C apply. Opt out: STOP",
+        "characters": 84
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "CC01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-05",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 8,
+        "id": "SMS-007"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-008",
+      "channel": "sms",
+      "receivedAt": "2026-12-08T12:39:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "header": "AD-STRBKS",
+        "dltTemplateId": "110704005639324931"
+      },
+      "content": {
+        "messageText": "STRBKS: Double Stars Day on 24 Dec! Pay with the app, earn 2X Stars. T&C apply. Opt out: STOP",
+        "characters": 93
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Ahmedabad"
+      ],
+      "offerId": "SB01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-01",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 9,
+        "id": "SMS-008"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-013",
+      "channel": "email",
+      "receivedAt": "2026-12-09T07:06:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "name": "Zepto Cafe",
+        "address": "news@mail.zeptocafe.example"
+      },
+      "content": {
+        "subject": "Free delivery on cafe orders with Zepto Pass",
+        "preheader": "Dec 21 to 27, orders above Rs 149",
+        "bodyText": "Hey,\r\n\r\nZepto Pass members get free delivery on Zepto Cafe orders above Rs 149 from December 21 to 27. Fast delivery, no stepping out.\r\n\r\nTerms: Zepto Pass members only. Handling and other fees may apply. Delivery times vary.\r\n\r\nYou are receiving this email because you subscribed to Zepto Cafe updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Order now"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "ZC01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-13",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 14,
+        "id": "EML-013"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-014",
+      "channel": "email",
+      "receivedAt": "2026-12-09T07:32:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "name": "Zepto Cafe",
+        "address": "news@mail.zeptocafe.example"
+      },
+      "content": {
+        "subject": "New Year's Eve: no surge fee on cafe orders",
+        "preheader": "8pm to midnight, until 1am",
+        "bodyText": "Hey,\r\n\r\nOn December 31 from 8pm to midnight there is no surge fee on Zepto Cafe orders. Late-night cafe orders are open until 1am.\r\n\r\nTerms: Select areas. Delivery times vary.\r\n\r\nYou are receiving this email because you subscribed to Zepto Cafe updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Order now"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "ZC03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-14",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 15,
+        "id": "EML-014"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-015",
+      "channel": "email",
+      "receivedAt": "2026-12-09T07:35:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "Save the date: 2X Stars for two",
+        "preheader": "Valentine's weekend, Feb 13 and 14",
+        "bodyText": "Hello,\r\n\r\nBring someone along. On February 13 and 14, orders for two earn 2X Stars. Details in January.\r\n\r\nTerms: Teaser. Final terms in January. Starbucks Rewards members.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "offerId": "SB06",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-04",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 16,
+        "id": "EML-015"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-016",
+      "channel": "email",
+      "receivedAt": "2026-12-09T07:39:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "name": "Chaayos",
+        "address": "news@mail.chaayos.example"
+      },
+      "content": {
+        "subject": "Lohri special: chai plus gajak, Rs 199",
+        "preheader": "Wednesday, January 13",
+        "bodyText": "Hey chai lover,\r\n\r\nSave the date. Lohri chai with gajak for Rs 199 on January 13. Lohri ki lakh lakh vadhaiyan!\r\n\r\nTerms: Teaser. Final terms in January. North India cafes.\r\n\r\nYou are receiving this email because you subscribed to Chaayos updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR"
+      ],
+      "offerId": "CH04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-11",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 17,
+        "id": "EML-016"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-017",
+      "channel": "email",
+      "receivedAt": "2026-12-09T07:52:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "Start 2027 with a Stars streak",
+        "preheader": "150 bonus Stars for 5 visits, Jan 4 to 17",
+        "bodyText": "Hello,\r\n\r\nOpt in on the app, then visit five times between January 4 and January 17 and earn 150 bonus Stars. Minimum Rs 150 per visit. One visit per day counts.\r\n\r\nTerms: Starbucks Rewards members only. Opt in before your first qualifying visit.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "SB04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-02",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 18,
+        "id": "EML-017"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-018",
+      "channel": "email",
+      "receivedAt": "2026-12-09T08:15:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "name": "Chaayos",
+        "address": "news@mail.chaayos.example"
+      },
+      "content": {
+        "subject": "Republic Day: flat 15% off",
+        "preheader": "App orders above Rs 399",
+        "bodyText": "Hey chai lover,\r\n\r\nSave the date. Flat 15% off on app orders above Rs 399 on January 25 and 26.\r\n\r\nTerms: Teaser. Final terms in January.\r\n\r\nYou are receiving this email because you subscribed to Chaayos updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "offerId": "CH05",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 19,
+        "id": "EML-018"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-009",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T08:19:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "header": "AD-ZEPTOC",
+        "dltTemplateId": "110708330512284092"
+      },
+      "content": {
+        "messageText": "ZEPTOC: NYE: no surge fee on Cafe orders 8pm-midnight, open till 1am. Opt out: STOP",
+        "characters": 83
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "ZC03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-14",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 10,
+        "id": "SMS-009"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-019",
+      "channel": "email",
+      "receivedAt": "2026-12-09T08:27:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "name": "Third Wave Coffee",
+        "address": "news@mail.thirdwavecoffee.example"
+      },
+      "content": {
+        "subject": "Valentine's drinks, from Rs 305",
+        "preheader": "Coming February 12",
+        "bodyText": "Hi,\r\n\r\nSave the date. Our Valentine's drinks start at Rs 305.\r\n\r\nTerms: Teaser. Final menu in January.\r\n\r\nYou are receiving this email because you subscribed to Third Wave Coffee updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "TW05",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 20,
+        "id": "EML-019"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-010",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T08:32:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "header": "AD-CHAAYS",
+        "dltTemplateId": "110705867544637276"
+      },
+      "content": {
+        "messageText": "CHAAYS: Republic Day: flat 15% off app orders above Rs 399, 25-26 Jan. Opt out: STOP",
+        "characters": 84
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad"
+      ],
+      "offerId": "CH05",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 11,
+        "id": "SMS-010"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-020",
+      "channel": "email",
+      "receivedAt": "2026-12-09T08:50:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "name": "Chai Sutta Bar",
+        "address": "news@mail.chaisuttabar.example"
+      },
+      "content": {
+        "subject": "Lohri bonfire combo, Rs 299",
+        "preheader": "Chai, peanuts and gajak",
+        "bodyText": "Hey chai lover,\r\n\r\nSave the date. A Lohri bonfire combo of chai, peanuts and gajak for Rs 299 on January 13.\r\n\r\nTerms: Teaser. North India stores. Veg.\r\n\r\nYou are receiving this email because you subscribed to Chai Sutta Bar updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR"
+      ],
+      "offerId": "CS03",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 21,
+        "id": "EML-020"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-011",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T09:06:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "header": "AD-CHAAYS",
+        "dltTemplateId": "110702063797030361"
+      },
+      "content": {
+        "messageText": "CHAAYS: NYE party combo for 4, Rs 699. Order by 6pm on 31-Dec. Opt out: STOP",
+        "characters": 76
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "CH03",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 12,
+        "id": "SMS-011"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-009",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-09T09:14:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "businessProfile": "Third Wave Coffee (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Get Rs 100 off on app orders above Rs 499 from December 21 to 27.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune"
+      ],
+      "offerId": "TW03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-09",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 10,
+        "id": "WAM-009"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-021",
+      "channel": "email",
+      "receivedAt": "2026-12-09T09:29:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "name": "Third Wave Coffee",
+        "address": "news@mail.thirdwavecoffee.example"
+      },
+      "content": {
+        "subject": "Open late on New Year's Eve",
+        "preheader": "Free cookie with 2 drinks",
+        "bodyText": "Hi,\r\n\r\nSelect cafes stay open until 1am on December 31, with a free cookie with any two drinks.\r\n\r\nTerms: Select cafes. While stocks last.\r\n\r\nYou are receiving this email because you subscribed to Third Wave Coffee updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "TW04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 22,
+        "id": "EML-021"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-022",
+      "channel": "email",
+      "receivedAt": "2026-12-09T09:59:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "name": "Starbucks India",
+        "address": "news@mail.starbucksindia.example"
+      },
+      "content": {
+        "subject": "Save the date: Double Stars on Republic Day",
+        "preheader": "Tuesday, January 26",
+        "bodyText": "Hello,\r\n\r\nSave the date. January 26 is a Double Stars Day for Starbucks Rewards members. Details in January.\r\n\r\nTerms: Teaser. Final terms in January. Starbucks Rewards members.\r\n\r\nYou are receiving this email because you subscribed to Starbucks India updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Bengaluru",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "SB05",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-03",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 23,
+        "id": "EML-022"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-023",
+      "channel": "email",
+      "receivedAt": "2026-12-09T10:20:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "name": "Zepto Cafe",
+        "address": "news@mail.zeptocafe.example"
+      },
+      "content": {
+        "subject": "Valentine's cafe and gift bundle",
+        "preheader": "Save the date, Feb 12 to 14",
+        "bodyText": "Hey,\r\n\r\nSave the date. A Valentine's bundle of cafe treats and a gift, delivered. February 12 to 14.\r\n\r\nTerms: Teaser. Final terms in January.\r\n\r\nYou are receiving this email because you subscribed to Zepto Cafe updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "offerId": "ZC05",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 24,
+        "id": "EML-023"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-024",
+      "channel": "email",
+      "receivedAt": "2026-12-09T10:32:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "name": "Third Wave Coffee",
+        "address": "news@mail.thirdwavecoffee.example"
+      },
+      "content": {
+        "subject": "Rs 100 off on app orders",
+        "preheader": "Dec 21 to 27, orders above Rs 499",
+        "bodyText": "Hi,\r\n\r\nGet Rs 100 off on app orders above Rs 499 from December 21 to 27.\r\n\r\nTerms: App orders only. One use per user per day. Excludes gift boxes.\r\n\r\nYou are receiving this email because you subscribed to Third Wave Coffee updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "offerId": "TW03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-09",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 25,
+        "id": "EML-024"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-010",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-09T10:35:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "businessProfile": "Cafe Coffee Day (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Earn 3X Beans on app payments between 6pm and midnight on December 31. Maximum 300 bonus Beans.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Bengaluru",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "CC03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-06",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 11,
+        "id": "WAM-010"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-012",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T10:38:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "header": "AD-CHSUTT",
+        "dltTemplateId": "110708496705083389"
+      },
+      "content": {
+        "messageText": "CHSUTT: Free snack with 2 kulhad chai on 31-Dec. T&C apply. Opt out: STOP",
+        "characters": 73
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "CS04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 13,
+        "id": "SMS-012"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-025",
+      "channel": "email",
+      "receivedAt": "2026-12-09T10:45:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "name": "Cafe Coffee Day",
+        "address": "news@mail.cafecoffeeday.example"
+      },
+      "content": {
+        "subject": "Couple combo for Rs 499",
+        "preheader": "Plus 2X Beans, Feb 13 and 14",
+        "bodyText": "Hi there,\r\n\r\nSave the date. A couple combo for Rs 499 and 2X Beans for two, February 13 and 14.\r\n\r\nTerms: Teaser. Final terms in January.\r\n\r\nYou are receiving this email because you subscribed to Cafe Coffee Day updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "CC05",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-07",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 26,
+        "id": "EML-025"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-013",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T10:46:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "header": "AD-CHAAYS",
+        "dltTemplateId": "110704263326103378"
+      },
+      "content": {
+        "messageText": "CHAAYS: Lohri special! Chai + gajak Rs 199 on 13-Jan. Save the date. Opt out: STOP",
+        "characters": 82
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR"
+      ],
+      "offerId": "CH04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-11",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 14,
+        "id": "SMS-013"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-014",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T10:52:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "header": "AD-ZEPTOC",
+        "dltTemplateId": "110702015142655641"
+      },
+      "content": {
+        "messageText": "ZEPTOC: Zepto Pass members: free delivery on Cafe orders above Rs 149, 21-27 Dec. T&C apply. Opt out: STOP",
+        "characters": 106
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "ZC01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-13",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 15,
+        "id": "SMS-014"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-026",
+      "channel": "email",
+      "receivedAt": "2026-12-09T10:56:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "name": "Cafe Coffee Day",
+        "address": "news@mail.cafecoffeeday.example"
+      },
+      "content": {
+        "subject": "Republic Day combo, Rs 199",
+        "preheader": "Any cold coffee and a snack",
+        "bodyText": "Hi there,\r\n\r\nSave the date. Any cold coffee and a snack for Rs 199 on January 25 and 26.\r\n\r\nTerms: Teaser. Final terms in January. Dine-in and takeaway.\r\n\r\nYou are receiving this email because you subscribed to Cafe Coffee Day updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Hyderabad",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "CC04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 27,
+        "id": "EML-026"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-015",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T11:07:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "header": "AD-CCDCAF",
+        "dltTemplateId": "110705068254573896"
+      },
+      "content": {
+        "messageText": "CCDCAF: NYE 3X Beans 6pm-midnight, 31-Dec, pay via CCD app. Max 300 bonus Beans. Opt out: STOP",
+        "characters": 94
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune"
+      ],
+      "offerId": "CC03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-06",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 16,
+        "id": "SMS-015"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-027",
+      "channel": "email",
+      "receivedAt": "2026-12-09T11:19:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "name": "Chai Sutta Bar",
+        "address": "news@mail.chaisuttabar.example"
+      },
+      "content": {
+        "subject": "Chai for two, Rs 149",
+        "preheader": "Valentine's weekend",
+        "bodyText": "Hey chai lover,\r\n\r\nSave the date. Two kulhad chai for Rs 149 on February 13 and 14.\r\n\r\nTerms: Teaser. Final terms in January.\r\n\r\nYou are receiving this email because you subscribed to Chai Sutta Bar updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Save the date"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "CS05",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 28,
+        "id": "EML-027"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-028",
+      "channel": "email",
+      "receivedAt": "2026-12-09T11:34:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "name": "Chaayos",
+        "address": "news@mail.chaayos.example"
+      },
+      "content": {
+        "subject": "NYE chai party combo for 4",
+        "preheader": "Rs 699, Dec 31",
+        "bodyText": "Hey chai lover,\r\n\r\nFour chai and a snack platter for Rs 699 on December 31. Order ahead on the app.\r\n\r\nTerms: Veg. Order by 6pm. Delhi NCR, Mumbai and Bengaluru.\r\n\r\nYou are receiving this email because you subscribed to Chaayos updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "See the offer"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "CH03",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 29,
+        "id": "EML-028"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-016",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T11:34:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "header": "AD-CCDCAF",
+        "dltTemplateId": "110704211219911728"
+      },
+      "content": {
+        "messageText": "CCDCAF: Republic Day combo Rs 199 (cold coffee + snack), 25-26 Jan. Details in Jan. Opt out: STOP",
+        "characters": 97
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "CC04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 17,
+        "id": "SMS-016"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-011",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-09T11:34:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "businessProfile": "Zepto Cafe (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "On December 31 from 8pm to midnight there is no surge fee on Zepto Cafe orders. Late-night cafe orders are open until 1am.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "ZC03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-14",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 12,
+        "id": "WAM-011"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-012",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-09T11:52:00+05:30",
+      "brandId": "ZC",
+      "brandName": "Zepto Cafe",
+      "sender": {
+        "businessProfile": "Zepto Cafe (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Zepto Pass members get free delivery on Zepto Cafe orders above Rs 149 from December 21 to 27. Fast delivery, no stepping out.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Chennai",
+        "Pune",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "ZC01",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-13",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 13,
+        "id": "WAM-012"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "EML-029",
+      "channel": "email",
+      "receivedAt": "2026-12-09T11:56:00+05:30",
+      "brandId": "CC",
+      "brandName": "Cafe Coffee Day",
+      "sender": {
+        "name": "Cafe Coffee Day",
+        "address": "news@mail.cafecoffeeday.example"
+      },
+      "content": {
+        "subject": "3X Beans on New Year's Eve",
+        "preheader": "Dec 31, 6pm to midnight",
+        "bodyText": "Hi there,\r\n\r\nEarn 3X Beans on app payments between 6pm and midnight on December 31. Maximum 300 bonus Beans.\r\n\r\nTerms: App payments only. One bonus per bill. Maximum 300 bonus Beans.\r\n\r\nYou are receiving this email because you subscribed to Cafe Coffee Day updates. Manage preferences | Unsubscribe | T&C apply.",
+        "callToAction": "Earn in the app"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Chennai",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "CC03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-06",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Emails",
+        "row": 30,
+        "id": "EML-029"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-017",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T12:02:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "header": "AD-CHSUTT",
+        "dltTemplateId": "110708112142619956"
+      },
+      "content": {
+        "messageText": "CHSUTT: Lohri bonfire combo Rs 299 on 13-Jan. Save the date. Opt out: STOP",
+        "characters": 74
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR"
+      ],
+      "offerId": "CS03",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 18,
+        "id": "SMS-017"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-018",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T12:13:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "header": "AD-STRBKS",
+        "dltTemplateId": "110703426470066792"
+      },
+      "content": {
+        "messageText": "STRBKS: Save the date! 26 Jan is a Double Stars Day. Details in Jan. Opt out: STOP",
+        "characters": 82
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Bengaluru",
+        "Hyderabad",
+        "Kolkata",
+        "Ahmedabad"
+      ],
+      "offerId": "SB05",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-03",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 19,
+        "id": "SMS-018"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-019",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T12:18:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "header": "AD-TWCAFE",
+        "dltTemplateId": "110705718291433410"
+      },
+      "content": {
+        "messageText": "TWCAFE: Open till 1am on 31-Dec at select cafes. Free cookie with 2 drinks. Opt out: STOP",
+        "characters": 89
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "offerId": "TW04",
+      "provenance": "SYNTHETIC",
+      "posterId": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 20,
+        "id": "SMS-019"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-020",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T12:43:00+05:30",
+      "brandId": "TW",
+      "brandName": "Third Wave Coffee",
+      "sender": {
+        "header": "AD-TWCAFE",
+        "dltTemplateId": "110704807653343352"
+      },
+      "content": {
+        "messageText": "TWCAFE: Rs 100 off on app orders above Rs 499, 21-27 Dec. T&C apply. Opt out: STOP",
+        "characters": 82
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Mumbai",
+        "Bengaluru",
+        "Chennai",
+        "Pune"
+      ],
+      "offerId": "TW03",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-09",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 21,
+        "id": "SMS-020"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-021",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T12:59:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "header": "AD-STRBKS",
+        "dltTemplateId": "110701849711950283"
+      },
+      "content": {
+        "messageText": "STRBKS: 5 visits 4-17 Jan = 150 bonus Stars. Opt in on the app. T&C apply. Opt out: STOP",
+        "characters": 88
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Hyderabad",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "SB04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-02",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 22,
+        "id": "SMS-021"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-022",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T13:07:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "header": "AD-CHAAYS",
+        "dltTemplateId": "110703207773472864"
+      },
+      "content": {
+        "messageText": "CHAAYS: लोहड़ी स्पेशल! चाय + गजक सिर्फ Rs 199, 13 जनवरी। T&C लागू। STOP",
+        "characters": 71
+      },
+      "language": "Hindi",
+      "receivedInSeedMetros": [
+        "Delhi NCR"
+      ],
+      "offerId": "CH04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-11",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 23,
+        "id": "SMS-022"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-013",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-09T14:37:00+05:30",
+      "brandId": "CH",
+      "brandName": "Chaayos",
+      "sender": {
+        "businessProfile": "Chaayos (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Save the date. Lohri chai with gajak for Rs 199 on January 13. Lohri ki lakh lakh vadhaiyan!",
+        "buttons": [
+          "Remind me",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Remind me | Stop promotions"
+      },
+      "language": "Hinglish",
+      "receivedInSeedMetros": [
+        "Delhi NCR"
+      ],
+      "offerId": "CH04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-11",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 14,
+        "id": "WAM-013"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "WAM-014",
+      "channel": "whatsapp",
+      "receivedAt": "2026-12-09T14:45:00+05:30",
+      "brandId": "SB",
+      "brandName": "Starbucks India",
+      "sender": {
+        "businessProfile": "Starbucks India (business profile)",
+        "templateCategory": "Marketing"
+      },
+      "content": {
+        "messageText": "Opt in on the app, then visit five times between January 4 and January 17 and earn 150 bonus Stars. Minimum Rs 150 per visit. One visit per day counts.",
+        "buttons": [
+          "Order now",
+          "Stop promotions"
+        ],
+        "buttonsRaw": "Order now | Stop promotions"
+      },
+      "language": "English",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Kolkata"
+      ],
+      "offerId": "SB04",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-02",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "WhatsApp",
+        "row": 15,
+        "id": "WAM-014"
+      },
+      "dataClass": "synthetic"
+    },
+    {
+      "id": "SMS-023",
+      "channel": "sms",
+      "receivedAt": "2026-12-09T15:38:00+05:30",
+      "brandId": "CS",
+      "brandName": "Chai Sutta Bar",
+      "sender": {
+        "header": "AD-CHSUTT",
+        "dltTemplateId": "110706315691184012"
+      },
+      "content": {
+        "messageText": "CHSUTT: क्रिसमस पार्टी पैक! 10 कुल्हड़ चाय सिर्फ Rs 499, 21-25 दिसंबर। T&C लागू। STOP",
+        "characters": 85
+      },
+      "language": "Hindi",
+      "receivedInSeedMetros": [
+        "Delhi NCR",
+        "Pune",
+        "Ahmedabad"
+      ],
+      "offerId": "CS02",
+      "provenance": "SYNTHETIC",
+      "posterId": "PST-12",
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "SMS",
+        "row": 24,
+        "id": "SMS-023"
+      },
+      "dataClass": "synthetic"
+    }
+  ],
+  "unavailableSources": [
+    {
+      "sheet": "Social_Posts",
+      "records": 0,
+      "status": "no_data_supplied"
+    },
+    {
+      "sheet": "Posters",
+      "records": 0,
+      "status": "no_data_supplied"
+    },
+    {
+      "sheet": "Influencer_Posts",
+      "records": 0,
+      "status": "no_data_supplied"
+    },
+    {
+      "sheet": "Blog_Posts",
+      "records": 0,
+      "status": "no_data_supplied"
+    }
+  ],
+  "note": "All 66 original messages are kept in full. Group by offerId (offers.json), never by text. Time zone +05:30 preserved."
+}

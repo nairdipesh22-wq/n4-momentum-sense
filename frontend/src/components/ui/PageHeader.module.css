@@ -1,0 +1,5 @@
+.header { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-5); margin-bottom: var(--space-6); flex-wrap: wrap; }
+.stage { font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-strong); font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
+.title { font-size: var(--text-2xl); }
+.description { color: var(--color-text-muted); max-width: 46rem; margin-top: var(--space-2); }
+.actions { display: flex; gap: var(--space-3); }

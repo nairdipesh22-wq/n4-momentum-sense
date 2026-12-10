@@ -1,0 +1,24 @@
+.lead { font-weight: var(--weight-medium); margin-bottom: var(--space-2); }
+.lead code, .cand code { font-family: var(--font-mono); color: var(--color-accent-strong); }
+.muted { color: var(--color-text-muted); font-size: var(--text-sm); }
+.note { color: var(--color-text-muted); font-size: var(--text-xs); margin-top: var(--space-3); }
+.sub { font-size: var(--text-base); margin: var(--space-4) 0 var(--space-2); }
+.big { font-family: var(--font-display); font-size: var(--text-2xl); }
+.big span { font-size: var(--text-sm); color: var(--color-text-muted); font-family: var(--font-sans); }
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-3) 0; }
+.dl dt { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.dl dd { margin: 2px 0 0; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.bullets { margin: var(--space-2) 0 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+.clauses { list-style: none; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+.clauses li { display: grid; gap: 2px; border: var(--border); border-radius: var(--radius-md); padding: var(--space-3); justify-items: start; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); margin-top: var(--space-3); }
+.table th, .table td { text-align: left; padding: var(--space-2); border-bottom: var(--border); vertical-align: top; }
+.table th { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; }
+.num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total td { font-weight: var(--weight-semibold); }
+.steps { margin: var(--space-3) 0 0; padding-left: var(--space-5); display: grid; gap: var(--space-3); font-size: var(--text-sm); }
+.cands { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-3); }
+.cand { text-align: left; display: grid; gap: var(--space-2); align-content: start; border: var(--border); border-radius: var(--radius-md); background: var(--color-surface); padding: var(--space-4); cursor: pointer; font: inherit; color: inherit; }
+.cand:hover { border-color: var(--color-accent); }
+.sel { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-soft); }
+.candBadges { display: flex; flex-wrap: wrap; gap: var(--space-2); }

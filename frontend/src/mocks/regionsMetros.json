@@ -1,0 +1,260 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "1.2 Regions_Stores",
+      "1.3 Metros"
+    ]
+  },
+  "regions": [
+    {
+      "id": "N",
+      "name": "North",
+      "states": "Delhi NCR, Punjab, Haryana, Rajasthan, Uttar Pradesh, Uttarakhand, Chandigarh",
+      "stores": 130,
+      "activeMembers": 330000,
+      "shareOfMembersPct": 27.5,
+      "membersPerStore": 2538,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.2 Regions_Stores",
+        "row": 2,
+        "id": "N"
+      }
+    },
+    {
+      "id": "S",
+      "name": "South",
+      "states": "Karnataka, Telangana, Tamil Nadu, Kerala, Andhra Pradesh",
+      "stores": 150,
+      "activeMembers": 370000,
+      "shareOfMembersPct": 30.8,
+      "membersPerStore": 2467,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.2 Regions_Stores",
+        "row": 3,
+        "id": "S"
+      }
+    },
+    {
+      "id": "E",
+      "name": "East",
+      "states": "West Bengal, Odisha, Assam, Bihar, Jharkhand",
+      "stores": 50,
+      "activeMembers": 110000,
+      "shareOfMembersPct": 9.2,
+      "membersPerStore": 2200,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.2 Regions_Stores",
+        "row": 4,
+        "id": "E"
+      }
+    },
+    {
+      "id": "W",
+      "name": "West",
+      "states": "Maharashtra, Gujarat, Goa, Madhya Pradesh",
+      "stores": 150,
+      "activeMembers": 390000,
+      "shareOfMembersPct": 32.5,
+      "membersPerStore": 2600,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.2 Regions_Stores",
+        "row": 5,
+        "id": "W"
+      }
+    }
+  ],
+  "metros": [
+    {
+      "id": "Delhi NCR",
+      "name": "Delhi NCR",
+      "regionId": "N",
+      "states": "Delhi, Haryana, Uttar Pradesh",
+      "stores": 96,
+      "activeMembers": 239900,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 2,
+        "id": "Delhi NCR"
+      }
+    },
+    {
+      "id": "Mumbai",
+      "name": "Mumbai",
+      "regionId": "W",
+      "states": "Maharashtra",
+      "stores": 62,
+      "activeMembers": 158600,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 3,
+        "id": "Mumbai"
+      }
+    },
+    {
+      "id": "Pune",
+      "name": "Pune",
+      "regionId": "W",
+      "states": "Maharashtra",
+      "stores": 34,
+      "activeMembers": 93800,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 4,
+        "id": "Pune"
+      }
+    },
+    {
+      "id": "Ahmedabad",
+      "name": "Ahmedabad",
+      "regionId": "W",
+      "states": "Gujarat",
+      "stores": 24,
+      "activeMembers": 60100,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 5,
+        "id": "Ahmedabad"
+      }
+    },
+    {
+      "id": "Bengaluru",
+      "name": "Bengaluru",
+      "regionId": "S",
+      "states": "Karnataka",
+      "stores": 58,
+      "activeMembers": 146700,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 6,
+        "id": "Bengaluru"
+      }
+    },
+    {
+      "id": "Hyderabad",
+      "name": "Hyderabad",
+      "regionId": "S",
+      "states": "Telangana",
+      "stores": 38,
+      "activeMembers": 97800,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 7,
+        "id": "Hyderabad"
+      }
+    },
+    {
+      "id": "Chennai",
+      "name": "Chennai",
+      "regionId": "S",
+      "states": "Tamil Nadu",
+      "stores": 28,
+      "activeMembers": 65800,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 8,
+        "id": "Chennai"
+      }
+    },
+    {
+      "id": "Kolkata",
+      "name": "Kolkata",
+      "regionId": "E",
+      "states": "West Bengal",
+      "stores": 34,
+      "activeMembers": 86100,
+      "isNamedMetro": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 9,
+        "id": "Kolkata"
+      }
+    },
+    {
+      "id": "Rest of North",
+      "name": "Rest of North",
+      "regionId": "N",
+      "states": "various",
+      "stores": 34,
+      "activeMembers": 90100,
+      "isNamedMetro": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 10,
+        "id": "Rest of North"
+      }
+    },
+    {
+      "id": "Rest of South",
+      "name": "Rest of South",
+      "regionId": "S",
+      "states": "various",
+      "stores": 26,
+      "activeMembers": 59700,
+      "isNamedMetro": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 11,
+        "id": "Rest of South"
+      }
+    },
+    {
+      "id": "Rest of East",
+      "name": "Rest of East",
+      "regionId": "E",
+      "states": "various",
+      "stores": 16,
+      "activeMembers": 23900,
+      "isNamedMetro": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 12,
+        "id": "Rest of East"
+      }
+    },
+    {
+      "id": "Rest of West",
+      "name": "Rest of West",
+      "regionId": "W",
+      "states": "various",
+      "stores": 30,
+      "activeMembers": 77500,
+      "isNamedMetro": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.3 Metros",
+        "row": 13,
+        "id": "Rest of West"
+      }
+    }
+  ],
+  "note": "Metro id = metro name (source has no separate id). Named metros join to competitors.json seedAccounts by name."
+}

@@ -1,0 +1,221 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "3.4 Creative_Templates"
+    ]
+  },
+  "templates": [
+    {
+      "id": "TPL-M01",
+      "refType": "mechanic",
+      "refId": "M01",
+      "name": "Points multiplier window",
+      "whatsappText": "Aaj 2X Republic Points on every order till 8pm. App se order karo, chai-time banao. T&C apply.",
+      "smsText": "ROASTR: 2X Republic Points on all orders till 8pm today. Order on app. T&C apply. Opt out: STOP",
+      "pushBody": "2X Republic Points till 8pm today",
+      "inAppCard": "2X points till 8pm",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 2,
+        "id": "M01"
+      }
+    },
+    {
+      "id": "TPL-M02",
+      "refType": "mechanic",
+      "refId": "M02",
+      "name": "Bonus on next visit",
+      "whatsappText": "Aapki yaad aa rahi hai! Agle visit par 300 bonus points, 14 din ke liye valid.",
+      "smsText": "ROASTR: 300 bonus points on your next visit, valid 14 days. T&C apply. Opt out: STOP",
+      "pushBody": "We saved your spot. 300 bonus points on your next visit.",
+      "inAppCard": "300 points when you are back",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 3,
+        "id": "M02"
+      }
+    },
+    {
+      "id": "TPL-M03",
+      "refType": "mechanic",
+      "refId": "M03",
+      "name": "Streak challenge",
+      "whatsappText": "Aap 5 mein se 3 visits kar chuke ho. 2 aur visits aur 300 bonus points aapke.",
+      "smsText": "ROASTR: 2 more visits = 300 bonus points. Ends Sunday. T&C apply. Opt out: STOP",
+      "pushBody": "2 more visits for 300 bonus points",
+      "inAppCard": "Streak: 3 of 5 visits",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 4,
+        "id": "M03"
+      }
+    },
+    {
+      "id": "TPL-M04",
+      "refType": "mechanic",
+      "refId": "M04",
+      "name": "Points match",
+      "whatsappText": "Dusre coffee program ka account dikhaiye aur 1,500 bonus points paiye, 30 din ke liye.",
+      "smsText": "ROASTR: Show your active coffee rewards account, get 1,500 bonus points (30 days). T&C apply. Opt out: STOP",
+      "pushBody": "Bring your coffee rewards, get 1,500 points",
+      "inAppCard": "Bring your account, get 1,500 points",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 5,
+        "id": "M04"
+      }
+    },
+    {
+      "id": "TPL-M05",
+      "refType": "mechanic",
+      "refId": "M05",
+      "name": "Free add-on",
+      "whatsappText": "Aaj kisi bhi handcrafted drink ke saath free add-on. Aapki pasand, hamari taraf se.",
+      "smsText": "ROASTR: Free add-on with any handcrafted drink today. T&C apply. Opt out: STOP",
+      "pushBody": "Free add-on with any handcrafted drink today",
+      "inAppCard": "Free add-on today",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 6,
+        "id": "M05"
+      }
+    },
+    {
+      "id": "TPL-M07",
+      "refType": "mechanic",
+      "refId": "M07",
+      "name": "Round-up donation",
+      "whatsappText": "Round up karo, Meals for Many ke liye. Hum points match karenge.",
+      "smsText": "ROASTR: Round up at checkout for Meals for Many; we match in points. Opt out: STOP",
+      "pushBody": "Round up and we match in points",
+      "inAppCard": "Round up and we match",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 7,
+        "id": "M07"
+      }
+    },
+    {
+      "id": "TPL-M08",
+      "refType": "mechanic",
+      "refId": "M08",
+      "name": "Voucher bonus",
+      "whatsappText": "Rs 2,000 ke e-gift vouchers par 500 bonus points. 23 Dec tak.",
+      "smsText": "ROASTR: Buy Rs 2000 e-gift vouchers by 23 Dec, get 500 bonus points. T&C apply. Opt out: STOP",
+      "pushBody": "Gift vouchers earn 500 bonus points",
+      "inAppCard": "Vouchers earn bonus points",
+      "hasHardCodedDates": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 8,
+        "id": "M08"
+      }
+    },
+    {
+      "id": "TPL-M09",
+      "refType": "mechanic",
+      "refId": "M09",
+      "name": "Weather offer",
+      "whatsappText": "Dilli mein cold wave! App se order karo, garam pickup lo. 2X points aaj raat 8 baje tak.",
+      "smsText": "ROASTR: Cold wave in Delhi. Order ahead, pick up warm. 2X points till 8pm. Opt out: STOP",
+      "pushBody": "Cold wave: order ahead, 2X points till 8pm",
+      "inAppCard": "Cold wave: 2X points",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 9,
+        "id": "M09"
+      }
+    },
+    {
+      "id": "TPL-M10",
+      "refType": "mechanic",
+      "refId": "M10",
+      "name": "Daypart multiplier",
+      "whatsappText": "Subah 7 se 10 baje 2X Republic Points. Is hafte roz.",
+      "smsText": "ROASTR: 2X points 7-10am this week. T&C apply. Opt out: STOP",
+      "pushBody": "2X points, 7 to 10am",
+      "inAppCard": "2X points, 7 to 10am",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 10,
+        "id": "M10"
+      }
+    },
+    {
+      "id": "TPL-A12",
+      "refType": "action",
+      "refId": "A12",
+      "name": "Value reassurance",
+      "whatsappText": "Aapka roz ka cup, har visit par points. Roast Republic mein hamesha.",
+      "smsText": null,
+      "pushBody": "Your Republic Points, every visit",
+      "inAppCard": "Your points, every visit",
+      "hasHardCodedDates": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 11,
+        "id": "A12"
+      }
+    },
+    {
+      "id": "TPL-A13",
+      "refType": "action",
+      "refId": "A13",
+      "name": "Service notice",
+      "whatsappText": "App par UPI payment mein dikkat aayi thi. Fix 11 Dec ko aa raha hai. Tab tak counter par pay karein.",
+      "smsText": "ROASTR: UPI issue in app, fix due 11 Dec. Please pay at the counter. Opt out: STOP",
+      "pushBody": "UPI issue: fix due Dec 11",
+      "inAppCard": "UPI issue: fix due Dec 11",
+      "hasHardCodedDates": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 12,
+        "id": "A13"
+      }
+    },
+    {
+      "id": "TPL-M11",
+      "refType": "mechanic",
+      "refId": "M11",
+      "name": "Delivery fee subsidy",
+      "whatsappText": "ZoomEats par 11 se 13 Dec zero delivery fee.",
+      "smsText": "ROASTR: Zero delivery fee on ZoomEats 11-13 Dec. T&C apply. Opt out: STOP",
+      "pushBody": "Zero delivery fee, Dec 11 to 13",
+      "inAppCard": "Free delivery Dec 11 to 13",
+      "hasHardCodedDates": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.4 Creative_Templates",
+        "row": 13,
+        "id": "M11"
+      }
+    }
+  ],
+  "note": "Template ids TPL-<ref> are generated. No M06, A07, A08 template exists. SMS prefix \"ROASTR:\" differs from sender IDs in 1.8 (RSTREP, RSTRPC)."
+}

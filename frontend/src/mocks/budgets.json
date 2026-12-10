@@ -1,0 +1,140 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "2.15 Budget",
+      "1.1 Company_Profile",
+      "2.6 Economics"
+    ]
+  },
+  "reactivePool": [
+    {
+      "id": "BUD-2026-12",
+      "month": "2026-12",
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31",
+      "pool": "Reactive play budget",
+      "budgetInr": 10000000,
+      "committedInr": 3000000,
+      "remainingInr": 7000000,
+      "remainingMatchesBudgetMinusCommitted": true,
+      "note": "As of Dec 10, 2026 07:00 IST; Rs 30 lakh already committed to earlier plays and Double Points Weekend media",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.15 Budget",
+        "row": 2,
+        "id": "2026-12"
+      }
+    },
+    {
+      "id": "BUD-2027-01",
+      "month": "2027-01",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-01-31",
+      "pool": "Reactive play budget",
+      "budgetInr": 10000000,
+      "committedInr": 1500000,
+      "remainingInr": 8500000,
+      "remainingMatchesBudgetMinusCommitted": true,
+      "note": "Committed spend relates to New Year Reset support media",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.15 Budget",
+        "row": 3,
+        "id": "2027-01"
+      }
+    },
+    {
+      "id": "BUD-2027-02",
+      "month": "2027-02",
+      "periodStart": "2027-02-01",
+      "periodEnd": "2027-02-28",
+      "pool": "Reactive play budget",
+      "budgetInr": 10000000,
+      "committedInr": 0,
+      "remainingInr": 10000000,
+      "remainingMatchesBudgetMinusCommitted": true,
+      "note": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.15 Budget",
+        "row": 4,
+        "id": "2027-02"
+      }
+    }
+  ],
+  "relatedFacts": [
+    {
+      "key": "Marketing approach",
+      "value": "Always-on loyalty offers plus reactive plays that respond to signals within 48 hours; reactive budget Rs 1 crore per month",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.1 Company_Profile",
+        "row": 26,
+        "id": "Marketing approach"
+      }
+    },
+    {
+      "key": "Outstanding liability at Rs 0.20 per point",
+      "value": "About Rs 14.4 crore",
+      "note": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 7,
+        "id": null
+      }
+    },
+    {
+      "key": "Annual redemption cost",
+      "value": "About Rs 11.4 crore",
+      "note": "57 crore x Rs 0.20, about 0.8% of net sales",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 8,
+        "id": null
+      }
+    },
+    {
+      "key": "Baseline promotions (annual)",
+      "value": "About Rs 3.4 crore",
+      "note": "Double Points Weekends, Diwali Fest, New Year Reset, Festive Gifting, Back to College, Cold Coffee Week",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 11,
+        "id": null
+      }
+    },
+    {
+      "key": "Breakage assumption",
+      "value": "About 20%",
+      "note": "Points never redeemed or expired",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 15,
+        "id": null
+      }
+    },
+    {
+      "key": "Incremental margin assumption on promo visits",
+      "value": "30%",
+      "note": "Used for ROI estimates",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 16,
+        "id": null
+      }
+    }
+  ],
+  "note": "Budget ids BUD-YYYY-MM are generated. Approval thresholds live in approvals.json."
+}

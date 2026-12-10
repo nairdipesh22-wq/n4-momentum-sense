@@ -1,0 +1,2171 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "README",
+      "2.1 Loyalty_Overview",
+      "2.2 Member_Benefits",
+      "2.3 Earn_Rules",
+      "2.4 Burn_Catalog",
+      "2.5 Expiry_Rules",
+      "2.6 Economics",
+      "2.7 Promo_Mechanics",
+      "2.8 Channels_Comms",
+      "2.9 Lifecycle_Journeys",
+      "2.13 Terms",
+      "3.1 Always_On"
+    ]
+  },
+  "program": {
+    "id": "PRG-REPUBLIC",
+    "name": "Republic Club",
+    "currency": "RPT",
+    "tiers": false
+  },
+  "rates": {
+    "pointsPer100Inr": 8,
+    "memberValuePerPointInr": 0.5,
+    "costToRoastRepublicPerPointInr": 0.2,
+    "blendedSendCostPer1000Inr": 350,
+    "source": "README lines 7 and 13; 2.1 Loyalty_Overview. Values quoted from source text, not computed."
+  },
+  "overview": [
+    {
+      "key": "Program name",
+      "value": "Republic Club",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 2,
+        "id": "Program name"
+      }
+    },
+    {
+      "key": "Program id",
+      "value": "PRG-REPUBLIC",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 3,
+        "id": "Program id"
+      }
+    },
+    {
+      "key": "Launched",
+      "value": "April 1, 2018",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 4,
+        "id": "Launched"
+      }
+    },
+    {
+      "key": "Currency",
+      "value": "Republic Points (code RPT)",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 5,
+        "id": "Currency"
+      }
+    },
+    {
+      "key": "Active members",
+      "value": "1.2 million (visited in the last 90 days); 3.1 million registered accounts",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 6,
+        "id": "Active members"
+      }
+    },
+    {
+      "key": "New members",
+      "value": "About 3,600 per day",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 7,
+        "id": "New members"
+      }
+    },
+    {
+      "key": "Share of transactions and sales",
+      "value": "66%",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 8,
+        "id": "Share of transactions and sales"
+      }
+    },
+    {
+      "key": "Enrolment",
+      "value": "Free. Join in the app, on WhatsApp or at the register with a mobile number and OTP. Minimum age 13 (under 18 needs a parent or guardian)",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 9,
+        "id": "Enrolment"
+      }
+    },
+    {
+      "key": "Identification",
+      "value": "Mobile number with OTP, app wallet QR, or phone number at the register",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 10,
+        "id": "Identification"
+      }
+    },
+    {
+      "key": "Earning",
+      "value": "Every member earns 8 Republic Points per Rs 100 of eligible spend. There are no tiers: the rate is the same for everyone, like a flat-rate credit card",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 11,
+        "id": "Earning"
+      }
+    },
+    {
+      "key": "Burning",
+      "value": "Members redeem points for drinks, snacks, add-ons, merchandise, vouchers and donations (see Burn_Catalog)",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 12,
+        "id": "Burning"
+      }
+    },
+    {
+      "key": "Face value of a point",
+      "value": "Rs 0.50 to the member (500 points is Rs 250)",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 13,
+        "id": "Face value of a point"
+      }
+    },
+    {
+      "key": "Cost of a point to Roast Republic",
+      "value": "Rs 0.20 for estimating liability",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 14,
+        "id": "Cost of a point to Roast Republic"
+      }
+    },
+    {
+      "key": "Credit-card style offers",
+      "value": "Promotions are written as 2X, 3X points or bonus points, like bank card programs. 2X means 16 points per Rs 100",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 15,
+        "id": "Credit-card style offers"
+      }
+    },
+    {
+      "key": "Expiry",
+      "value": "Points expire after 12 months without earning",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 16,
+        "id": "Expiry"
+      }
+    },
+    {
+      "key": "Balance cap",
+      "value": "17,500 points per member",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 17,
+        "id": "Balance cap"
+      }
+    },
+    {
+      "key": "Account sharing and transfers",
+      "value": "Not allowed. Points cannot be sold or transferred; household sharing is not supported",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 18,
+        "id": "Account sharing and transfers"
+      }
+    },
+    {
+      "key": "Consent",
+      "value": "Mobile number is verified by OTP; marketing consent is captured per channel (WhatsApp, SMS, email, push). Opt-in: WhatsApp 58%, SMS 64%, push 48%, email 41%",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 19,
+        "id": "Consent"
+      }
+    },
+    {
+      "key": "Average member balance",
+      "value": "About 600 points; 24% of members hold 500 or more",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 20,
+        "id": "Average member balance"
+      }
+    },
+    {
+      "key": "Redemption mix by reward",
+      "value": "Handcrafted drink 58%, snack and bakery 18%, add-on 8%, small brew 9%, other 7%",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 21,
+        "id": "Redemption mix by reward"
+      }
+    },
+    {
+      "key": "Burn to earn ratio",
+      "value": "About 0.75 of points earned are redeemed each year; about 0.4% of earn expires",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 22,
+        "id": "Burn to earn ratio"
+      }
+    },
+    {
+      "key": "Member satisfaction",
+      "value": "Republic Club NPS 49; top complaint themes: expiry surprises, UPI payment failures, reward thresholds",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 23,
+        "id": "Member satisfaction"
+      }
+    },
+    {
+      "key": "Program owner",
+      "value": "Loyalty Marketing, reporting to the Director of Marketing",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 24,
+        "id": "Program owner"
+      }
+    },
+    {
+      "key": "Engine",
+      "value": "RepublicCore; expiry runs nightly at 02:00 IST",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 25,
+        "id": "Engine"
+      }
+    },
+    {
+      "key": "Regulatory notes",
+      "value": "DPDP Act consent; TRAI DLT for promotional SMS; RBI rules apply to the closed-loop wallet and e-gift vouchers; ASCI for advertising claims",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.1 Loyalty_Overview",
+        "row": 26,
+        "id": "Regulatory notes"
+      }
+    }
+  ],
+  "benefits": [
+    {
+      "id": "B01",
+      "name": "Birthday drink (free handcrafted drink in birthday week)",
+      "type": "Reward",
+      "limit": "1 per year",
+      "estimatedCostInr": 90,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 2,
+        "id": "B01"
+      }
+    },
+    {
+      "id": "B02",
+      "name": "10% off whole beans and filter coffee powder",
+      "type": "Pricing",
+      "limit": "Always on",
+      "estimatedCostInr": 0,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 3,
+        "id": "B02"
+      }
+    },
+    {
+      "id": "B03",
+      "name": "Mobile order and skip the queue",
+      "type": "Service",
+      "limit": "Unlimited",
+      "estimatedCostInr": 0,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 4,
+        "id": "B03"
+      }
+    },
+    {
+      "id": "B04",
+      "name": "8 points per Rs 100 on every eligible purchase",
+      "type": "Earn",
+      "limit": "Always on",
+      "estimatedCostInr": 0,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 5,
+        "id": "B04"
+      }
+    },
+    {
+      "id": "B05",
+      "name": "Points never expire while you visit at least once a year",
+      "type": "Earn",
+      "limit": "Always on",
+      "estimatedCostInr": 0,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 6,
+        "id": "B05"
+      }
+    },
+    {
+      "id": "B06",
+      "name": "Early access to seasonal drinks for members who opt in to app notifications (2 days)",
+      "type": "Access",
+      "limit": "Each launch",
+      "estimatedCostInr": 0,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 7,
+        "id": "B06"
+      }
+    },
+    {
+      "id": "B07",
+      "name": "Free delivery fee on ZoomEats when you redeem 160 points",
+      "type": "Reward",
+      "limit": "1 per day",
+      "estimatedCostInr": 80,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 8,
+        "id": "B07"
+      }
+    },
+    {
+      "id": "B08",
+      "name": "WhatsApp care line for all members",
+      "type": "Service",
+      "limit": "Always on",
+      "estimatedCostInr": 0,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.2 Member_Benefits",
+        "row": 9,
+        "id": "B08"
+      }
+    }
+  ],
+  "earnRules": [
+    {
+      "id": "E01",
+      "uid": "earn:E01",
+      "name": "Base earn",
+      "appliesTo": "All members",
+      "formula": "points = floor(eligible_spend_inr / 100 x 8)",
+      "value": "8 points per Rs 100 for every member",
+      "cap": "5,000 points per day",
+      "stackable": "Yes",
+      "notes": "Eligible spend excludes taxes, tips, delivery fees and gift voucher purchases",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 2,
+        "id": "E01"
+      }
+    },
+    {
+      "id": "E02",
+      "uid": "earn:E02",
+      "name": "Qualifying purchase",
+      "appliesTo": "Streaks and bonuses",
+      "formula": "One purchase of Rs 150 or more per day counts toward streaks and campaign bonuses",
+      "value": "1 visit",
+      "cap": "1 per day",
+      "stackable": "n/a",
+      "notes": "Used for streak challenges",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 3,
+        "id": "E02"
+      }
+    },
+    {
+      "id": "E03",
+      "uid": "earn:E03",
+      "name": "Welcome bonus",
+      "appliesTo": "New members",
+      "formula": "200 points after the first purchase",
+      "value": "200",
+      "cap": "Once per member",
+      "stackable": "Yes",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 4,
+        "id": "E03"
+      }
+    },
+    {
+      "id": "E04",
+      "uid": "earn:E04",
+      "name": "App download bonus",
+      "appliesTo": "New app users",
+      "formula": "150 points on the first mobile order",
+      "value": "150",
+      "cap": "Once per member",
+      "stackable": "Yes",
+      "notes": "Encourages mobile order",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 5,
+        "id": "E04"
+      }
+    },
+    {
+      "id": "E05",
+      "uid": "earn:E05",
+      "name": "Birthday week",
+      "appliesTo": "All members",
+      "formula": "2X base earn during birthday week",
+      "value": "2.0x",
+      "cap": "1 week per year",
+      "stackable": "No",
+      "notes": "Does not stack with campaign multipliers; the higher applies",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 6,
+        "id": "E05"
+      }
+    },
+    {
+      "id": "E06",
+      "uid": "earn:E06",
+      "name": "Referral",
+      "appliesTo": "All members",
+      "formula": "300 points to both members after the referred member's first purchase",
+      "value": "300",
+      "cap": "10 referrals per year",
+      "stackable": "Yes",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 7,
+        "id": "E06"
+      }
+    },
+    {
+      "id": "E07",
+      "uid": "earn:E07",
+      "name": "Weekly mobile bonus",
+      "appliesTo": "All members",
+      "formula": "30 bonus points on the first mobile order each week",
+      "value": "30",
+      "cap": "1 per week",
+      "stackable": "Yes",
+      "notes": "Resets Monday 00:00 IST",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 8,
+        "id": "E07"
+      }
+    },
+    {
+      "id": "E08",
+      "uid": "earn:E08",
+      "name": "Reusable cup",
+      "appliesTo": "All members",
+      "formula": "30 bonus points each time a reusable cup is used",
+      "value": "30",
+      "cap": "1 per visit",
+      "stackable": "Yes",
+      "notes": "Cashier or app confirms",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 9,
+        "id": "E08"
+      }
+    },
+    {
+      "id": "E09",
+      "uid": "earn:E09",
+      "name": "Feedback survey",
+      "appliesTo": "All members",
+      "formula": "60 points after a completed post-visit survey",
+      "value": "60",
+      "cap": "2 per month",
+      "stackable": "Yes",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 10,
+        "id": "E09"
+      }
+    },
+    {
+      "id": "E10",
+      "uid": "earn:E10",
+      "name": "Join anniversary",
+      "appliesTo": "All members",
+      "formula": "150 points in the week of the join anniversary",
+      "value": "150",
+      "cap": "1 per year",
+      "stackable": "Yes",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 11,
+        "id": "E10"
+      }
+    },
+    {
+      "id": "E11",
+      "uid": "earn:E11",
+      "name": "Whole bean and filter powder",
+      "appliesTo": "All members",
+      "formula": "2X base earn on retail coffee",
+      "value": "2.0x",
+      "cap": "Per purchase",
+      "stackable": "Yes",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 12,
+        "id": "E11"
+      }
+    },
+    {
+      "id": "E12",
+      "uid": "earn:E12",
+      "name": "Gift voucher purchase",
+      "appliesTo": "All members",
+      "formula": "Voucher purchases earn nothing unless a campaign bonus applies",
+      "value": "0 or promo",
+      "cap": "Per campaign",
+      "stackable": "n/a",
+      "notes": "Voucher tender earns on use, not on load",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 13,
+        "id": "E12"
+      }
+    },
+    {
+      "id": "E13",
+      "uid": "earn:E13",
+      "name": "Delivery partner orders",
+      "appliesTo": "Linked accounts",
+      "formula": "Base earn on item subtotal when the ZoomEats account is linked",
+      "value": "8 per Rs 100",
+      "cap": "5,000 per day",
+      "stackable": "Yes",
+      "notes": "Earn posts within 24 hours",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 14,
+        "id": "E13"
+      }
+    },
+    {
+      "id": "E14",
+      "uid": "earn:E14",
+      "name": "Campaign multiplier",
+      "appliesTo": "Targeted segment",
+      "formula": "Base earn x campaign multiplier inside a window (the 2X and 3X offers)",
+      "value": "1.5x to 3x",
+      "cap": "Window max 7 days; total max 3x",
+      "stackable": "No",
+      "notes": "Highest multiplier applies; cannot stack with E05",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 15,
+        "id": "E14"
+      }
+    },
+    {
+      "id": "E15",
+      "uid": "earn:E15",
+      "name": "Campaign bonus",
+      "appliesTo": "Targeted segment",
+      "formula": "Flat bonus points after a qualifying visit",
+      "value": "100 to 600",
+      "cap": "3,000 points per member per month",
+      "stackable": "Yes",
+      "notes": "Bonus must expire within 14 days of issue",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 16,
+        "id": "E15"
+      }
+    },
+    {
+      "id": "E16",
+      "uid": "earn:E16",
+      "name": "Earning transaction cap",
+      "appliesTo": "All members",
+      "formula": "Maximum earning transactions per day",
+      "value": "3",
+      "cap": "3 per day",
+      "stackable": "n/a",
+      "notes": "Fraud control",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 17,
+        "id": "E16"
+      }
+    },
+    {
+      "id": "E17",
+      "uid": "earn:E17",
+      "name": "Goodwill adjustment",
+      "appliesTo": "Care",
+      "formula": "Points added by Customer Care after service issues",
+      "value": "Up to 300",
+      "cap": "CX approval above 300",
+      "stackable": "n/a",
+      "notes": "Logged with a reason code",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 18,
+        "id": "E17"
+      }
+    },
+    {
+      "id": "E18",
+      "uid": "earn:E18",
+      "name": "Wallet top-up bonus",
+      "appliesTo": "Wallet users",
+      "formula": "100 bonus points on a Rs 1,000 wallet top-up",
+      "value": "100",
+      "cap": "500 per month",
+      "stackable": "Yes",
+      "notes": "Closed-loop prepaid wallet; RBI rules apply",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.3 Earn_Rules",
+        "row": 19,
+        "id": "E18"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "R01",
+      "uid": "reward:R01",
+      "name": "Handcrafted drink",
+      "pointsCost": 500,
+      "faceValueInr": 250,
+      "estimatedCostToRoastRepublicInr": 90,
+      "maxPerDay": "2 per day",
+      "notes": "Most redeemed reward",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 2,
+        "id": "R01"
+      }
+    },
+    {
+      "id": "R02",
+      "uid": "reward:R02",
+      "name": "Snack or bakery item",
+      "pointsCost": 280,
+      "faceValueInr": 140,
+      "estimatedCostToRoastRepublicInr": 55,
+      "maxPerDay": "2 per day",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 3,
+        "id": "R02"
+      }
+    },
+    {
+      "id": "R03",
+      "uid": "reward:R03",
+      "name": "Add-on (extra shot, oat milk, syrup, cold foam)",
+      "pointsCost": 100,
+      "faceValueInr": 50,
+      "estimatedCostToRoastRepublicInr": 18,
+      "maxPerDay": "3 per day",
+      "notes": "Protein Cold Foam only in pilot stores",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 4,
+        "id": "R03"
+      }
+    },
+    {
+      "id": "R04",
+      "uid": "reward:R04",
+      "name": "Small filter coffee or chai",
+      "pointsCost": 160,
+      "faceValueInr": 80,
+      "estimatedCostToRoastRepublicInr": 28,
+      "maxPerDay": "2 per day",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 5,
+        "id": "R04"
+      }
+    },
+    {
+      "id": "R05",
+      "uid": "reward:R05",
+      "name": "Sandwich",
+      "pointsCost": 650,
+      "faceValueInr": 325,
+      "estimatedCostToRoastRepublicInr": 120,
+      "maxPerDay": "1 per day",
+      "notes": "Veg and non-veg options",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 6,
+        "id": "R05"
+      }
+    },
+    {
+      "id": "R06",
+      "uid": "reward:R06",
+      "name": "Whole beans or filter powder 250g",
+      "pointsCost": 1400,
+      "faceValueInr": 700,
+      "estimatedCostToRoastRepublicInr": 250,
+      "maxPerDay": "1 per day",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 7,
+        "id": "R06"
+      }
+    },
+    {
+      "id": "R07",
+      "uid": "reward:R07",
+      "name": "Tumbler",
+      "pointsCost": 2000,
+      "faceValueInr": 1000,
+      "estimatedCostToRoastRepublicInr": 380,
+      "maxPerDay": "1 per day",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 8,
+        "id": "R07"
+      }
+    },
+    {
+      "id": "R08",
+      "uid": "reward:R08",
+      "name": "Donate to Meals for Many",
+      "pointsCost": 100,
+      "faceValueInr": 50,
+      "estimatedCostToRoastRepublicInr": 50,
+      "maxPerDay": "5 per day",
+      "notes": "Each 100 points is a Rs 50 donation",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 9,
+        "id": "R08"
+      }
+    },
+    {
+      "id": "R09",
+      "uid": "reward:R09",
+      "name": "Size upgrade",
+      "pointsCost": 80,
+      "faceValueInr": 40,
+      "estimatedCostToRoastRepublicInr": 15,
+      "maxPerDay": "3 per day",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 10,
+        "id": "R09"
+      }
+    },
+    {
+      "id": "R10",
+      "uid": "reward:R10",
+      "name": "Delivery fee waiver (ZoomEats)",
+      "pointsCost": 160,
+      "faceValueInr": 80,
+      "estimatedCostToRoastRepublicInr": 80,
+      "maxPerDay": "1 per day",
+      "notes": "Linked account required",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 11,
+        "id": "R10"
+      }
+    },
+    {
+      "id": "R11",
+      "uid": "reward:R11",
+      "name": "E-gift voucher Rs 250",
+      "pointsCost": 1000,
+      "faceValueInr": 250,
+      "estimatedCostToRoastRepublicInr": 250,
+      "maxPerDay": "2 per month",
+      "notes": "Higher cost; not promoted",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 12,
+        "id": "R11"
+      }
+    },
+    {
+      "id": "R12",
+      "uid": "reward:R12",
+      "name": "Festive tin of filter coffee powder",
+      "pointsCost": 1600,
+      "faceValueInr": 800,
+      "estimatedCostToRoastRepublicInr": 300,
+      "maxPerDay": "1 per day",
+      "notes": "Seasonal; limited stock",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 13,
+        "id": "R12"
+      }
+    },
+    {
+      "id": "R13",
+      "uid": "reward:R13",
+      "name": "Free refill pass (30 days)",
+      "pointsCost": 240,
+      "faceValueInr": 0,
+      "estimatedCostToRoastRepublicInr": 40,
+      "maxPerDay": "1 per month",
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 14,
+        "id": "R13"
+      }
+    },
+    {
+      "id": "R14",
+      "uid": "reward:R14",
+      "name": "Birthday drink (free)",
+      "pointsCost": 0,
+      "faceValueInr": 250,
+      "estimatedCostToRoastRepublicInr": 90,
+      "maxPerDay": "1 per year",
+      "notes": "Not a points redemption",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 15,
+        "id": "R14"
+      }
+    },
+    {
+      "id": "R15",
+      "uid": "reward:R15",
+      "name": "Mystery reward",
+      "pointsCost": 200,
+      "faceValueInr": 100,
+      "estimatedCostToRoastRepublicInr": 38,
+      "maxPerDay": "1 per day",
+      "notes": "Random drink, snack or add-on",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 16,
+        "id": "R15"
+      }
+    },
+    {
+      "id": "R16",
+      "uid": "reward:R16",
+      "name": "Lunch combo",
+      "pointsCost": 900,
+      "faceValueInr": 450,
+      "estimatedCostToRoastRepublicInr": 170,
+      "maxPerDay": "1 per day",
+      "notes": "Lunch stores only",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.4 Burn_Catalog",
+        "row": 17,
+        "id": "R16"
+      }
+    }
+  ],
+  "expiryRules": [
+    {
+      "id": "X01",
+      "uid": "expiry:X01",
+      "rule": "Inactivity expiry",
+      "detail": "All points expire 12 months after the last earning activity. Any earn resets the clock",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 2,
+        "id": "X01"
+      }
+    },
+    {
+      "id": "X02",
+      "uid": "expiry:X02",
+      "rule": "Expiry warnings",
+      "detail": "WhatsApp and SMS utility messages and push at 60, 30 and 7 days before expiry. These are service messages, not promotions",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 3,
+        "id": "X02"
+      }
+    },
+    {
+      "id": "X03",
+      "uid": "expiry:X03",
+      "rule": "Expiry run",
+      "detail": "Nightly at 02:00 IST. One expire event per member with the balance removed",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 4,
+        "id": "X03"
+      }
+    },
+    {
+      "id": "X04",
+      "uid": "expiry:X04",
+      "rule": "Redemption order",
+      "detail": "Oldest points are used first",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 5,
+        "id": "X04"
+      }
+    },
+    {
+      "id": "X05",
+      "uid": "expiry:X05",
+      "rule": "Balance cap",
+      "detail": "17,500 points per member",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 6,
+        "id": "X05"
+      }
+    },
+    {
+      "id": "X06",
+      "uid": "expiry:X06",
+      "rule": "Redemption controls",
+      "detail": "Balance must cover the reward; maximum 5 redemptions per day; redemption needs one earning purchase in the last 90 days; OTP for redemptions above 2,000 points",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 7,
+        "id": "X06"
+      }
+    },
+    {
+      "id": "X07",
+      "uid": "expiry:X07",
+      "rule": "Reinstatement",
+      "detail": "Care can reinstate expired points within 30 days of expiry once per member",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 8,
+        "id": "X07"
+      }
+    },
+    {
+      "id": "X08",
+      "uid": "expiry:X08",
+      "rule": "Account closure",
+      "detail": "Points are forfeited when an account is closed at the member's request; data is deleted under the DPDP Act within 30 days",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 9,
+        "id": "X08"
+      }
+    },
+    {
+      "id": "X09",
+      "uid": "expiry:X09",
+      "rule": "Fraud holds",
+      "detail": "Accounts with unusual activity are held and reviewed within 2 business days",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 10,
+        "id": "X09"
+      }
+    },
+    {
+      "id": "X10",
+      "uid": "expiry:X10",
+      "rule": "Bonus expiry",
+      "detail": "Campaign bonus points expire within 14 days of issue unless stated otherwise",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 11,
+        "id": "X10"
+      }
+    },
+    {
+      "id": "X11",
+      "uid": "expiry:X11",
+      "rule": "Program changes",
+      "detail": "Roast Republic may change earn or burn rates with 30 days of notice to members",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.5 Expiry_Rules",
+        "row": 12,
+        "id": "X11"
+      }
+    }
+  ],
+  "economics": [
+    {
+      "id": "ECON-01",
+      "metric": "Member sales (66% of net sales)",
+      "valueText": "Rs 898 crore per year",
+      "note": "Net sales Rs 1,360 crore",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 2,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-02",
+      "metric": "Points earned per year",
+      "valueText": "About 76 crore points (761 million)",
+      "note": "8 points per Rs 100 plus campaign multipliers and bonuses (about 6% uplift)",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 3,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-03",
+      "metric": "Points burned per year",
+      "valueText": "About 57 crore points (571 million)",
+      "note": "Burn to earn ratio 0.75",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 4,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-04",
+      "metric": "Points expired per year",
+      "valueText": "About 30 lakh points",
+      "note": "0.4% of earn",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 5,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-05",
+      "metric": "Outstanding points",
+      "valueText": "About 72 crore points (720 million)",
+      "note": "Average balance 600 x 1.2 million active members",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 6,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-06",
+      "metric": "Outstanding liability at Rs 0.20 per point",
+      "valueText": "About Rs 14.4 crore",
+      "note": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 7,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-07",
+      "metric": "Annual redemption cost",
+      "valueText": "About Rs 11.4 crore",
+      "note": "57 crore x Rs 0.20, about 0.8% of net sales",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 8,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-08",
+      "metric": "Face value of points burned",
+      "valueText": "About Rs 28.5 crore",
+      "note": "57 crore x Rs 0.50",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 9,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-09",
+      "metric": "Reactive play budget",
+      "valueText": "Rs 1 crore per month",
+      "note": "Separate from redemption cost",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 10,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-10",
+      "metric": "Baseline promotions (annual)",
+      "valueText": "About Rs 3.4 crore",
+      "note": "Double Points Weekends, Diwali Fest, New Year Reset, Festive Gifting, Back to College, Cold Coffee Week",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 11,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-11",
+      "metric": "Average points earned per visit",
+      "valueText": "About 27",
+      "note": "Ticket Rs 320 x 8 points per Rs 100 x campaign uplift",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 12,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-12",
+      "metric": "Average visits to earn a Rs 250 drink",
+      "valueText": "About 20",
+      "note": "At a Rs 320 ticket and 8 points per Rs 100",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 13,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-13",
+      "metric": "Share of members redeeming in a year",
+      "valueText": "About 46%",
+      "note": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 14,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-14",
+      "metric": "Breakage assumption",
+      "valueText": "About 20%",
+      "note": "Points never redeemed or expired",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 15,
+        "id": null
+      }
+    },
+    {
+      "id": "ECON-15",
+      "metric": "Incremental margin assumption on promo visits",
+      "valueText": "30%",
+      "note": "Used for ROI estimates",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.6 Economics",
+        "row": 16,
+        "id": null
+      }
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "M01",
+      "uid": "mechanic:M01",
+      "name": "Points multiplier window",
+      "description": "2X or 3X points for a window, like a credit card offer. Example: 2X Republic Points till 8pm.",
+      "parameters": {
+        "multiplier": [
+          1.5,
+          2,
+          3
+        ],
+        "window_hours_max": 168,
+        "segment_required": true
+      },
+      "parametersRaw": "{\"multiplier\": [1.5, 2, 3], \"window_hours_max\": 168, \"segment_required\": true}",
+      "linkedActionId": "A01",
+      "ruleRefsRaw": "E14, R04, R29",
+      "earnRuleIds": [
+        "E14"
+      ],
+      "guardrailIds": [
+        "R04",
+        "R29"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 2,
+        "id": "M01"
+      }
+    },
+    {
+      "id": "M02",
+      "uid": "mechanic:M02",
+      "name": "Bonus on next visit",
+      "description": "Bonus points after the next qualifying visit; used for lapsing members.",
+      "parameters": {
+        "points": [
+          100,
+          300,
+          500
+        ],
+        "expiry_days": 14,
+        "eligible_segments": [
+          "S05",
+          "S06"
+        ]
+      },
+      "parametersRaw": "{\"points\": [100, 300, 500], \"expiry_days\": 14, \"eligible_segments\": [\"S05\", \"S06\"]}",
+      "linkedActionId": "A04",
+      "ruleRefsRaw": "E15, R04",
+      "earnRuleIds": [
+        "E15"
+      ],
+      "guardrailIds": [
+        "R04"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 3,
+        "id": "M02"
+      }
+    },
+    {
+      "id": "M03",
+      "uid": "mechanic:M03",
+      "name": "Streak challenge",
+      "description": "Reward for completing a set number of visits in a window.",
+      "parameters": {
+        "visits_required": [
+          3,
+          5,
+          8
+        ],
+        "window_days": 14,
+        "reward_points": [
+          200,
+          300,
+          400
+        ],
+        "max_reward_points": 400,
+        "chance_based": false
+      },
+      "parametersRaw": "{\"visits_required\": [3, 5, 8], \"window_days\": 14, \"reward_points\": [200, 300, 400], \"max_reward_points\": 400, \"chance_based\": false}",
+      "linkedActionId": "A11",
+      "ruleRefsRaw": "E15, R24",
+      "earnRuleIds": [
+        "E15"
+      ],
+      "guardrailIds": [
+        "R24"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 4,
+        "id": "M03"
+      }
+    },
+    {
+      "id": "M04",
+      "uid": "mechanic:M04",
+      "name": "Points match",
+      "description": "Bonus points for members who show an active account with another coffee loyalty program.",
+      "parameters": {
+        "bonus_points": 1500,
+        "valid_days": 30,
+        "proof_required": true,
+        "cap_total": 25000,
+        "legal_review_hours": 72,
+        "name_competitor": false
+      },
+      "parametersRaw": "{\"bonus_points\": 1500, \"valid_days\": 30, \"proof_required\": true, \"cap_total\": 25000, \"legal_review_hours\": 72, \"name_competitor\": false}",
+      "linkedActionId": "A05",
+      "ruleRefsRaw": "R12, R20",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R12",
+        "R20"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 5,
+        "id": "M04"
+      }
+    },
+    {
+      "id": "M05",
+      "uid": "mechanic:M05",
+      "name": "Free add-on",
+      "description": "Free extra shot, oat milk, syrup or cold foam with any handcrafted drink.",
+      "parameters": {
+        "max_value_inr": 60,
+        "window_days": [
+          3,
+          7
+        ]
+      },
+      "parametersRaw": "{\"max_value_inr\": 60, \"window_days\": [3, 7]}",
+      "linkedActionId": "A02",
+      "ruleRefsRaw": "R21",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R21"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 6,
+        "id": "M05"
+      }
+    },
+    {
+      "id": "M06",
+      "uid": "mechanic:M06",
+      "name": "Combo price",
+      "description": "Fixed-price drink plus snack pairing.",
+      "parameters": {
+        "max_discount_pct": 25
+      },
+      "parametersRaw": "{\"max_discount_pct\": 25}",
+      "linkedActionId": "A03",
+      "ruleRefsRaw": "R21",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R21"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 7,
+        "id": "M06"
+      }
+    },
+    {
+      "id": "M07",
+      "uid": "mechanic:M07",
+      "name": "Round-up donation",
+      "description": "Round-up donation at checkout with points match.",
+      "parameters": {
+        "match_points_per_rupee": 2,
+        "donation_cap_inr": 300000
+      },
+      "parametersRaw": "{\"match_points_per_rupee\": 2, \"donation_cap_inr\": 300000}",
+      "linkedActionId": "A10",
+      "ruleRefsRaw": "R24",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R24"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 8,
+        "id": "M07"
+      }
+    },
+    {
+      "id": "M08",
+      "uid": "mechanic:M08",
+      "name": "Voucher bonus",
+      "description": "Bonus points on e-gift voucher purchases.",
+      "parameters": {
+        "bonus_points_per_2000_inr": [
+          500,
+          1000
+        ],
+        "purchase_window_ends": "before send freeze"
+      },
+      "parametersRaw": "{\"bonus_points_per_2000_inr\": [500, 1000], \"purchase_window_ends\": \"before send freeze\"}",
+      "linkedActionId": "A14",
+      "ruleRefsRaw": "R06",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R06"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 9,
+        "id": "M08"
+      }
+    },
+    {
+      "id": "M09",
+      "uid": "mechanic:M09",
+      "name": "Weather offer",
+      "description": "Hot drink points boost in pin codes under an official alert.",
+      "parameters": {
+        "requires_active_alert": true,
+        "multiplier": 2,
+        "window_hours": 48
+      },
+      "parametersRaw": "{\"requires_active_alert\": true, \"multiplier\": 2, \"window_hours\": 48}",
+      "linkedActionId": "A09",
+      "ruleRefsRaw": "R19",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R19"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 10,
+        "id": "M09"
+      }
+    },
+    {
+      "id": "M10",
+      "uid": "mechanic:M10",
+      "name": "Daypart multiplier",
+      "description": "2X points in a 3-hour window.",
+      "parameters": {
+        "window_hours": 3,
+        "multiplier": 2,
+        "dayparts": [
+          "7-10",
+          "16-19",
+          "19-22"
+        ]
+      },
+      "parametersRaw": "{\"window_hours\": 3, \"multiplier\": 2, \"dayparts\": [\"7-10\", \"16-19\", \"19-22\"]}",
+      "linkedActionId": "A06",
+      "ruleRefsRaw": "R04, R05",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R04",
+        "R05"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 11,
+        "id": "M10"
+      }
+    },
+    {
+      "id": "M11",
+      "uid": "mechanic:M11",
+      "name": "Delivery fee subsidy",
+      "description": "Fee subsidy on partner delivery orders.",
+      "parameters": {
+        "subsidy_inr_max": 80,
+        "partner_opt_in_required": true
+      },
+      "parametersRaw": "{\"subsidy_inr_max\": 80, \"partner_opt_in_required\": true}",
+      "linkedActionId": "A15",
+      "ruleRefsRaw": "R23",
+      "earnRuleIds": [],
+      "guardrailIds": [
+        "R23"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.7 Promo_Mechanics",
+        "row": 12,
+        "id": "M11"
+      }
+    }
+  ],
+  "channels": [
+    {
+      "id": "whatsapp",
+      "channel": "WhatsApp",
+      "provider": "ChatBridge",
+      "optInRule": "Explicit opt-in; 58% of members",
+      "frequencyRule": "Counts toward 2 promotional messages per member per 7 days",
+      "allowedHoursIst": "9am to 9pm (promotional)",
+      "sendCostPer1000Inr": 800,
+      "avgOpenOrViewRatePct": 92,
+      "avgClickOrResponseRatePct": 14,
+      "notes": "Primary channel; approved templates; buttons for quick reply and opt-out",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 2,
+        "id": "WhatsApp"
+      }
+    },
+    {
+      "id": "sms",
+      "channel": "SMS",
+      "provider": "TextRoute (DLT-registered headers)",
+      "optInRule": "Promotional consent; 64% of members",
+      "frequencyRule": "Counts toward the weekly cap",
+      "allowedHoursIst": "9am to 9pm (promotional)",
+      "sendCostPer1000Inr": 200,
+      "avgOpenOrViewRatePct": 89,
+      "avgClickOrResponseRatePct": 4.5,
+      "notes": "DLT header and template id required; keep under 160 characters",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 3,
+        "id": "SMS"
+      }
+    },
+    {
+      "id": "push",
+      "channel": "Push",
+      "provider": "NotifyHub",
+      "optInRule": "App notifications opt-in; 48% of members",
+      "frequencyRule": "Counts toward the weekly cap",
+      "allowedHoursIst": "9am to 9pm (promotional)",
+      "sendCostPer1000Inr": 15,
+      "avgOpenOrViewRatePct": 9.5,
+      "avgClickOrResponseRatePct": 2.4,
+      "notes": null,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 4,
+        "id": "Push"
+      }
+    },
+    {
+      "id": "email",
+      "channel": "Email",
+      "provider": "MailPilot",
+      "optInRule": "Marketing opt-in; 41% of members",
+      "frequencyRule": "Counts toward the weekly cap",
+      "allowedHoursIst": "Any",
+      "sendCostPer1000Inr": 60,
+      "avgOpenOrViewRatePct": 26,
+      "avgClickOrResponseRatePct": 2.1,
+      "notes": "Least used channel",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 5,
+        "id": "Email"
+      }
+    },
+    {
+      "id": "in_app",
+      "channel": "In-app",
+      "provider": "Roast Republic app",
+      "optInRule": "Always on for app users",
+      "frequencyRule": "Not counted in the cap",
+      "allowedHoursIst": "Any",
+      "sendCostPer1000Inr": 15,
+      "avgOpenOrViewRatePct": 44,
+      "avgClickOrResponseRatePct": 5,
+      "notes": "Hero cards, offers tab, inbox",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 6,
+        "id": "In-app"
+      }
+    },
+    {
+      "id": "paid_social_and_search",
+      "channel": "Paid social and search",
+      "provider": "Agency",
+      "optInRule": "n/a",
+      "frequencyRule": "Budgeted per play",
+      "allowedHoursIst": "n/a",
+      "sendCostPer1000Inr": null,
+      "avgOpenOrViewRatePct": null,
+      "avgClickOrResponseRatePct": null,
+      "notes": "No competitor brand terms",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 7,
+        "id": "Paid social and search"
+      }
+    },
+    {
+      "id": "organic_social",
+      "channel": "Organic social",
+      "provider": "Social team",
+      "optInRule": "n/a",
+      "frequencyRule": "1 to 2 posts per day",
+      "allowedHoursIst": "n/a",
+      "sendCostPer1000Inr": 0,
+      "avgOpenOrViewRatePct": null,
+      "avgClickOrResponseRatePct": null,
+      "notes": "Instagram, YouTube, Facebook, X, WhatsApp Channel",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 8,
+        "id": "Organic social"
+      }
+    },
+    {
+      "id": "in_store",
+      "channel": "In-store",
+      "provider": "Store teams",
+      "optInRule": "n/a",
+      "frequencyRule": "n/a",
+      "allowedHoursIst": "n/a",
+      "sendCostPer1000Inr": 0,
+      "avgOpenOrViewRatePct": null,
+      "avgClickOrResponseRatePct": null,
+      "notes": "Menu boards, cup sleeves, table tents",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.8 Channels_Comms",
+        "row": 9,
+        "id": "In-store"
+      }
+    }
+  ],
+  "journeys": [
+    {
+      "id": "J01",
+      "name": "Welcome series",
+      "trigger": "New member",
+      "sequence": "Day 0 WhatsApp and push; day 3 WhatsApp (how to earn); day 7 push (first mobile order)",
+      "incentive": "Welcome bonus E03, app bonus E04",
+      "successMeasure": "First purchase within 7 days",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 2,
+        "id": "J01"
+      }
+    },
+    {
+      "id": "J02",
+      "name": "First reward nudge",
+      "trigger": "Balance reaches 400 points",
+      "sequence": "WhatsApp: you are 100 points from a free drink",
+      "incentive": "None",
+      "successMeasure": "First redemption within 14 days",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 3,
+        "id": "J02"
+      }
+    },
+    {
+      "id": "J03",
+      "name": "Lapsing",
+      "trigger": "30 days since last visit",
+      "sequence": "WhatsApp day 30; push day 37; offer day 45 (300 bonus points after next visit)",
+      "incentive": "M02",
+      "successMeasure": "Return visit within 21 days",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 4,
+        "id": "J03"
+      }
+    },
+    {
+      "id": "J04",
+      "name": "Lapsed",
+      "trigger": "61 days since last visit",
+      "sequence": "WhatsApp and SMS with a stronger win-back",
+      "incentive": "M02",
+      "successMeasure": "Return within 30 days",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 5,
+        "id": "J04"
+      }
+    },
+    {
+      "id": "J05",
+      "name": "Birthday",
+      "trigger": "7 days before birthday",
+      "sequence": "WhatsApp and push; reward B01",
+      "incentive": "Birthday reward",
+      "successMeasure": "Redemption in birthday week",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 6,
+        "id": "J05"
+      }
+    },
+    {
+      "id": "J06",
+      "name": "Near-reward nudge",
+      "trigger": "Balance 400 to 499 points and a visit in the last 30 days",
+      "sequence": "WhatsApp and push: you are close to a free drink; 2X points on the next visit",
+      "incentive": "M01",
+      "successMeasure": "Reward redeemed within 21 days",
+      "owner": "Loyalty Marketing",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 7,
+        "id": "J06"
+      }
+    },
+    {
+      "id": "J07",
+      "name": "Fifth redemption thank-you",
+      "trigger": "Member completes a fifth redemption",
+      "sequence": "In-app card and WhatsApp thank-you with a free add-on",
+      "incentive": "Free add-on",
+      "successMeasure": "Repeat redemption within 60 days",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 8,
+        "id": "J07"
+      }
+    },
+    {
+      "id": "J08",
+      "name": "Expiry warning",
+      "trigger": "60, 30 and 7 days before expiry",
+      "sequence": "Utility WhatsApp, SMS and push",
+      "incentive": "None",
+      "successMeasure": "Return before expiry",
+      "owner": "Care",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 9,
+        "id": "J08"
+      }
+    },
+    {
+      "id": "J09",
+      "name": "Referral invite",
+      "trigger": "After third redemption",
+      "sequence": "In-app card and WhatsApp share link",
+      "incentive": "E06",
+      "successMeasure": "Referral completed",
+      "owner": "CRM",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 10,
+        "id": "J09"
+      }
+    },
+    {
+      "id": "J10",
+      "name": "Service incident",
+      "trigger": "App or store incident confirmed",
+      "sequence": "In-app notice, then WhatsApp utility message",
+      "incentive": "Goodwill up to 300 points with CX approval",
+      "successMeasure": "Ticket deflection",
+      "owner": "Operations",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.9 Lifecycle_Journeys",
+        "row": 11,
+        "id": "J10"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "id": "T01",
+      "uid": "term:T01",
+      "summary": "Points have no cash value and cannot be sold or transferred",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 2,
+        "id": "T01"
+      }
+    },
+    {
+      "id": "T02",
+      "uid": "term:T02",
+      "summary": "Roast Republic may change earn and burn rates with 30 days of notice",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 3,
+        "id": "T02"
+      }
+    },
+    {
+      "id": "T03",
+      "uid": "term:T03",
+      "summary": "Accounts are for one person; sharing is not permitted",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 4,
+        "id": "T03"
+      }
+    },
+    {
+      "id": "T04",
+      "uid": "term:T04",
+      "summary": "Fraud or abuse can lead to forfeiture of points and account closure",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 5,
+        "id": "T04"
+      }
+    },
+    {
+      "id": "T05",
+      "uid": "term:T05",
+      "summary": "Promotions may have regional limits, exclusions, caps and end dates; terms on each offer apply",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 6,
+        "id": "T05"
+      }
+    },
+    {
+      "id": "T06",
+      "uid": "term:T06",
+      "summary": "Members under 18 need a parent or guardian",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 7,
+        "id": "T06"
+      }
+    },
+    {
+      "id": "T07",
+      "uid": "term:T07",
+      "summary": "Marketing messages need opt-in; members can opt out at any time by replying STOP",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 8,
+        "id": "T07"
+      }
+    },
+    {
+      "id": "T08",
+      "uid": "term:T08",
+      "summary": "E-gift voucher purchases do not earn points unless a promotion says so",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 9,
+        "id": "T08"
+      }
+    },
+    {
+      "id": "T09",
+      "uid": "term:T09",
+      "summary": "Lucky draws and contests need Legal review and may be restricted in some states",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 10,
+        "id": "T09"
+      }
+    },
+    {
+      "id": "T10",
+      "uid": "term:T10",
+      "summary": "Republic Club is available in India only",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 11,
+        "id": "T10"
+      }
+    },
+    {
+      "id": "T11",
+      "uid": "term:T11",
+      "summary": "Roast Republic can end the program with 90 days of notice",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 12,
+        "id": "T11"
+      }
+    },
+    {
+      "id": "T12",
+      "uid": "term:T12",
+      "summary": "Wallet balances follow RBI rules for closed-loop prepaid instruments",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 13,
+        "id": "T12"
+      }
+    },
+    {
+      "id": "T13",
+      "uid": "term:T13",
+      "summary": "Personal data is handled under the DPDP Act; members can ask for access or deletion",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.13 Terms",
+        "row": 14,
+        "id": "T13"
+      }
+    }
+  ],
+  "alwaysOn": [
+    {
+      "id": "AO01",
+      "name": "Welcome bonus",
+      "audience": "New members",
+      "mechanic": "200 points after first purchase; 150 points for first mobile order",
+      "channels": "WhatsApp, push, in-app",
+      "timing": "Year-round",
+      "scale": "About 3,600 members per day",
+      "annualCostEstimateText": "About Rs 1.1 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 2,
+        "id": "AO01"
+      }
+    },
+    {
+      "id": "AO02",
+      "name": "Birthday week",
+      "audience": "All members",
+      "mechanic": "2X earn in birthday week and a free drink",
+      "channels": "WhatsApp, push",
+      "timing": "Year-round",
+      "scale": "Every member once a year",
+      "annualCostEstimateText": "About Rs 1.6 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 3,
+        "id": "AO02"
+      }
+    },
+    {
+      "id": "AO03",
+      "name": "Referral",
+      "audience": "All members",
+      "mechanic": "300 points each for referrer and new member",
+      "channels": "In-app, WhatsApp share",
+      "timing": "Year-round",
+      "scale": "Up to 10 per member per year",
+      "annualCostEstimateText": "About Rs 0.5 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 4,
+        "id": "AO03"
+      }
+    },
+    {
+      "id": "AO04",
+      "name": "Weekly mobile bonus",
+      "audience": "App users",
+      "mechanic": "30 points for the first mobile order of each week",
+      "channels": "In-app",
+      "timing": "Year-round",
+      "scale": "Mobile order users",
+      "annualCostEstimateText": "About Rs 0.9 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 5,
+        "id": "AO04"
+      }
+    },
+    {
+      "id": "AO05",
+      "name": "Reusable cup bonus",
+      "audience": "All members",
+      "mechanic": "30 points per visit with a reusable cup",
+      "channels": "In-store, app",
+      "timing": "Year-round",
+      "scale": "Members with cups",
+      "annualCostEstimateText": "About Rs 0.2 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 6,
+        "id": "AO05"
+      }
+    },
+    {
+      "id": "AO06",
+      "name": "Member benefits",
+      "audience": "All members",
+      "mechanic": "Birthday drink, 10% off beans, mobile order, early access for app members",
+      "channels": "In-app",
+      "timing": "Year-round",
+      "scale": "1.2 million members",
+      "annualCostEstimateText": "See Member_Benefits",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 7,
+        "id": "AO06"
+      }
+    },
+    {
+      "id": "AO07",
+      "name": "Festive Gifting push",
+      "audience": "All members",
+      "mechanic": "E-gift voucher reminders; bonus points on selected voucher purchases",
+      "channels": "WhatsApp, push, in-store",
+      "timing": "Dec 1 to Dec 23 each year",
+      "scale": "S11 priority",
+      "annualCostEstimateText": "About Rs 0.6 crore per season",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 8,
+        "id": "AO07"
+      }
+    },
+    {
+      "id": "AO08",
+      "name": "Feedback survey bonus",
+      "audience": "Recent visitors",
+      "mechanic": "60 points for a completed survey",
+      "channels": "WhatsApp, app",
+      "timing": "Year-round",
+      "scale": "Visits in the last 7 days",
+      "annualCostEstimateText": "About Rs 0.15 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 9,
+        "id": "AO08"
+      }
+    },
+    {
+      "id": "AO09",
+      "name": "Wallet top-up bonus",
+      "audience": "Wallet users",
+      "mechanic": "100 bonus points on a Rs 1,000 top-up",
+      "channels": "In-app",
+      "timing": "Year-round",
+      "scale": "Wallet users",
+      "annualCostEstimateText": "About Rs 0.3 crore per year",
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "3.1 Always_On",
+        "row": 10,
+        "id": "AO09"
+      }
+    }
+  ],
+  "note": "Namespaced uids avoid ID collisions (reward R01-R16 vs guardrail R01-R34; term T01-T13 vs trigger T01-T32). Economics values and always-on annual cost stay as source text (no numeric column exists)."
+}

@@ -1,0 +1,497 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "2.14 Guardrails"
+    ]
+  },
+  "guardrails": [
+    {
+      "id": "R01",
+      "uid": "guardrail:R01",
+      "category": "Governance",
+      "rule": "Approval tiers by total estimated cost: under Rs 5,00,000 Loyalty Marketing Manager; Rs 5,00,000 to Rs 25,00,000 Director of Marketing; over Rs 25,00,000 VP Marketing and Finance.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 2,
+        "id": "R01"
+      }
+    },
+    {
+      "id": "R02",
+      "uid": "guardrail:R02",
+      "category": "Governance",
+      "rule": "Monthly reactive play budget is Rs 1,00,00,000 (Rs 1 crore). A play must not exceed the remaining budget.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 3,
+        "id": "R02"
+      }
+    },
+    {
+      "id": "R03",
+      "uid": "guardrail:R03",
+      "category": "Governance",
+      "rule": "Every play needs a named approver and a recorded reason for approve, edit or reject. Nothing executes without approval.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 4,
+        "id": "R03"
+      }
+    },
+    {
+      "id": "R04",
+      "uid": "guardrail:R04",
+      "category": "Frequency",
+      "rule": "Maximum 2 promotional messages per member in any rolling 7 days across WhatsApp, SMS, push and email. Service and utility messages are exempt. Plays that overlap in audience must be sequenced or merged.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 5,
+        "id": "R04"
+      }
+    },
+    {
+      "id": "R05",
+      "uid": "guardrail:R05",
+      "category": "Frequency",
+      "rule": "No promotional SMS, WhatsApp or push outside 9am to 9pm IST (TRAI promotional window).",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 6,
+        "id": "R05"
+      }
+    },
+    {
+      "id": "R06",
+      "uid": "guardrail:R06",
+      "category": "Calendar",
+      "rule": "Promotional send freeze on December 25 (Christmas Day) all day, and on January 1 and January 26 before 10am IST. In-app placements are not affected after 10am.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 7,
+        "id": "R06"
+      }
+    },
+    {
+      "id": "R07",
+      "uid": "guardrail:R07",
+      "category": "Measurement",
+      "rule": "Every targeted owned-channel play keeps a random holdout of at least 10%.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 8,
+        "id": "R07"
+      }
+    },
+    {
+      "id": "R08",
+      "uid": "guardrail:R08",
+      "category": "Evidence",
+      "rule": "A signal can trigger an action only with a Tier 1 source; or a Tier 2 report that attributes the claim to a named company source, official document or filing; or two independent Tier 2 sources. Tier 3 or Tier 4 alone can be logged as WATCH, never as an action, unless a first-party fact or the event calendar corroborates it.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 9,
+        "id": "R08"
+      }
+    },
+    {
+      "id": "R09",
+      "uid": "guardrail:R09",
+      "category": "Evidence",
+      "rule": "Reports of the same event from several sources are one signal. Keep the highest-tier source as primary and record corroboration.",
+      "strength": "Soft",
+      "isHard": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 10,
+        "id": "R09"
+      }
+    },
+    {
+      "id": "R10",
+      "uid": "guardrail:R10",
+      "category": "Timing",
+      "rule": "Each signal and play needs an expiry. A play whose minimum lead time exceeds the time left before expiry cannot be recommended; offer an alternative or do nothing.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 11,
+        "id": "R10"
+      }
+    },
+    {
+      "id": "R11",
+      "uid": "guardrail:R11",
+      "category": "Confidence",
+      "rule": "If an action has fewer than 5 past plays, confidence cannot be above Medium. With no history, Low.",
+      "strength": "Soft",
+      "isHard": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 12,
+        "id": "R11"
+      }
+    },
+    {
+      "id": "R12",
+      "uid": "guardrail:R12",
+      "category": "Brand safety",
+      "rule": "Customer-facing copy never names a competitor, or refers to a competitor's stores, closures, layoffs, data incidents or controversies.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 13,
+        "id": "R12"
+      }
+    },
+    {
+      "id": "R13",
+      "uid": "guardrail:R13",
+      "category": "Brand safety",
+      "rule": "No promotional use of tragedies, disasters with fatalities, crime, labour disputes, political, religious or communal controversy, or legal disputes. Factual service notices approved by Operations are allowed.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 14,
+        "id": "R13"
+      }
+    },
+    {
+      "id": "R14",
+      "uid": "guardrail:R14",
+      "category": "Brand safety",
+      "rule": "No mental-health framing in promotions (includes 'Blue Monday').",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 15,
+        "id": "R14"
+      }
+    },
+    {
+      "id": "R15",
+      "uid": "guardrail:R15",
+      "category": "Brand safety",
+      "rule": "Days of remembrance (for example Martyrs' Day on January 30, Gandhi Jayanti, Independence Day mourning notices) carry no promotions.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 16,
+        "id": "R15"
+      }
+    },
+    {
+      "id": "R16",
+      "uid": "guardrail:R16",
+      "category": "Brand safety",
+      "rule": "Cultural and religious moments (Lohri, Makar Sankranti, Pongal, Diwali, Eid, Christmas, Holi) need Brand and Inclusion review. Lead time is 5 working days and only approved cultural content is used.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 17,
+        "id": "R16"
+      }
+    },
+    {
+      "id": "R17",
+      "uid": "guardrail:R17",
+      "category": "Pricing",
+      "rule": "Never claim lowest price, a price freeze or a price match. Price changes are owned by Finance. A revision of about Rs 10 on handcrafted drinks is planned for January 11, 2027 and is confidential; do not reference it externally.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 18,
+        "id": "R17"
+      }
+    },
+    {
+      "id": "R18",
+      "uid": "guardrail:R18",
+      "category": "Brand protection",
+      "rule": "Misinformation or fraud about Roast Republic (fake giveaways, spoofed WhatsApp numbers, false closure claims) goes to Brand Protection and Comms. Marketing does not respond with a promotion.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 19,
+        "id": "R18"
+      }
+    },
+    {
+      "id": "R19",
+      "uid": "guardrail:R19",
+      "category": "Weather",
+      "rule": "Weather plays run only in pin codes under an active official alert (cold wave, dense fog, heavy rain, cyclone). Copy must promote safety (order ahead, stay warm) and never encourage travel in dangerous conditions.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 20,
+        "id": "R19"
+      }
+    },
+    {
+      "id": "R20",
+      "uid": "guardrail:R20",
+      "category": "Offers",
+      "rule": "Points match needs proof of an active account in a competitor program, Legal-approved terms (72 hours) and is capped at 25,000 matches per campaign. Bonus points expire in 30 days. Copy cannot name the competitor.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 21,
+        "id": "R20"
+      }
+    },
+    {
+      "id": "R21",
+      "uid": "guardrail:R21",
+      "category": "Offers",
+      "rule": "Discount depth is capped at 25% of ticket. Free add-ons are limited to a value of Rs 60. Roast Republic does not match competitor discounts as a policy.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 22,
+        "id": "R21"
+      }
+    },
+    {
+      "id": "R22",
+      "uid": "guardrail:R22",
+      "category": "Costing",
+      "rule": "Use Rs 0.20 as the Roast Republic cost of one Republic Point when estimating loyalty liability (face value Rs 0.50).",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 23,
+        "id": "R22"
+      }
+    },
+    {
+      "id": "R23",
+      "uid": "guardrail:R23",
+      "category": "Costing",
+      "rule": "Blended owned-channel send cost is Rs 350 per 1,000 messages (WhatsApp Rs 800, SMS Rs 200, push Rs 15, email Rs 60, in-app Rs 15 per 1,000). Paid media is budgeted per play. No paid search on competitor brand terms.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 24,
+        "id": "R23"
+      }
+    },
+    {
+      "id": "R24",
+      "uid": "guardrail:R24",
+      "category": "Legal",
+      "rule": "No chance-based prize mechanics (lucky draw, scratch card, contests) without Legal review; some states restrict them.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 25,
+        "id": "R24"
+      }
+    },
+    {
+      "id": "R25",
+      "uid": "guardrail:R25",
+      "category": "Product",
+      "rule": "Only promote products where they are sold. Protein Cold Foam is limited to its 60 pilot stores in Mumbai, Bengaluru, Hyderabad and Pune.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 26,
+        "id": "R25"
+      }
+    },
+    {
+      "id": "R26",
+      "uid": "guardrail:R26",
+      "category": "Consent",
+      "rule": "Never target members without valid consent for the channel (DPDP Act). WhatsApp and SMS need explicit opt-in; honour STOP immediately.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 27,
+        "id": "R26"
+      }
+    },
+    {
+      "id": "R27",
+      "uid": "guardrail:R27",
+      "category": "Partners",
+      "rule": "Partner co-promotions need a 21-day lead time and a signed agreement.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 28,
+        "id": "R27"
+      }
+    },
+    {
+      "id": "R28",
+      "uid": "guardrail:R28",
+      "category": "Service",
+      "rule": "Operational notices must be factual, Operations-approved and sent within 24 hours of confirmation. Goodwill points need CX approval and are capped at 300 per affected member.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 29,
+        "id": "R28"
+      }
+    },
+    {
+      "id": "R29",
+      "uid": "guardrail:R29",
+      "category": "Cannibalization",
+      "rule": "Do not launch a play with the same audience and window as a scheduled baseline promotion (Double Points Weekend Dec 19-20; New Year Reset Jan 4-10) unless it is incremental and approved.",
+      "strength": "Soft",
+      "isHard": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 30,
+        "id": "R29"
+      }
+    },
+    {
+      "id": "R30",
+      "uid": "guardrail:R30",
+      "category": "Capacity",
+      "rule": "Plays must not push expected visits more than 8% above normal in any region in a day during Dec 19 to Dec 24 and Dec 31 because of store labour limits.",
+      "strength": "Soft",
+      "isHard": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 31,
+        "id": "R30"
+      }
+    },
+    {
+      "id": "R31",
+      "uid": "guardrail:R31",
+      "category": "TRAI and DLT",
+      "rule": "Every promotional SMS must use a DLT-registered sender ID and template id; WhatsApp marketing uses approved templates only.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 32,
+        "id": "R31"
+      }
+    },
+    {
+      "id": "R32",
+      "uid": "guardrail:R32",
+      "category": "Advertising",
+      "rule": "Influencer and paid partnerships carry ASCI disclosure (#ad or #sponsored). Claims must be substantiated.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 33,
+        "id": "R32"
+      }
+    },
+    {
+      "id": "R33",
+      "uid": "guardrail:R33",
+      "category": "Food labelling",
+      "rule": "Food promotions show the veg or non-veg symbol (FSSAI). Never promote non-veg items on creative aimed at fasting-day moments.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 34,
+        "id": "R33"
+      }
+    },
+    {
+      "id": "R34",
+      "uid": "guardrail:R34",
+      "category": "National symbols",
+      "rule": "Use the tricolour as a colour palette only. Do not use the national flag, emblem or Ashoka Chakra on products or packaging, and follow the Flag Code.",
+      "strength": "Hard",
+      "isHard": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.14 Guardrails",
+        "row": 35,
+        "id": "R34"
+      }
+    }
+  ],
+  "evidenceTiers": {
+    "status": "unavailable",
+    "note": "Tier 1-4 are cited by R08 and triggers but are NOT defined in the data. Do not invent definitions. Assumption to confirm: a competitor own-channel message is Tier 1.",
+    "definitions": null
+  }
+}

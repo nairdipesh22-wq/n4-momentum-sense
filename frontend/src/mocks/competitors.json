@@ -1,0 +1,451 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "Brand profile text is reference information with many unconfirmed (\"confirm\"/\"verify\") caveats; see `unverifiedFlag`.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "1_Brands",
+      "2_Loyalty_Programs",
+      "Seed_Accounts"
+    ]
+  },
+  "brands": [
+    {
+      "id": "SB",
+      "idDerived": false,
+      "name": "Starbucks India",
+      "nameInSource": "Starbucks India",
+      "isOptional": false,
+      "hasSignals": true,
+      "legalEntityOrOperator": "Tata Starbucks Private Limited (50:50 joint venture of Tata Consumer Products and Starbucks)",
+      "positioning": "Premium global cafe brand; app-led rewards",
+      "footprintReported": "Over 390 stores across 54 Indian cities (Starbucks company page; confirm the latest count)",
+      "loyaltyProgramText": "Starbucks Rewards (Green, Gold, Reserve tiers; revamp announced June 26, 2026)",
+      "website": "starbucks.in (confirm)",
+      "mobileApp": "Starbucks India app (App Store id 1210203958)",
+      "loyaltyProgram": {
+        "name": "Starbucks Rewards",
+        "status": "listed",
+        "rawText": "Starbucks Rewards",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 2,
+          "id": "Starbucks India"
+        }
+      },
+      "unverifiedFlag": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 2,
+        "id": "Starbucks India"
+      }
+    },
+    {
+      "id": "CC",
+      "idDerived": false,
+      "name": "Cafe Coffee Day",
+      "nameInSource": "Cafe Coffee Day (CCD)",
+      "isOptional": false,
+      "hasSignals": true,
+      "legalEntityOrOperator": "Coffee Day Global Private Limited (subsidiary of Coffee Day Enterprises), Bengaluru",
+      "positioning": "Legacy cafe chain; hangout positioning; also sells gift cards",
+      "footprintReported": "Counts vary by source (550 outlets as of June 2021 per an encyclopedia entry); confirm the latest from the brand",
+      "loyaltyProgramText": "CCD rewards using Beans (third-party offer sites describe 1 Bean = Rs 1 and up to 10% back; confirm in the app)",
+      "website": "cafecoffeeday.com",
+      "mobileApp": "CCD app (with wallet)",
+      "loyaltyProgram": {
+        "name": "CCD Beans (reported)",
+        "status": "reported",
+        "rawText": "CCD Beans (reported)",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 3,
+          "id": "Cafe Coffee Day"
+        }
+      },
+      "unverifiedFlag": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 3,
+        "id": "Cafe Coffee Day"
+      }
+    },
+    {
+      "id": "TW",
+      "idDerived": false,
+      "name": "Third Wave Coffee",
+      "nameInSource": "Third Wave Coffee",
+      "isOptional": false,
+      "hasSignals": true,
+      "legalEntityOrOperator": "Heisetasse Beverages Private Limited, Bengaluru",
+      "positioning": "Specialty coffee-first QSR chain",
+      "footprintReported": "220+ cafes in India (DealStreetAsia, 2026); FY25 revenue reported at Rs 285.2 crore (Inc42)",
+      "loyaltyProgramText": "Not confirmed. Check the Third Wave Coffee app for rewards or membership",
+      "website": "thirdwavecoffeeroasters.com",
+      "mobileApp": "Third Wave Coffee app (confirm)",
+      "loyaltyProgram": {
+        "name": null,
+        "status": "unconfirmed",
+        "rawText": "Not confirmed",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 4,
+          "id": "Third Wave Coffee"
+        }
+      },
+      "unverifiedFlag": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 4,
+        "id": "Third Wave Coffee"
+      }
+    },
+    {
+      "id": "CH",
+      "idDerived": false,
+      "name": "Chaayos",
+      "nameInSource": "Chaayos",
+      "isOptional": false,
+      "hasSignals": true,
+      "legalEntityOrOperator": "Sunshine Teahouse Private Limited (verify legal name on the website)",
+      "positioning": "Chai cafe chain with app and delivery",
+      "footprintReported": "Cafes across Delhi NCR, Mumbai, Chandigarh and Bengaluru (App Store listing; count dated, confirm latest)",
+      "loyaltyProgramText": "Not confirmed. Check the Chaayos app for rewards, wallet or membership",
+      "website": "chaayos.com",
+      "mobileApp": "Chaayos India app (App Store id 1521406820)",
+      "loyaltyProgram": {
+        "name": null,
+        "status": "unconfirmed",
+        "rawText": "Not confirmed",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 5,
+          "id": "Chaayos"
+        }
+      },
+      "unverifiedFlag": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 5,
+        "id": "Chaayos"
+      }
+    },
+    {
+      "id": "CS",
+      "idDerived": false,
+      "name": "Chai Sutta Bar",
+      "nameInSource": "Chai Sutta Bar",
+      "isOptional": false,
+      "hasSignals": true,
+      "legalEntityOrOperator": "Chai Sutta Bar India Private Limited, Indore",
+      "positioning": "Value kulhad chai chain; franchise-led",
+      "footprintReported": "500 stores reached in July 2023; claims presence in about 300 Indian cities and expansion in the Middle East",
+      "loyaltyProgramText": "Not confirmed. Check the Chai Sutta Bar app",
+      "website": "chaisuttabarindia.com",
+      "mobileApp": "Chai Sutta Bar app (confirm)",
+      "loyaltyProgram": {
+        "name": null,
+        "status": "unconfirmed",
+        "rawText": "Not confirmed",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 6,
+          "id": "Chai Sutta Bar"
+        }
+      },
+      "unverifiedFlag": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 6,
+        "id": "Chai Sutta Bar"
+      }
+    },
+    {
+      "id": "ZC",
+      "idDerived": false,
+      "name": "Zepto Cafe",
+      "nameInSource": "Zepto Cafe",
+      "isOptional": false,
+      "hasSignals": true,
+      "legalEntityOrOperator": "Kiranakart Technologies Private Limited (Zepto)",
+      "positioning": "Quick-commerce cafe: chai, coffee, breakfast, snacks delivered from Zepto's dark-store network",
+      "footprintReported": "Nationwide rollout announced November 2024 with 148+ items; Zepto reported 1.1K+ dark stores across large Indian cities as of 2026 (Contrary Research)",
+      "loyaltyProgramText": "Zepto Pass (membership with free delivery and discounts; introductory price of Rs 19 to Rs 39 a month for most customers when launched in February 2024)",
+      "website": "zepto.com",
+      "mobileApp": "Zepto app and a separate Zepto Cafe app (App Store listing mentions up to 40% off the first cafe order)",
+      "loyaltyProgram": {
+        "name": "Zepto Pass",
+        "status": "listed",
+        "rawText": "Zepto Pass",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 7,
+          "id": "Zepto Cafe"
+        }
+      },
+      "unverifiedFlag": false,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 7,
+        "id": "Zepto Cafe"
+      }
+    },
+    {
+      "id": "CP",
+      "idDerived": true,
+      "name": "Chai Point",
+      "nameInSource": "Chai Point (optional)",
+      "isOptional": true,
+      "hasSignals": false,
+      "legalEntityOrOperator": "Chai Point (Bengaluru; verify entity)",
+      "positioning": "Tea cafe chain and workplace chai dispensers",
+      "footprintReported": "Retail network reported at 180+ stores in 9 cities (India Retailing; dated)",
+      "loyaltyProgramText": "Chai Point Rewards (launched as product-based rewards; older sources mention Tea Leaves, 30 for a free chai)",
+      "website": "chaipoint.com",
+      "mobileApp": "Chai Point app",
+      "loyaltyProgram": {
+        "name": "Chai Point Rewards",
+        "status": "listed",
+        "rawText": "Chai Point Rewards",
+        "source": {
+          "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+          "sheet": "2_Loyalty_Programs",
+          "row": 8,
+          "id": "Chai Point"
+        }
+      },
+      "unverifiedFlag": true,
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Info.xlsx",
+        "sheet": "1_Brands",
+        "row": 8,
+        "id": "Chai Point"
+      }
+    }
+  ],
+  "seedAccounts": [
+    {
+      "id": "SEED01",
+      "metroId": "Delhi NCR",
+      "regionId": "N",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chaayos",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CH",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 2,
+        "id": "SEED01"
+      }
+    },
+    {
+      "id": "SEED02",
+      "metroId": "Mumbai",
+      "regionId": "W",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chaayos",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CH",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 3,
+        "id": "SEED02"
+      }
+    },
+    {
+      "id": "SEED03",
+      "metroId": "Bengaluru",
+      "regionId": "S",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chaayos",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CH",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 4,
+        "id": "SEED03"
+      }
+    },
+    {
+      "id": "SEED04",
+      "metroId": "Hyderabad",
+      "regionId": "S",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chaayos",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CH",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 5,
+        "id": "SEED04"
+      }
+    },
+    {
+      "id": "SEED05",
+      "metroId": "Chennai",
+      "regionId": "S",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 6,
+        "id": "SEED05"
+      }
+    },
+    {
+      "id": "SEED06",
+      "metroId": "Pune",
+      "regionId": "W",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 7,
+        "id": "SEED06"
+      }
+    },
+    {
+      "id": "SEED07",
+      "metroId": "Kolkata",
+      "regionId": "E",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Third Wave Coffee",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "TW",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 8,
+        "id": "SEED07"
+      }
+    },
+    {
+      "id": "SEED08",
+      "metroId": "Ahmedabad",
+      "regionId": "W",
+      "brandsAvailable": [
+        "Starbucks India",
+        "Cafe Coffee Day",
+        "Chai Sutta Bar",
+        "Zepto Cafe"
+      ],
+      "brandIdsAvailable": [
+        "SB",
+        "CC",
+        "CS",
+        "ZC"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part2_Competitor_Signals_Real_Brands.xlsx",
+        "sheet": "Seed_Accounts",
+        "row": 9,
+        "id": "SEED08"
+      }
+    }
+  ],
+  "note": "Brand ids are the offer_id prefixes (SB, TW, CH, CS, CC, ZC) used in signals. \"CP\" for Chai Point is a generated id (source has none); Chai Point has no signals."
+}

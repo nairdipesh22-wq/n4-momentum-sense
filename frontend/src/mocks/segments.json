@@ -1,0 +1,635 @@
+{
+  "_meta": {
+    "schemaVersion": "1.0.0",
+    "asOf": "2026-12-10T07:00:00+05:30",
+    "asOfNote": "Fixed dataset \"now\": Thursday 10 Dec 2026 07:00 IST. Never use the system clock.",
+    "currency": "INR",
+    "dataClass": "synthetic",
+    "dataClassNote": "All workbook data is synthetic (README). Competitor brand names are real; message content is SYNTHETIC except EML-007/SB07.",
+    "generatedBy": "scripts/build-mocks.cjs",
+    "sourceSheets": [
+      "1.6 Segments",
+      "2.12 Sample_Members"
+    ]
+  },
+  "segments": [
+    {
+      "id": "S01",
+      "name": "All active members",
+      "definition": "Any member with a visit in the last 90 days",
+      "members": 1200000,
+      "optInPct": {
+        "push": 48,
+        "email": 41,
+        "sms": 64,
+        "whatsapp": 58
+      },
+      "avgWeeklyVisits": 0.45,
+      "avgTicketInr": 320,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 38,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 2,
+        "id": "S01"
+      }
+    },
+    {
+      "id": "S02",
+      "name": "Frequent members",
+      "definition": "Visit about once a week or more (12-month visit count of 48 or more)",
+      "members": 140000,
+      "optInPct": {
+        "push": 66,
+        "email": 58,
+        "sms": 70,
+        "whatsapp": 72
+      },
+      "avgWeeklyVisits": 1.6,
+      "avgTicketInr": 360,
+      "primaryDaypart": "Morning and evening",
+      "mobileOrderSharePct": 52,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 3,
+        "id": "S02"
+      }
+    },
+    {
+      "id": "S03",
+      "name": "Regular members",
+      "definition": "Visit about 2 to 3 times a month (12-month visit count of 18 to 47)",
+      "members": 300000,
+      "optInPct": {
+        "push": 56,
+        "email": 48,
+        "sms": 66,
+        "whatsapp": 62
+      },
+      "avgWeeklyVisits": 0.6,
+      "avgTicketInr": 330,
+      "primaryDaypart": "Morning and evening",
+      "mobileOrderSharePct": 44,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 4,
+        "id": "S03"
+      }
+    },
+    {
+      "id": "S04",
+      "name": "Occasional members",
+      "definition": "Visit less than twice a month (12-month visit count under 18)",
+      "members": 760000,
+      "optInPct": {
+        "push": 44,
+        "email": 37,
+        "sms": 63,
+        "whatsapp": 55
+      },
+      "avgWeeklyVisits": 0.18,
+      "avgTicketInr": 300,
+      "primaryDaypart": "Evening",
+      "mobileOrderSharePct": 34,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 5,
+        "id": "S04"
+      }
+    },
+    {
+      "id": "S05",
+      "name": "Lapsing (30-60 days)",
+      "definition": "No visit in 30 to 60 days; weekly visits shown are current, not historical",
+      "members": 103000,
+      "optInPct": {
+        "push": 36,
+        "email": 33,
+        "sms": 58,
+        "whatsapp": 48
+      },
+      "avgWeeklyVisits": 0.06,
+      "avgTicketInr": 290,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 30,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 6,
+        "id": "S05"
+      }
+    },
+    {
+      "id": "S06",
+      "name": "Lapsed (61-120 days)",
+      "definition": "No visit in 61 to 120 days; weekly visits shown are current, not historical",
+      "members": 134000,
+      "optInPct": {
+        "push": 30,
+        "email": 28,
+        "sms": 55,
+        "whatsapp": 42
+      },
+      "avgWeeklyVisits": 0.015,
+      "avgTicketInr": 285,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 27,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 7,
+        "id": "S06"
+      }
+    },
+    {
+      "id": "S07",
+      "name": "Morning commuters",
+      "definition": "3 or more visits per week on weekdays between 7am and 10am",
+      "members": 164000,
+      "optInPct": {
+        "push": 62,
+        "email": 48,
+        "sms": 68,
+        "whatsapp": 66
+      },
+      "avgWeeklyVisits": 1.8,
+      "avgTicketInr": 260,
+      "primaryDaypart": "7-10am",
+      "mobileOrderSharePct": 55,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 8,
+        "id": "S07"
+      }
+    },
+    {
+      "id": "S08",
+      "name": "Evening chai-time visitors",
+      "definition": "Majority of visits between 4pm and 8pm; high snack attach",
+      "members": 188000,
+      "optInPct": {
+        "push": 52,
+        "email": 40,
+        "sms": 64,
+        "whatsapp": 60
+      },
+      "avgWeeklyVisits": 0.7,
+      "avgTicketInr": 360,
+      "primaryDaypart": "4-8pm",
+      "mobileOrderSharePct": 36,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 9,
+        "id": "S08"
+      }
+    },
+    {
+      "id": "S09",
+      "name": "App and mobile order heavy",
+      "definition": "More than 60% of orders via app",
+      "members": 443000,
+      "optInPct": {
+        "push": 85,
+        "email": 55,
+        "sms": 66,
+        "whatsapp": 70
+      },
+      "avgWeeklyVisits": 0.65,
+      "avgTicketInr": 330,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 82,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 10,
+        "id": "S09"
+      }
+    },
+    {
+      "id": "S10",
+      "name": "Students and young adults",
+      "definition": "Age 18 to 24",
+      "members": 150000,
+      "optInPct": {
+        "push": 60,
+        "email": 38,
+        "sms": 70,
+        "whatsapp": 68
+      },
+      "avgWeeklyVisits": 0.55,
+      "avgTicketInr": 270,
+      "primaryDaypart": "Evening",
+      "mobileOrderSharePct": 48,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 11,
+        "id": "S10"
+      }
+    },
+    {
+      "id": "S11",
+      "name": "Gift voucher buyers",
+      "definition": "Bought an e-gift voucher in the last 12 months",
+      "members": 119000,
+      "optInPct": {
+        "push": 56,
+        "email": 52,
+        "sms": 64,
+        "whatsapp": 60
+      },
+      "avgWeeklyVisits": 0.6,
+      "avgTicketInr": 340,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 40,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 12,
+        "id": "S11"
+      }
+    },
+    {
+      "id": "S12",
+      "name": "Cold coffee loyalists",
+      "definition": "More than 60% of orders are iced, cold coffee or cold brew; seasonal dip in winter",
+      "members": 271000,
+      "optInPct": {
+        "push": 52,
+        "email": 40,
+        "sms": 64,
+        "whatsapp": 60
+      },
+      "avgWeeklyVisits": 0.5,
+      "avgTicketInr": 330,
+      "primaryDaypart": "Afternoon and evening",
+      "mobileOrderSharePct": 42,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 13,
+        "id": "S12"
+      }
+    },
+    {
+      "id": "S13",
+      "name": "Cross-shoppers (survey panel)",
+      "definition": "Consented survey respondents who also use a competing chain at least monthly",
+      "members": 59000,
+      "optInPct": {
+        "push": 54,
+        "email": 46,
+        "sms": 62,
+        "whatsapp": 58
+      },
+      "avgWeeklyVisits": 0.6,
+      "avgTicketInr": 330,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 44,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 14,
+        "id": "S13"
+      }
+    },
+    {
+      "id": "S14",
+      "name": "Delivery app orderers",
+      "definition": "Placed 2 or more third-party delivery orders in 90 days",
+      "members": 168000,
+      "optInPct": {
+        "push": 64,
+        "email": 44,
+        "sms": 62,
+        "whatsapp": 62
+      },
+      "avgWeeklyVisits": 0.4,
+      "avgTicketInr": 520,
+      "primaryDaypart": "Evening and night",
+      "mobileOrderSharePct": 88,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 15,
+        "id": "S14"
+      }
+    },
+    {
+      "id": "S15",
+      "name": "Chai and filter coffee drinkers",
+      "definition": "More than 50% of orders are chai or filter coffee",
+      "members": 330000,
+      "optInPct": {
+        "push": 46,
+        "email": 36,
+        "sms": 64,
+        "whatsapp": 56
+      },
+      "avgWeeklyVisits": 0.5,
+      "avgTicketInr": 270,
+      "primaryDaypart": "Morning and evening",
+      "mobileOrderSharePct": 32,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 16,
+        "id": "S15"
+      }
+    },
+    {
+      "id": "S16",
+      "name": "Near a reward",
+      "definition": "Active members with 400 to 499 points, within 100 points of a free handcrafted drink",
+      "members": 96000,
+      "optInPct": {
+        "push": 56,
+        "email": 48,
+        "sms": 66,
+        "whatsapp": 62
+      },
+      "avgWeeklyVisits": 0.55,
+      "avgTicketInr": 320,
+      "primaryDaypart": "Mixed",
+      "mobileOrderSharePct": 40,
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "1.6 Segments",
+        "row": 17,
+        "id": "S16"
+      }
+    }
+  ],
+  "sampleMembers": [
+    {
+      "id": "M000101",
+      "regionId": "W",
+      "metroId": "Mumbai",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "Y",
+        "push": "Y",
+        "email": null
+      },
+      "pointBalance": 2140,
+      "lastVisit": "2026-12-08",
+      "visitsLast12m": 78,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S02",
+        "S07",
+        "S09"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 2,
+        "id": "M000101"
+      }
+    },
+    {
+      "id": "M000102",
+      "regionId": "N",
+      "metroId": "Delhi NCR",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "Y",
+        "push": "N",
+        "email": null
+      },
+      "pointBalance": 3260,
+      "lastVisit": "2026-12-09",
+      "visitsLast12m": 80,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S02",
+        "S09",
+        "S11"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 3,
+        "id": "M000102"
+      }
+    },
+    {
+      "id": "M000103",
+      "regionId": "S",
+      "metroId": "Bengaluru",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "Y",
+        "push": "Y",
+        "email": null
+      },
+      "pointBalance": 460,
+      "lastVisit": "2026-12-07",
+      "visitsLast12m": 34,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S03",
+        "S16"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 4,
+        "id": "M000103"
+      }
+    },
+    {
+      "id": "M000104",
+      "regionId": "S",
+      "metroId": "Hyderabad",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "N",
+        "push": "Y",
+        "email": null
+      },
+      "pointBalance": 470,
+      "lastVisit": "2026-12-01",
+      "visitsLast12m": 41,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S03",
+        "S12",
+        "S16"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 5,
+        "id": "M000104"
+      }
+    },
+    {
+      "id": "M000105",
+      "regionId": "W",
+      "metroId": "Pune",
+      "optIn": {
+        "whatsapp": "N",
+        "sms": "Y",
+        "push": "N",
+        "email": null
+      },
+      "pointBalance": 1120,
+      "lastVisit": "2026-11-30",
+      "visitsLast12m": 37,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S03",
+        "S08"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 6,
+        "id": "M000105"
+      }
+    },
+    {
+      "id": "M000106",
+      "regionId": "N",
+      "metroId": "Delhi NCR",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "Y",
+        "push": "Y",
+        "email": null
+      },
+      "pointBalance": 720,
+      "lastVisit": "2026-12-08",
+      "visitsLast12m": 19,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S03",
+        "S09",
+        "S14"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 7,
+        "id": "M000106"
+      }
+    },
+    {
+      "id": "M000107",
+      "regionId": "S",
+      "metroId": "Chennai",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "Y",
+        "push": "N",
+        "email": null
+      },
+      "pointBalance": 290,
+      "lastVisit": "2026-11-14",
+      "visitsLast12m": 13,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S04",
+        "S10",
+        "S13",
+        "S15"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 8,
+        "id": "M000107"
+      }
+    },
+    {
+      "id": "M000108",
+      "regionId": "E",
+      "metroId": "Kolkata",
+      "optIn": {
+        "whatsapp": "N",
+        "sms": "Y",
+        "push": "N",
+        "email": null
+      },
+      "pointBalance": 60,
+      "lastVisit": "2026-10-22",
+      "visitsLast12m": 4,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S05"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 9,
+        "id": "M000108"
+      }
+    },
+    {
+      "id": "M000109",
+      "regionId": "W",
+      "metroId": "Ahmedabad",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "N",
+        "push": "N",
+        "email": null
+      },
+      "pointBalance": 930,
+      "lastVisit": "2026-08-30",
+      "visitsLast12m": 5,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S06"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 10,
+        "id": "M000109"
+      }
+    },
+    {
+      "id": "M000110",
+      "regionId": "N",
+      "metroId": "Delhi NCR",
+      "optIn": {
+        "whatsapp": "Y",
+        "sms": "Y",
+        "push": "Y",
+        "email": null
+      },
+      "pointBalance": 380,
+      "lastVisit": "2026-12-05",
+      "visitsLast12m": 16,
+      "pointsExpiring60d": 0,
+      "segmentIds": [
+        "S01",
+        "S04",
+        "S09",
+        "S12"
+      ],
+      "source": {
+        "workbook": "NXT24_N5_India_Part1_Company_Loyalty_Campaigns_Actions.xlsx",
+        "sheet": "2.12 Sample_Members",
+        "row": 11,
+        "id": "M000110"
+      }
+    }
+  ],
+  "note": "Segments overlap; S02+S03+S04 = S01. Sample member email consent is not in the source (null). M000108 is tagged S05 but not S01 (documented anomaly)."
+}
