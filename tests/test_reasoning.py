@@ -1,10 +1,8 @@
 import json
 import os
-import sqlite3
 import tempfile
 import threading
 import unittest
-from contextlib import closing
 from pathlib import Path
 from unittest import mock
 
@@ -16,7 +14,7 @@ from recommendation import pipeline
 from recommendation.agent import decide
 from recommendation.agentcore import create_agentcore_app
 from recommendation.reasoning import explain
-from recommendation.reviews import register_decision, review_tables
+from recommendation.reviews import review_snapshot
 from recommendation.workflow import build_recommendation_graph
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,11 +86,10 @@ class ExplainTests(unittest.TestCase):
 
     def test_review_id_ignores_the_note(self):
         decision = decide(PACKET)
-        with closing(sqlite3.connect(":memory:")) as connection:
-            review_tables(connection)
-            first = register_decision(connection, decision, {"source": "test"})
-            second = register_decision(connection, {**decision, "reasoning": note()}, {"source": "test"})
+        first, _ = review_snapshot(decision, {"source": "test"})
+        second, snapshot = review_snapshot({**decision, "reasoning": note()}, {"source": "test"})
         self.assertEqual(first, second)
+        self.assertNotIn("reasoning", snapshot)
 
     def test_agentcore_returns_note(self):
         client = TestClient(create_agentcore_app(reasoner=lambda context: note()))

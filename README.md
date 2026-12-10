@@ -61,7 +61,7 @@ curl -H 'Content-Type: application/json' \
 To run the complete unit and HTTP test suite in a fresh environment:
 
 ```bash
-python3 -m pip install -r requirements.txt httpx
+python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests -v
 ```
 
@@ -72,7 +72,12 @@ python3 -m pip install -r requirements.txt
 python3 -m recommendation.serve                # decisions on Bedrock AgentCore (default)
 python3 -m recommendation.serve --engine local # decisions in-process
 python3 -m recommendation.serve --engine local --reasoning off  # no AI analyst note
+python3 -m recommendation.serve --store sqlite                  # keep state in a local file
 ```
+
+Reviews, feedback, manual signals and replay runs are stored in DynamoDB and S3 by default, so
+everyone using the same AWS account sees the same history. See
+[infra/README.md](infra/README.md#app-state-dynamodb--s3).
 
 Each decision carries a short **AI analyst note** from Claude Sonnet 5.5 on Bedrock: a summary
 of the competitor's messages, why the rules chose this action, and what would change it. It is

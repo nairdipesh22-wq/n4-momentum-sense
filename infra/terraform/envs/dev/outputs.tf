@@ -17,3 +17,15 @@ output "endpoint_name" {
 output "execution_role_arn" {
   value = module.recommendation_runtime.execution_role_arn
 }
+
+output "dynamodb_table_name" {
+  value = aws_dynamodb_table.app_state.name
+}
+
+output "dynamodb_table_arn" {
+  value = aws_dynamodb_table.app_state.arn
+}
+
+output "runs_bucket_name" {
+  value = aws_s3_bucket.runs.bucket
+}

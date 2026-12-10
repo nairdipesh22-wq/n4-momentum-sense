@@ -1,8 +1,6 @@
 """HTTP adapter for the recommendation service and frontend integration."""
 
-import json
 import os
-import sqlite3
 from datetime import date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
@@ -22,7 +20,8 @@ from .workflow import configured_recommendation_graph
 from .pipeline import IST, run_replay
 from .insights import configured_focus_selector, ranked_facts, summarize_rank
 from .manual_signals import ManualSignalInput, analyze_manual, list_signals, load_signal, save_signal
-from .reviews import FeedbackInput, ReviewInput, list_history, register_decision, review_tables, with_review
+from .reviews import FeedbackInput, ReviewInput, apply_review, list_history, register_decision
+from .store import store_from_env
 from .schemas import RecommendationInput, RecommendationOutput  # noqa: F401 (re-exported)
 
 
@@ -52,7 +51,7 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
 
     web = Path(__file__).resolve().parents[1] / "web"
     dataset_root = Path(os.getenv("NXT24_DATASET_DIR", str(Path.home() / "Downloads" / "OneDrive_1_12-10-2026")))
-    database = Path(os.getenv("NXT24_RUN_DB", "runtime/nxt24.sqlite3"))
+    store = store_from_env()
     app.mount("/assets", StaticFiles(directory=web), name="dashboard_assets")
 
     @app.get("/dashboard/cultural-events", include_in_schema=False)
@@ -77,24 +76,17 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         if packet.as_of.utcoffset() is None:
             raise HTTPException(422, "Supply a time zone offset for as_of")
         try:
-            return run_replay(dataset_root, database, packet.as_of.astimezone(IST),
+            return run_replay(dataset_root, store, packet.as_of.astimezone(IST),
                               packet.planning_audience, selector)
         except FileNotFoundError as error:
             raise HTTPException(503, "Dataset workbook missing. Set NXT24_DATASET_DIR.") from error
 
     @app.get("/api/runs/latest")
     def latest_run():
-        if not database.is_file():
+        run = store.latest_run()
+        if run is None:
             raise HTTPException(404, "No saved replay yet")
-        with sqlite3.connect(database) as connection:
-            if not connection.execute(
-                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='runs'"
-            ).fetchone():
-                raise HTTPException(404, "No saved replay yet")
-            row = connection.execute("SELECT result FROM runs ORDER BY rowid DESC LIMIT 1").fetchone()
-        if row is None:
-            raise HTTPException(404, "No saved replay yet")
-        return json.loads(row[0])
+        return run
 
     @app.get("/api/insights/config")
     def insight_config():
@@ -102,17 +94,9 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
 
     @app.post("/api/runs/{run_id}/trigger-insight")
     def trigger_insight(run_id: str, channel: Literal["", "Emails", "SMS", "WhatsApp"] = ""):
-        if not database.is_file():
+        replay = store.get_run(run_id)
+        if replay is None:
             raise HTTPException(404, "Replay run not found.")
-        with sqlite3.connect(database) as connection:
-            if not connection.execute(
-                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='runs'"
-            ).fetchone():
-                raise HTTPException(404, "Replay run not found.")
-            row = connection.execute("SELECT result FROM runs WHERE id=?", (run_id,)).fetchone()
-        if row is None:
-            raise HTTPException(404, "Replay run not found.")
-        replay = json.loads(row[0])
         facts = ranked_facts(replay, channel, replay.get("trigger_labels", {}))
         return summarize_rank(facts, insight_selector)
 
@@ -131,28 +115,15 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
     @app.post("/api/live-watch")
     def live_watch():
         scan = add_live_trigger_mappings(run_live_watch())
-        database.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(database) as connection:
-            connection.execute("CREATE TABLE IF NOT EXISTS live_watch_latest (id INTEGER PRIMARY KEY, result TEXT NOT NULL)")
-            connection.execute(
-                "INSERT INTO live_watch_latest VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET result=excluded.result",
-                (json.dumps(scan),),
-            )
+        store.save_live_scan(scan)
         return scan
 
     @app.get("/api/live-watch/latest")
     def latest_live_watch():
-        if not database.is_file():
+        scan = store.latest_live_scan()
+        if scan is None:
             raise HTTPException(404, "No live scan yet")
-        with sqlite3.connect(database) as connection:
-            if not connection.execute(
-                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='live_watch_latest'"
-            ).fetchone():
-                raise HTTPException(404, "No live scan yet")
-            row = connection.execute("SELECT result FROM live_watch_latest WHERE id=1").fetchone()
-        if row is None:
-            raise HTTPException(404, "No live scan yet")
-        return add_live_trigger_mappings(json.loads(row[0]))
+        return add_live_trigger_mappings(scan)
 
     @app.get("/api/live-watch/{signal_id}/comparison")
     def compare_live_finding(signal_id: str, audience: Annotated[int, Query(ge=1, le=1200000)] = 1000):
@@ -187,16 +158,16 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
 
     @app.get("/api/manual-signals")
     def manual_signals():
-        return {"signals": list_signals(database)}
+        return {"signals": list_signals(store)}
 
     @app.post("/api/manual-signals", status_code=201)
     def add_manual_signal(packet: ManualSignalInput):
-        return save_signal(database, packet)
+        return save_signal(store, packet)
 
     @app.get("/api/manual-signals/{signal_id}")
     def manual_signal(signal_id: str):
         try:
-            return load_signal(database, signal_id)
+            return load_signal(store, signal_id)
         except LookupError as error:
             raise HTTPException(404, str(error)) from error
 
@@ -206,7 +177,7 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
             raise HTTPException(422, "Supply a time zone offset for as_of")
         try:
             sheets, _, _ = read_pack(dataset_root)
-            return analyze_manual(database, signal_id, sheets, workflow, packet.as_of.astimezone(IST),
+            return analyze_manual(store, signal_id, sheets, workflow, packet.as_of.astimezone(IST),
                                   packet.planning_audience)
         except LookupError as error:
             raise HTTPException(404, str(error)) from error
@@ -215,11 +186,11 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
 
     @app.get("/health")
     def health() -> dict[str, str]:
-        return {"status": "ok"}
+        return {"status": "ok", "store": store.name}
 
     def review_response(review_id: str, **values):
         try:
-            return with_review(database, review_id, **values)
+            return apply_review(store, review_id, **values)
         except LookupError as error:
             raise HTTPException(404, str(error)) from error
         except ValueError as error:
@@ -231,7 +202,7 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
         offset: Annotated[int, Query(ge=0)] = 0,
     ):
-        return list_history(database, kind=kind, limit=limit, offset=offset)
+        return list_history(store, kind=kind, limit=limit, offset=offset)
 
     @app.get("/api/reviews/{review_id}")
     def get_review(review_id: str):
@@ -250,12 +221,9 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         try:
             data = packet.model_dump()
             decision = workflow.invoke({"recommendation_input": data})["recommendation"]
-            database.parent.mkdir(parents=True, exist_ok=True)
-            with sqlite3.connect(database) as connection:
-                review_tables(connection)
-                decision["review_id"] = register_decision(connection, decision, {
-                    "source": "evaluated_packet", "input": data,
-                })
+            decision["review_id"] = register_decision(store, decision, {
+                "source": "evaluated_packet", "input": data,
+            })
             return decision
         except ValueError as error:
             raise HTTPException(status_code=422, detail=str(error)) from error
