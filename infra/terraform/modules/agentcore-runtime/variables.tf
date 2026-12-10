@@ -36,6 +36,23 @@ variable "bedrock_model_id" {
   default     = null
 }
 
+variable "reasoning_model_id" {
+  description = "Optional Bedrock model or inference profile ID for the reasoning step, which adds a short analyst note to each decision. Null disables it."
+  type        = string
+  default     = null
+}
+
+variable "reasoning_effort" {
+  description = "Effort level for the reasoning model: low, medium or high."
+  type        = string
+  default     = "medium"
+
+  validation {
+    condition     = contains(["low", "medium", "high"], var.reasoning_effort)
+    error_message = "reasoning_effort must be low, medium or high."
+  }
+}
+
 variable "network_mode" {
   description = "PUBLIC or VPC."
   type        = string

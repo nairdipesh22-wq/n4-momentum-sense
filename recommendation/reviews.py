@@ -57,7 +57,7 @@ def review_tables(connection):
 
 def register_decision(connection, decision, scenario):
     snapshot = {key: value for key, value in decision.items()
-                if key not in {"justification", "selection_mode", "review_id"}}
+                if key not in {"justification", "selection_mode", "review_id", "reasoning"}}
     canonical = json.dumps({"scenario": scenario, "decision": snapshot}, sort_keys=True)
     review_id = hashlib.sha256(canonical.encode()).hexdigest()
     connection.execute(

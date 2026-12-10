@@ -44,6 +44,46 @@ class RemoteGraphTests(unittest.TestCase):
         graph.invoke({"recommendation_input": PACKET})
         self.assertEqual(client.calls[0]["runtimeSessionId"], client.calls[1]["runtimeSessionId"])
 
+    def test_concurrent_calls_never_share_a_session(self):
+        import threading
+        active, overlaps, guard = {}, [], threading.Lock()
+
+        class SlowClient(FakeClient):
+            def invoke_agent_runtime(self, **kwargs):
+                session = kwargs["runtimeSessionId"]
+                with guard:
+                    if active.get(session):
+                        overlaps.append(session)
+                    active[session] = True
+                threading.Event().wait(0.05)
+                with guard:
+                    active[session] = False
+                return super().invoke_agent_runtime(**kwargs)
+
+        client = SlowClient()
+        graph = AgentCoreRecommendationGraph(ARN, client=client)
+        threads = [threading.Thread(target=graph.invoke, args=({"recommendation_input": PACKET},)) for _ in range(6)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(overlaps, [])
+        self.assertEqual(len(client.calls), 6)
+
+    def test_conflict_is_retried(self):
+        conflict = ClientError({"Error": {"Code": "RetryableConflictException", "Message": "busy"}},
+                               "InvokeAgentRuntime")
+
+        class FlakyClient(FakeClient):
+            def invoke_agent_runtime(self, **kwargs):
+                if not self.calls:
+                    self.calls.append(kwargs)
+                    raise conflict
+                return super().invoke_agent_runtime(**kwargs)
+
+        graph = AgentCoreRecommendationGraph(ARN, client=FlakyClient())
+        self.assertEqual(graph.invoke({"recommendation_input": PACKET})["recommendation"]["action_id"], "A00")
+
     def test_validation_error_becomes_value_error(self):
         error = ClientError({"Error": {"Code": "ValidationException", "Message": "bad"}}, "InvokeAgentRuntime")
         graph = AgentCoreRecommendationGraph(ARN, client=FakeClient(error=error))

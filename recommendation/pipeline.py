@@ -1,9 +1,14 @@
 """Replay PULSE and RECOMMEND against the supplied commercial dataset."""
 
+import hashlib
 import json
 import logging
+import os
 import re
 import sqlite3
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -13,7 +18,7 @@ from .dataset import read_pack
 from .trigger_mapping import (
     apply_trigger_mapping, configured_mapping_path, read_trigger_mapping, resolve_mapped_trigger,
 )
-from .workflow import configured_recommendation_graph
+from .workflow import configured_recommendation_graph, engine_identity
 from .insights import signal_summary
 from .reviews import register_decision, review_tables
 from .playbook import action_item, estimate, resolve_playbook
@@ -28,6 +33,45 @@ RULE_PATTERNS = {
     "T28": r"(?:[23]\s*x\s+(?:beans|stars|points)|bonus\s+(?:stars|points|beans))",
     "T21": r"free\s+(?:add-on|extra shot|drink)|third free",
 }
+
+
+class CachedGraph:
+    """Reuse earlier results for identical packets so repeat replays skip the model call.
+
+    Only results that carry a reasoning note are stored. The key covers the whole packet
+    (offer, evidence, as-of time, candidates) and the engine and model settings.
+    Set NXT24_REASONING_CACHE=off to disable.
+    """
+
+    def __init__(self, graph, database: Path, namespace: str):
+        self.graph, self.database, self.namespace = graph, database, namespace
+        self.enabled = os.getenv("NXT24_REASONING_CACHE", "on").strip().lower() != "off"
+        self.hits = 0
+        self._lock = threading.Lock()
+
+    def _connect(self):
+        self.database.parent.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(self.database, timeout=30)
+        connection.execute("CREATE TABLE IF NOT EXISTS reasoning_cache (key TEXT PRIMARY KEY, result TEXT NOT NULL)")
+        return connection
+
+    def invoke(self, state):
+        if not self.enabled:
+            return self.graph.invoke(state)
+        canonical = json.dumps(state["recommendation_input"], sort_keys=True, default=str)
+        key = hashlib.sha256(f"{self.namespace}\n{canonical}".encode()).hexdigest()
+        with closing(self._connect()) as connection:
+            row = connection.execute("SELECT result FROM reasoning_cache WHERE key=?", (key,)).fetchone()
+        if row:
+            with self._lock:
+                self.hits += 1
+            return {**state, "recommendation": json.loads(row[0])}
+        result = self.graph.invoke(state)
+        if result["recommendation"].get("reasoning"):
+            with closing(self._connect()) as connection, connection:
+                connection.execute("INSERT OR REPLACE INTO reasoning_cache VALUES (?, ?)",
+                                   (key, json.dumps(result["recommendation"])))
+        return result
 
 
 def offer_window(text, year):
@@ -180,13 +224,22 @@ def evaluate_event(brand, offer_id, observations, as_of, sheets, graph, audience
                        "status": "allowed", "total_cost_inr": 0, "next_review_at": review_at,
                        "checks": [{"rule_id": trigger_id or "PULSE", "reason": reason} for reason in rationale]})
     packet = {"event_id": f"{brand}/{offer_id}", "trigger_id": trigger_id or "UNMATCHED",
-              "evidence_ids": [item["id"] for item in rows], "candidates": candidates}
+              "evidence_ids": [item["id"] for item in rows], "candidates": candidates,
+              # Context for the reasoning step; the decision itself does not read these.
+              "brand": brand, "as_of": as_of.isoformat(), "offer_window": dates, "metros": metros,
+              "trigger_name": trigger["name"] if trigger else "",
+              "signals": [{"id": item["id"], "channel": item["channel"], "received_at": str(item["received_at"]),
+                           "title": item.get("title"), "text": item["text"] or ""} for item in rows],
+              "trigger_catalog": [{"trigger_id": row["trigger_id"], "name": row["name"],
+                                   "condition_text": row["condition_text"]}
+                                  for row in sheets["brand", "4.2 Triggers"]]}
     decision = graph.invoke({"recommendation_input": packet})["recommendation"]
     if rationale:
         decision["justification"] = " ".join(rationale)
     return {"brand": brand, "offer_id": offer_id, "window": dates, "metros": metros,
             "evidence": rows, "decision": decision, "estimates": details, "action_items": items, "trigger_source": trigger_source,
             "insight": signal_summary(brand, rows, trigger_id, trigger_source, decision, items),
+            "reasoning": decision.get("reasoning"),
             "poster_ids": sorted({item["poster_id"] for item in rows if item["poster_id"]})}
 
 
@@ -216,12 +269,19 @@ def run_replay(root: Path, database: Path, as_of: datetime, audience: int, selec
             }
             stage("trigger_mapping_validated", mapped=mapping_report["mapped"],
                   no_trigger=mapping_report["no_trigger"], issues=len(issues))
-        graph = configured_recommendation_graph(selector)
-        events = []
+        graph = CachedGraph(configured_recommendation_graph(selector), database, engine_identity())
+        offers = []
         for (brand, offer_id), observations in groups.items():
             visible = [row for row in observations if datetime.fromisoformat(row["received_at"]) <= as_of]
             if visible:
-                events.append(evaluate_event(brand, offer_id, visible, as_of, sheets, graph, audience))
+                offers.append((brand, offer_id, visible))
+        # Offers are independent; evaluate them concurrently so model calls overlap.
+        workers = max(1, int(os.getenv("NXT24_REPLAY_WORKERS", "8")))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            events = list(pool.map(
+                lambda offer: evaluate_event(*offer, as_of, sheets, graph, audience), offers))
+        stage("reasoning_complete", notes=sum(e["reasoning"] is not None for e in events),
+              cached=graph.hits)
         events.sort(key=lambda item: (item["decision"]["trigger_id"] == "UNMATCHED",
                                       -len(item["evidence"]), item["offer_id"]))
         stage("pulse_ranked", offers=len(events))

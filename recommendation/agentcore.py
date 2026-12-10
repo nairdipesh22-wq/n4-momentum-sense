@@ -12,6 +12,8 @@ does not write the SQLite review record that the local dashboard keeps.
 
 Set ``BEDROCK_MODEL_ID`` to let a Bedrock chat model choose among the allowed
 candidates. Without it, the engine uses deterministic selection.
+Set ``REASONING_MODEL_ID`` to add a short analyst note to every decision
+(see ``reasoning.py``).
 """
 
 import logging
@@ -22,6 +24,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import ValidationError
 
 from .agent import Selector
+from .reasoning import Reasoner, reasoner_from_env
 from .schemas import RecommendationInput, RecommendationOutput
 from .workflow import build_recommendation_graph
 
@@ -47,8 +50,8 @@ def bedrock_selector_from_env() -> Selector | None:
     return build_model_selector(chat_model)
 
 
-def create_agentcore_app(selector: Selector | None = None) -> FastAPI:
-    workflow = build_recommendation_graph(selector)
+def create_agentcore_app(selector: Selector | None = None, reasoner: Reasoner | None = None) -> FastAPI:
+    workflow = build_recommendation_graph(selector, reasoner)
     app = FastAPI(title="NXT24 Recommendation · AgentCore", docs_url=None, redoc_url=None)
 
     @app.get("/ping")
@@ -75,7 +78,7 @@ def main() -> None:
 
     logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
     uvicorn.run(
-        create_agentcore_app(bedrock_selector_from_env()),
+        create_agentcore_app(bedrock_selector_from_env(), reasoner_from_env()),
         host="0.0.0.0",  # noqa: S104 - required inside the AgentCore microVM
         port=int(os.getenv("PORT", "8080")),
         log_level=os.getenv("LOG_LEVEL", "info").lower(),

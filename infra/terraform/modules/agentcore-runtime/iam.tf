@@ -107,7 +107,7 @@ data "aws_iam_policy_document" "runtime" {
   }
 
   dynamic "statement" {
-    for_each = var.bedrock_model_id == null ? [] : [1]
+    for_each = var.bedrock_model_id == null && var.reasoning_model_id == null ? [] : [1]
 
     content {
       sid     = "InvokeBedrockModel"

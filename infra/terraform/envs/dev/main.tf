@@ -40,6 +40,7 @@ module "recommendation_runtime" {
   container_image_uri = "${aws_ecr_repository.agent.repository_url}:${var.image_tag}"
   ecr_repository_arn  = aws_ecr_repository.agent.arn
   bedrock_model_id    = var.bedrock_model_id
+  reasoning_model_id  = var.reasoning_model_id
 
   environment_variables = {
     LOG_LEVEL = var.log_level

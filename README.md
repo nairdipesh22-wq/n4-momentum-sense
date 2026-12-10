@@ -71,7 +71,13 @@ python3 -m unittest discover -s tests -v
 python3 -m pip install -r requirements.txt
 python3 -m recommendation.serve                # decisions on Bedrock AgentCore (default)
 python3 -m recommendation.serve --engine local # decisions in-process
+python3 -m recommendation.serve --engine local --reasoning off  # no AI analyst note
 ```
+
+Each decision carries a short **AI analyst note** from Claude Sonnet 5.5 on Bedrock: a summary
+of the competitor's messages, why the rules chose this action, and what would change it. It is
+advisory and never changes the decision. See
+[infra/README.md](infra/README.md#reasoning-step-ai-analyst-note).
 
 Open http://127.0.0.1:8088/dashboard. AgentCore mode uses your AWS
 credentials. See [infra/README.md](infra/README.md#run-the-dashboard-against-the-deployed-runtime).
