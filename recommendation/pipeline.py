@@ -7,6 +7,7 @@ import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -113,8 +114,17 @@ def detect_trigger(text, window):
 
 
 
+@dataclass(frozen=True)
+class SimulatedEligibility:
+    consented_recipients: int
+    recipients_with_frequency_headroom: int
+    incremental_visits_pct: float
+    overlapping_campaign: bool
+
+
 def evaluate_event(brand, offer_id, observations, as_of, sheets, graph, audience, *,
-                   explicit_window=None, proposed_trigger=None, unverified_source=False):
+                   explicit_window=None, proposed_trigger=None, unverified_source=False,
+                   simulated_eligibility: SimulatedEligibility | None = None):
     rows = sorted(observations, key=lambda item: item["received_at"])
     source_text = " ".join(f"{item.get('title') or ''} {item['text'] or ''}" for item in rows)
     received = datetime.fromisoformat(rows[0]["received_at"])
@@ -184,6 +194,9 @@ def evaluate_event(brand, offer_id, observations, as_of, sheets, graph, audience
             checks.append({"rule_id": "R02", "reason": "Estimate exceeds remaining monthly budget."})
         if not pool:
             checks.append({"rule_id": "R02", "reason": "No budget snapshot exists for the proposed month."})
+        if proposed_start.month == 12 and proposed_start.day == 25:
+            hard_block = True
+            checks.append({"rule_id": "R06", "reason": "The proposed start falls on the Christmas Day promotional send freeze."})
         expiry = datetime.combine(window[1] + timedelta(days=1), time(), IST)
         if earliest_start >= expiry:
             hard_block = True
@@ -193,20 +206,34 @@ def evaluate_event(brand, offer_id, observations, as_of, sheets, graph, audience
                 continue
             start, end = (datetime.strptime(campaign[key], "%b %d, %Y").date() for key in ("start", "end"))
             if proposed_start <= end and start <= window[1]:
-                checks.append({"rule_id": "R29", "reason": f"Calendar overlap with {campaign['name']}; audience overlap and incrementality require confirmation."})
+                if simulated_eligibility is None or simulated_eligibility.overlapping_campaign:
+                    checks.append({"rule_id": "R29", "reason": f"Calendar overlap with {campaign['name']}; audience overlap and incrementality require confirmation."})
         if any(
             proposed_start <= date(day_year, 12, day) <= window[1]
             for day_year in range(proposed_start.year, window[1].year + 1)
             for day in (19, 20, 21, 22, 23, 24, 31)
         ):
-            checks.append({"rule_id": "R30", "reason": "The proposed window falls within the December capacity guard; expected regional visits are needed to check the 8% uplift limit."})
-        checks.extend([
-            {"rule_id": "R26", "reason": "The input pack lacks live recipient consent for this proposal."},
-            {"rule_id": "R04", "reason": "The input pack lacks rolling send history to verify frequency caps."},
-        ])
-        status = "blocked" if hard_block else "needs_data"
+            if simulated_eligibility is None:
+                checks.append({"rule_id": "R30", "reason": "The proposed window falls within the December capacity guard; expected regional visits are needed to check the 8% uplift limit."})
+            elif simulated_eligibility.incremental_visits_pct > 8:
+                hard_block = True
+                checks.append({"rule_id": "R30", "reason": "Simulated regional visit uplift exceeds 8%."})
+        if simulated_eligibility is None or simulated_eligibility.consented_recipients < audience:
+            checks.append({"rule_id": "R26", "reason": "The input pack lacks live recipient consent for this proposal." if simulated_eligibility is None else "Simulated consent does not cover the planning audience."})
+        if simulated_eligibility is None or simulated_eligibility.recipients_with_frequency_headroom < audience:
+            checks.append({"rule_id": "R04", "reason": "The input pack lacks rolling send history to verify frequency caps." if simulated_eligibility is None else "Simulated send history does not confirm enough frequency-cap headroom."})
+        status = "blocked" if hard_block else "needs_data" if checks else "allowed"
+        required_approver = None
+        if status == "allowed":
+            if total < 500000:
+                required_approver = "Loyalty Marketing Manager"
+            elif total <= 2500000:
+                required_approver = "Director of Marketing"
+            else:
+                required_approver = "VP Marketing and Finance"
         candidates.append({"candidate_id": f"{role}-{action_id}", "action_id": action_id,
-                           "role": role, "status": status, "total_cost_inr": total, "checks": checks})
+                           "role": role, "status": status, "total_cost_inr": total, "checks": checks,
+                           "required_approver": required_approver})
         item.update(status=status, checks=checks)
         items.append(item)
         details.append(item)

@@ -1,36 +1,101 @@
-import { CalendarClock, Gavel, Inbox, Layers, Users, Wallet } from 'lucide-react';
-import { Card, DataState, Grid, PageHeader, StatTile } from '../components/ui';
+import { ArrowUpRight, Gavel, Inbox, Layers, LoaderCircle, Radar, Users, Wallet } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Card, DataState, Grid, StatTile } from '../components/ui';
 import { ActivityTimeline } from '../features/overview/ActivityTimeline';
 import { BrandActivityChart } from '../features/overview/BrandActivityChart';
-import { BudgetUtilization } from '../features/overview/BudgetUtilization';
 import { CategoryBreakdown } from '../features/overview/CategoryBreakdown';
 import { ChannelBreakdown } from '../features/overview/ChannelBreakdown';
+import { TrendingCharts } from '../features/overview/TrendingCharts';
 import { OverviewHeadlineCards } from '../features/overview/OverviewHeadlineCards';
-import { RecentSignals } from '../features/overview/RecentSignals';
-import { ReviewQueue } from '../features/overview/ReviewQueue';
-import { UpcomingCampaigns } from '../features/overview/UpcomingCampaigns';
 import {
   activityByBrand, activityByChannel, budgetUtilization, categoryCounts, competitorsDetected, dailyActivity,
-  pendingDecisions, recentSignals, upcomingCampaigns,
+  pendingDecisions,
 } from '../features/overview/selectors';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { DemoScenarios } from '../features/demo/DemoScenarios';
 import { markStep } from '../features/demo/journey';
-import { demoMode } from '../services/nxt24';
-import { useServiceQuery } from '../hooks';
+import { api, demoMode, refreshLatestReplay, type CulturalCalendar, type TrendingSnapshot } from '../services/nxt24';
+import { useDataService } from '../services';
+import { useAsync, type AsyncState } from '../hooks';
+import { useLiveScan } from '../hooks/useLiveScan';
+import styles from '../features/overview/Overview.module.css';
 import { CHANNEL_LABEL, formatInrCompact } from '../utils';
+
+function sectionState<T>(result?: PromiseSettledResult<T>): AsyncState<T> {
+  if (!result) return {status: 'loading'};
+  if (result.status === 'fulfilled') return {status: 'ready', data: result.value};
+  return {status: 'error', error: result.reason instanceof Error ? result.reason : new Error(String(result.reason))};
+}
 
 export function OverviewPage() {
   useEffect(() => markStep('overview'), []);
-  const state = useServiceQuery(s => Promise.all([s.getSignals(), s.getOffers(), s.getCompetitors(), s.getBudgets(), s.getCampaignCalendar()]));
+  const service = useDataService();
+  const loadOverview = () =>
+    Promise.all([service.getSignals(), service.getOffers(), service.getCompetitors(), service.getBudgets(), service.getCampaignCalendar()]);
+  const loadCulture = () => demoMode ? Promise.resolve(null) : api<CulturalCalendar>('/api/cultural-events');
+  const initialOverview = useAsync(loadOverview, [service]);
+  const {state: live, refresh: refreshLive} = useLiveScan();
+  const initialTrending = useAsync(() => demoMode ? Promise.resolve(null) :
+    api<TrendingSnapshot>('/api/trending/latest'), []);
+  const initialCulture = useAsync(loadCulture, []);
+  const [latest, setLatest] = useState<{
+    overview?: Awaited<ReturnType<typeof loadOverview>>;
+    trending?: TrendingSnapshot;
+    cultural?: CulturalCalendar | null;
+  }>({});
+  const [sensing, setSensing] = useState(false);
+  const [senseMessage, setSenseMessage] = useState('');
+  const state = latest.overview ? sectionState({status: 'fulfilled', value: latest.overview}) : initialOverview;
+  const cultural = latest.cultural ? sectionState({status: 'fulfilled', value: latest.cultural}) : initialCulture;
+
+  const trending = latest.trending ? sectionState({status: 'fulfilled', value: latest.trending}) : initialTrending;
+  async function sense() {
+    setSensing(true);
+    setSenseMessage('');
+    const minimumDelay = new Promise(resolve => setTimeout(resolve, 2300));
+    const scan = refreshLive();
+    const [overview, liveScan, calendar, searchTrends] = await Promise.allSettled([
+      refreshLatestReplay().then(loadOverview),
+      scan,
+      scan.catch(() => null).then(loadCulture),
+      api<TrendingSnapshot>('/api/trending', undefined, 'POST', AbortSignal.timeout(12000)),
+      minimumDelay,
+    ]);
+    setLatest(previous => ({
+      overview: overview.status === 'fulfilled' ? overview.value : previous.overview,
+      trending: searchTrends.status === 'fulfilled' ? searchTrends.value : previous.trending,
+      cultural: calendar.status === 'fulfilled' ? calendar.value : previous.cultural,
+    }));
+    const failures = [
+      searchTrends.status === 'rejected' ? 'Trending refresh' : '',
+      liveScan.status === 'rejected' ? 'Live Watch scan' : '',
+      overview.status === 'rejected' ? 'Custom Signal refresh' : '',
+      calendar.status === 'rejected' ? 'Cultural Events refresh' : '',
+    ].filter(Boolean);
+    setSenseMessage(failures.length ? `${failures.join(', ')} could not complete.` :
+      liveScan.status === 'fulfilled' ? `Sense complete. ${liveScan.value.findings.length} live findings.` : '');
+    setSensing(false);
+  }
   return (
     <>
-      <PageHeader
-        stage="Command centre"
-        title="Overview"
-        description={demoMode ? "Competitor activity and sample planning data." : "Workbook replay activity with bundled planning references. Public findings are available in Live Watch."}
-      />
-      <OverviewHeadlineCards offers={state.status === 'ready' ? state.data[1].offers : undefined} offersUnavailable={state.status === 'error'} />
+      <header className={styles.overviewHero}>
+        <div>
+          <p className={styles.heroEyebrow}>Roast Republic workspace</p>
+          <h1>Overview</h1>
+          <p className={styles.heroDescription}>Monitor competitor moves, market trends and cultural moments.</p>
+        </div>
+        <div className={styles.heroActions}>
+          <Link to="/decision-studio" className={styles.heroLink}>Open Decision Studio <ArrowUpRight size={16} aria-hidden /></Link>
+          {!demoMode && <button type="button" className={styles.senseButton}
+            disabled={sensing} onClick={() => void sense()}>
+            {sensing ? <LoaderCircle size={18} className={styles.senseSpinner} aria-hidden /> : <Radar size={18} aria-hidden />}
+            {sensing ? 'Sensing…' : 'Sense'}
+          </button>}
+        </div>
+      </header>
+      {(sensing || senseMessage) && <p className={styles.senseStatus} role="status">{sensing ? 'Refreshing signals, search trends and cultural events…' : senseMessage}</p>}
+      <OverviewHeadlineCards offers={state.status === 'ready' ? state.data[1].offers : undefined}
+        offersUnavailable={state.status === 'error'} live={live} cultural={cultural} trending={trending} />
       <DataState state={state}>
         {([signalsFile, offersFile, competitorsFile, budgetsFile, calendarFile]) => {
           const signals = signalsFile.signals;
@@ -42,18 +107,19 @@ export function OverviewPage() {
           const budget = budgetUtilization(budgetsFile.reactivePool);
           const currentMonth = budget.rows.find(r => r.isCurrent);
           const categories = categoryCounts(offers);
-          const upcoming = upcomingCampaigns(calendarFile.entries);
 
           return (
             <>
               {demoMode && <DemoScenarios />}
 
+              <section className={styles.overviewSection} aria-labelledby="replay-metrics">
+              <h2 id="replay-metrics">Workbook replay metrics</h2>
               <Grid min={13}>
-                <StatTile to="/signals" icon={<Inbox size={18} />} label="Signal records" value={signals.length}
+                <StatTile to={demoMode ? "/signals" : "/manual-signals"} icon={<Inbox size={18} />} label="Signal records" value={signals.length}
                   hint={byChannel.map(c => `${c.messages} ${CHANNEL_LABEL[c.channel]}`).join(' · ')} />
-                <StatTile to="/signals" icon={<Layers size={18} />} label="Unique competitor offers" value={offers.length}
+                <StatTile to={demoMode ? "/signals" : "/manual-signals"} icon={<Layers size={18} />} label="Unique competitor offers" value={offers.length}
                   hint={`${multi} seen in more than one message`} />
-                <StatTile to="/signals" icon={<Users size={18} />} label="Competitors detected" value={comp.detected.length}
+                <StatTile to={demoMode ? "/signals" : "/manual-signals"} icon={<Users size={18} />} label="Competitors detected" value={comp.detected.length}
                   hint={comp.profiledWithoutSignals.length ? `${comp.profiledWithoutSignals.map(b => b.name).join(', ')}: profiled, no signals` : 'All profiled competitors seen'} />
                 <StatTile to="/decision-studio" icon={<Gavel size={18} />} label="Calendar decisions · Reference" value={pending.length}
                   hint={pending.length ? pending.map(p => p.name).join(', ') : 'None open in the calendar'} />
@@ -61,6 +127,7 @@ export function OverviewPage() {
                   value={formatInrCompact(currentMonth?.remainingInr ?? budget.remaining)}
                   hint={currentMonth ? `${formatInrCompact(currentMonth.committedInr)} of ${formatInrCompact(currentMonth.budgetInr)} committed` : 'All months'} />
               </Grid>
+              </section>
 
               <Grid min={24} gap="lg">
                 <Card title="Activity by competitor" subtitle="Messages received and distinct offers behind them">
@@ -79,29 +146,12 @@ export function OverviewPage() {
               <Card title="Market activity timeline" subtitle="Competitor messages received per day on the seed accounts, up to the snapshot">
                 <ActivityTimeline days={dailyActivity(signals)} />
               </Card>
-              <br />
-
-              <Grid min={24} gap="lg">
-                <Card title="Recent incoming signals" subtitle="Latest 8 messages before the snapshot">
-                  <RecentSignals signals={recentSignals(signals, 8)} />
-                </Card>
-                <Card title="Roast Republic calendar reference" subtitle="Calendar entries not yet ended at the snapshot" action={<CalendarClock size={18} color="var(--color-accent)" />}>
-                  <UpcomingCampaigns entries={upcoming.shown} maskedConfidential={upcoming.maskedConfidential} constraints={upcoming.constraints} />
-                </Card>
-              </Grid>
-
-              <Grid min={24} gap="lg">
-                <Card title="Reference budget utilization" subtitle="Reactive play pool by month">
-                  <BudgetUtilization data={budget} />
-                </Card>
-                <Card title="Calendar items awaiting review" subtitle="Bundled calendar reference">
-                  <ReviewQueue pending={pending} />
-                </Card>
-              </Grid>
+              {/* Recent signals, calendar reference, budget utilization and calendar review panels are temporarily hidden. */}
             </>
           );
         }}
       </DataState>
+      {trending.status === 'ready' && trending.data && <TrendingCharts snapshot={trending.data} />}
     </>
   );
 }

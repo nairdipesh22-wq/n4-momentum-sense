@@ -6,8 +6,9 @@ export const backendUrl = (path: string) => base + path;
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) { super(message); }
 }
-export async function api<T>(path: string, body?: unknown, method?: 'POST'): Promise<T> {
+export async function api<T>(path: string, body?: unknown, method?: 'POST', signal?: AbortSignal): Promise<T> {
   const response = await fetch(backendUrl(path), {
+    signal: signal ?? (body === undefined && method !== 'POST' ? AbortSignal.timeout(15000) : undefined),
     method: method ?? (body !== undefined ? 'POST' : 'GET'), cache: 'no-store',
     headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -30,7 +31,7 @@ export interface ActionItem {
 }
 export interface Decision {
   event_id: string; trigger_id: string; action_id: string; status: 'monitor' | 'recommend';
-  approval_status: string; total_cost_inr: number; justification: string; review_id?: string;
+  approval_status: string; required_approver?: string | null; total_cost_inr: number; justification: string; review_id?: string;
   checks: Check[]; rejected_candidates: {candidate_id: string; action_id: string; status: string; checks: Check[]}[];
   next_review_at: string | null;
 }
@@ -62,8 +63,18 @@ export interface Finding {
   signal_id: string; brand: string; source: string; evidence_text: string; evidence_url: string;
   text_kind: string; source_type: string;
   details?: {product_title?: string; variants?: {variant_title: string; listed_price: string; compare_at_price: string}[]};
-  trigger_mapping?: {id: string | null; name?: string; basis: string};
-  action_preview?: {action_id: string; role: string; name: string}[];
+  trigger_mapping?: {id: string | null; name?: string; basis: string; evidence_required?: string; verification_note?: string};
+  action_preview?: (Pick<ActionItem, 'action_id' | 'role' | 'name'> & Partial<Pick<ActionItem, 'cost' | 'estimated_audience'>>)[];
+}
+export interface TrendingDay {
+  day: string;
+  news: Record<string, number> | null;
+  search: Record<string, number> | null;
+}
+export interface TrendingSnapshot {
+  market: string; captured_at: string; keywords: string[]; unavailable: string[]; trigger_mapping_status?: string;
+  items: {signal_id?: string; title: string; url: string; approx_traffic: string | null; published_at: string | null; source: string; keyword: string;
+    trigger_mapping?: Finding['trigger_mapping']; action_preview?: Finding['action_preview']}[];
 }
 export interface LiveScan {
   captured_at: string; findings: Finding[];
@@ -75,7 +86,7 @@ export interface Comparison {
 }
 export interface ManualSignal {
   signal_id: string; title: string; evidence_excerpt: string; source_url: string; provenance: string;
-  analysis?: Event | null; analyzed?: boolean;
+  analysis?: Event | null; analyzed?: boolean; captured_at?: string;
 }
 export interface CulturalCalendar {
   markets: string[]; scan_at: string | null;
@@ -89,6 +100,10 @@ export const replayInput = (day = defaultDay, audience = 1000) => ({
   as_of: `${day}T07:00:00+05:30`, planning_audience: audience,
 });
 let replayPromise: Promise<Replay> | undefined;
+export function refreshLatestReplay() {
+  replayPromise = undefined;
+  return currentReplay();
+}
 export function currentReplay() {
   if (!replayPromise) replayPromise = api<Replay>('/api/runs/latest').catch(error => {
     if (error instanceof ApiError && error.status === 404) return api<Replay>('/api/replay', replayInput());

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { AppShell } from './components/layout';
 import { DataServiceProvider } from './services';
 import { demoMode } from './services/nxt24';
@@ -12,9 +12,15 @@ const HistoryPage = lazy(() => import('./pages/HistoryPage').then(m => ({ defaul
 
 const ConnectedDecision = lazy(() => import('./pages/ConnectedDecision').then(m => ({default: m.ConnectedDecision})));
 const ConnectedHistory = lazy(() => import('./pages/ConnectedHistory').then(m => ({default: m.ConnectedHistory})));
+const TrendingPage = lazy(() => import('./pages/ConnectedSources').then(m => ({default: m.TrendingPage})));
 const LiveWatchPage = lazy(() => import('./pages/ConnectedSources').then(m => ({default: m.LiveWatchPage})));
 const ManualSignalsPage = lazy(() => import('./pages/ConnectedSources').then(m => ({default: m.ManualSignalsPage})));
 const CulturalPage = lazy(() => import('./pages/ConnectedSources').then(m => ({default: m.CulturalPage})));
+
+function LegacySignalsRedirect() {
+  const {offerId} = useParams();
+  return <Navigate replace to={offerId ? `/manual-signals?offer=${encodeURIComponent(offerId)}` : '/manual-signals'} />;
+}
 
 export default function App() {
   return (
@@ -25,10 +31,11 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route index element={<Navigate to="/overview" replace />} />
               <Route path="/overview" element={<OverviewPage />} />
-              <Route path="/signals/:offerId?" element={<SignalsPage />} />
+              <Route path="/signals/:offerId?" element={demoMode ? <SignalsPage /> : <LegacySignalsRedirect />} />
               <Route path="/decision-studio/:offerId?" element={demoMode ? <DecisionStudioPage /> : <ConnectedDecision />} />
               <Route path="/history" element={demoMode ? <HistoryPage /> : <ConnectedHistory />} />
               {!demoMode && <>
+                <Route path="/trending" element={<TrendingPage />} />
                 <Route path="/live-watch" element={<LiveWatchPage />} />
                 <Route path="/manual-signals" element={<ManualSignalsPage />} />
                 <Route path="/cultural-events" element={<CulturalPage />} />

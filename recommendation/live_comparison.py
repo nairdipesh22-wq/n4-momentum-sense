@@ -2,7 +2,7 @@
 
 import re
 
-from .playbook import action_item, resolve_playbook
+from .playbook import DEFAULT_PLANNING_AUDIENCE, action_item, resolve_playbook
 
 POINTS = re.compile(r"\b(?:[2-9]\s*[x×]\s*(?:stars|points|beans)|bonus\s+(?:stars|points|beans))\b", re.I)
 GIFT = re.compile(r"\b(?:buy|purchase|load)\b[^.!?]{0,80}\b(?:e-gift(?: cards?)?|gift vouchers?|gift cards?)\b", re.I)
@@ -28,13 +28,17 @@ def comparison_trigger(finding):
 
 def describe_live_trigger(finding, definitions):
     trigger_id, basis = infer_trigger(finding)
+    return describe_trigger(trigger_id, basis, finding["signal_id"], definitions)
+
+
+def describe_trigger(trigger_id, basis, signal_id, definitions):
     definition = definitions.get(trigger_id)
     if not definition:
         return {"id": None, "status": "no_match", "basis": basis}
     return {
         "id": trigger_id, "name": definition["name"], "condition": definition["condition_text"],
         "evidence_required": definition["min_evidence"], "status": "possible_match",
-        "basis": basis, "signal_id": finding["signal_id"],
+        "basis": basis, "signal_id": signal_id,
         "default_action_id": definition["default_action_id"],
         "alternative_action_id": definition["alternative_action_id"],
         "verification_needed": ["offer_dates", "eligible_markets", "evidence_tier"],
@@ -51,7 +55,7 @@ def annotate_live_findings(scan, sheets):
         if trigger_id and trigger_id not in previews:
             _, actions = resolve_playbook(sheets, trigger_id)
             previews[trigger_id] = [
-                {"role": role, "action_id": action["action_id"], "name": action["name"]}
+                action_item(role, action, DEFAULT_PLANNING_AUDIENCE, "conditional")
                 for role, action in actions
             ]
         findings.append({

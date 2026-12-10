@@ -3,6 +3,9 @@
 from decimal import Decimal, ROUND_HALF_UP
 
 
+DEFAULT_PLANNING_AUDIENCE = 1000
+
+
 def estimate(action, audience):
     midpoint = (Decimal(str(action["participation_low_pct"])) +
                 Decimal(str(action["participation_high_pct"]))) / 200

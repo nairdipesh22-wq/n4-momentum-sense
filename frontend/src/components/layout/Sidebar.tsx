@@ -15,12 +15,12 @@ export function Sidebar() {
         </div>
       </div>
       <nav className={styles.nav} aria-label="Primary">
-        {NAV_ITEMS.map(({ path, label, stage, icon: Icon }) => (
-          <NavLink key={path} to={path} className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`} title={label}>
+        {NAV_ITEMS.map(({ path, label, subtitle, icon: Icon }) => (
+          <NavLink key={path} to={path} aria-label={label} className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`} title={label}>
             <Icon size={19} className={styles.icon} />
             <span className={styles.linkText}>
               <span className={styles.label}>{label}</span>
-              <span className={styles.stage}>{stage}</span>
+              {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
             </span>
           </NavLink>
         ))}

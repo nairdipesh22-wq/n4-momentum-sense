@@ -34,3 +34,9 @@ Open `http://127.0.0.1:5173`. Vite forwards API calls to port 8088. If the backe
 The upstream recommendation-packet endpoint is available in the backend API reference at `http://127.0.0.1:5173/docs`. It accepts costed and checked inputs from the pipeline. Review and feedback go to the existing Nxt24 SQLite database selected by `NXT24_RUN_DB`. The existing backend reads workbook and poster files from `NXT24_DATASET_DIR` or its configured default.
 
 Run with `VITE_NXT24_MOCK=true` to use the archive’s original sample workflow. Connected mode is the default.
+
+## Hackathon walkthrough
+
+Set `NXT24_DATASET_DIR` to the directory containing the three workbook files and posters, and `NXT24_TRIGGER_MAP` to the trigger-mapping workbook for the replay. Start the local API with `RECOMMENDATION_ENGINE=local` and use the frontend Vite proxy. **Decision Studio → Run eligible demo** uses the genuine SB01 workbook observations and clearly labeled simulated consent, frequency, overlap and capacity inputs. It has a separate review ID and does not replace the latest ordinary replay. With the supplied workbook, the simulated scenario proposes A06 at ₹63,350 for Loyalty Marketing Manager review. Use the ordinary SB01 replay to show A00 when first-party data is unavailable.
+
+For a shared deployment, set `NXT24_EVALUATOR_TOKEN` on the API and send it as a bearer credential from the trusted upstream service. The browser dashboard does not need that credential. The low-level packet endpoint remains available on a loopback SQLite API for local development. Configure the hosting gateway to authenticate users before exposing review-writing routes to a shared audience. The demo workspace label and reviewer text are not authenticated identity.

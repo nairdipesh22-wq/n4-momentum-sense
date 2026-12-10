@@ -89,13 +89,17 @@ def cultural_guardrails(event, start, end, trigger, guardrails):
     return checks
 
 
-def cultural_calendar(sheets, scan, as_of, days, market, audience):
-    findings = (scan or {}).get("findings", [])
+def cultural_event_inputs(sheets):
     regional = [{**event, "trigger_id": "T08", "provenance": "supplied_unverified",
                  "source": {"url": event["source_url"]}} for event in REGIONAL_REFERENCES]
+    return [*calendar_events(sheets), *regional]
+
+
+def cultural_calendar(sheets, scan, as_of, days, market, audience):
+    findings = (scan or {}).get("findings", [])
     result = []
     guardrails = {row["rule_id"]: row for row in sheets["brand", "2.14 Guardrails"]}
-    for event in [*calendar_events(sheets), *regional]:
+    for event in cultural_event_inputs(sheets):
         start, end = date.fromisoformat(event["start"]), date.fromisoformat(event["end"])
         days_remaining = (start - as_of).days
         if end < as_of or days_remaining >= days:
