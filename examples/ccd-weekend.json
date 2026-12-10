@@ -1,0 +1,32 @@
+{
+  "event_id": "CCD-WEEKEND-DEMO",
+  "trigger_id": "T28",
+  "signal_summary": "CCD advertises 2X Beans on 19–20 December. Roast Republic already has a Double Points Weekend scheduled.",
+  "evidence_ids": ["DEMO-CCD-SMS"],
+  "candidates": [
+    {
+      "candidate_id": "default-A06",
+      "action_id": "A06",
+      "role": "default",
+      "status": "blocked",
+      "total_cost_inr": 180000,
+      "checks": [{"rule_id": "R29", "reason": "Overlaps Double Points Weekend for the same audience."}]
+    },
+    {
+      "candidate_id": "alternative-A11",
+      "action_id": "A11",
+      "role": "alternative",
+      "status": "blocked",
+      "total_cost_inr": 215000,
+      "checks": [{"rule_id": "R30", "reason": "The scenario exceeds the regional store capacity limit."}]
+    },
+    {
+      "candidate_id": "monitor-A00",
+      "action_id": "A00",
+      "role": "monitor",
+      "status": "allowed",
+      "total_cost_inr": 0,
+      "next_review_at": "2026-12-21T09:00:00+05:30"
+    }
+  ]
+}
