@@ -8,7 +8,7 @@ What is stored:
 - the latest Live Watch scan
 - the reasoning-note cache
 
-Choose the backend with NXT24_STORE=sqlite (default) or NXT24_STORE=dynamodb.
+Choose the backend with NXT24_STORE=dynamodb (default, AWS) or NXT24_STORE=sqlite (local file).
 
 DynamoDB layout (single table, keys pk/sk, sparse index gsi1 = gsi1pk/gsi1sk):
 
@@ -395,15 +395,43 @@ class DynamoStore:
 
     # reviews
     def register_review(self, review_id, snapshot):
-        # Idempotent insert: an existing review keeps its status and decision.
-        self.table.update_item(
-            Key={"pk": f"REVIEW#{review_id}", "sk": "META"},
-            UpdateExpression="SET decision = if_not_exists(decision, :d), #s = if_not_exists(#s, :p), "
-                             "decision_status = if_not_exists(decision_status, :ds)",
-            ExpressionAttributeNames={"#s": "status"},
-            ExpressionAttributeValues={":d": json.dumps(snapshot), ":p": "pending",
-                                       ":ds": snapshot.get("status", "")},
-        )
+        # Same rule as SqliteStore (UPSERT_REVIEW): a new review is inserted; re-registering a
+        # pending review refreshes only its display costs (action_points); a decided review and
+        # the rest of the snapshot are left exactly as they were.
+        from botocore.exceptions import ClientError
+
+        key = {"pk": f"REVIEW#{review_id}", "sk": "META"}
+        try:
+            self.table.put_item(
+                Item={**key, "decision": json.dumps(snapshot), "status": "pending",
+                      "decision_status": snapshot.get("status", "")},
+                ConditionExpression="attribute_not_exists(pk)",
+            )
+            return
+        except ClientError as error:
+            if error.response["Error"]["Code"] != "ConditionalCheckFailedException":
+                raise
+        points = snapshot.get("action_points") or []
+        for _ in range(3):  # retry if another writer changed the decision between read and write
+            item = self.table.get_item(Key=key).get("Item")
+            if not item or item.get("status") != "pending":
+                return
+            decision = json.loads(item["decision"])
+            if decision.get("action_points") == points:
+                return
+            try:
+                self.table.update_item(
+                    Key=key,
+                    UpdateExpression="SET decision = :new",
+                    ConditionExpression="#s = :pending AND decision = :old",
+                    ExpressionAttributeNames={"#s": "status"},
+                    ExpressionAttributeValues={":new": json.dumps({**decision, "action_points": points}),
+                                               ":old": item["decision"], ":pending": "pending"},
+                )
+                return
+            except ClientError as error:
+                if error.response["Error"]["Code"] != "ConditionalCheckFailedException":
+                    raise
 
     def register_reviews(self, reviews):
         # Each write stays a conditional update, so an existing review is never reset.
@@ -535,7 +563,7 @@ class DynamoStore:
 
 
 def store_from_env(sqlite_path: Path | None = None) -> Store:
-    backend = os.getenv("NXT24_STORE", "").strip().lower() or "sqlite"
+    backend = os.getenv("NXT24_STORE", "").strip().lower() or "dynamodb"
     if backend not in STORES:
         raise ValueError(f"NXT24_STORE must be one of {STORES}, not {backend!r}")
     if backend == "sqlite":

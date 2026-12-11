@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date
 
 os.environ["RECOMMENDATION_ENGINE"] = "local"  # keep tests off AWS
+os.environ["NXT24_STORE"] = "sqlite"  # keep tests off AWS
 
 from recommendation.pipeline import offer_window
 

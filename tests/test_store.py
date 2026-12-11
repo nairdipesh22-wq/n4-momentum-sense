@@ -43,6 +43,21 @@ class StoreContract:
         self.assertEqual(self.store.get_review("kept")["status"], "approved")
         self.assertEqual(self.store.get_review("new29")["status"], "pending")
 
+    def test_reregistering_refreshes_only_pending_action_points(self):
+        first = {**SNAPSHOT, "action_points": [{"action_id": "A06", "total_cost_inr": 63350}]}
+        later = {**SNAPSHOT, "action_id": "CHANGED", "action_points": [{"action_id": "A06", "total_cost_inr": 70000}]}
+        self.store.register_review("p", first)
+        self.store.register_review("p", later)
+        decision = self.store.get_review("p")["decision"]
+        self.assertEqual(decision["action_points"], later["action_points"])
+        self.assertEqual(decision["action_id"], "A06")  # only the display costs change
+        self.store.register_review("p", {**SNAPSHOT})  # no points -> cleared, as in SQLite
+        self.assertEqual(self.store.get_review("p")["decision"]["action_points"], [])
+        self.store.register_review("d", first)
+        self.store.record_review("d", "approved", "Dipesh", "")
+        self.store.register_review("d", later)
+        self.assertEqual(self.store.get_review("d")["decision"]["action_points"], first["action_points"])
+
     def test_review_lifecycle(self):
         self.store.register_review("a", SNAPSHOT)
         self.store.register_review("a", {**SNAPSHOT, "action_id": "CHANGED"})  # idempotent
@@ -180,8 +195,10 @@ class DynamoStoreTests(StoreContract, unittest.TestCase):
 
 
 class SelectionTests(unittest.TestCase):
-    def test_default_is_sqlite_and_unknown_is_rejected(self):
-        with unittest.mock.patch.dict(os.environ, {"NXT24_STORE": "", "NXT24_RUN_DB": "/tmp/x.sqlite3"}):
+    def test_default_is_dynamodb_and_unknown_is_rejected(self):
+        with unittest.mock.patch.dict(os.environ, {"NXT24_STORE": "", "NXT24_AWS_REGION": "us-west-2"}):
+            self.assertIsInstance(store_from_env(), DynamoStore)
+        with unittest.mock.patch.dict(os.environ, {"NXT24_STORE": "sqlite", "NXT24_RUN_DB": "/tmp/x.sqlite3"}):
             self.assertIsInstance(store_from_env(), SqliteStore)
         with unittest.mock.patch.dict(os.environ, {"NXT24_STORE": "postgres"}):
             with self.assertRaises(ValueError):

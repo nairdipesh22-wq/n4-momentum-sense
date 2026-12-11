@@ -31,7 +31,7 @@ Open `http://127.0.0.1:5173`. Vite forwards API calls to port 8088. If the backe
 | History and Learning | Saved backend review and feedback records. |
 | Drafts | Browser-local sample draft, copy validation and approval simulation. The existing backend has no campaign draft endpoints. |
 
-The upstream recommendation-packet endpoint is available in the backend API reference at `http://127.0.0.1:5173/docs`. It accepts costed and checked inputs from the pipeline. Review and feedback go to the existing Nxt24 SQLite database selected by `NXT24_RUN_DB`. The existing backend reads workbook and poster files from `NXT24_DATASET_DIR` or its configured default.
+The upstream recommendation-packet endpoint is available in the backend API reference at `http://127.0.0.1:5173/docs`. It accepts costed and checked inputs from the pipeline. Review and feedback go to the backend store: DynamoDB + S3 on AWS by default, or a local SQLite file with `NXT24_STORE=sqlite` and `NXT24_RUN_DB`. The existing backend reads workbook and poster files from `NXT24_DATASET_DIR` or its configured default.
 
 Run with `VITE_NXT24_MOCK=true` to use the archive’s original sample workflow. Connected mode is the default.
 
