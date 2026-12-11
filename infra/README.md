@@ -99,7 +99,7 @@ and its endpoint.
 ## Run the dashboard against the deployed runtime
 
 The app runs on your machine as usual. It reads the workbooks, stores runs
-and reviews in SQLite and serves the dashboard. **By default, every
+and reviews in DynamoDB + S3 and serves the dashboard. **By default, every
 recommendation decision is sent to the deployed AgentCore runtime**: workbook
 replay, manual signals and `POST /api/recommendations/evaluate`. Use the
 `--engine local` flag to compute decisions in-process instead.
@@ -196,7 +196,9 @@ python3 -m recommendation.serve                  # DynamoDB + S3 (default)
 python3 -m recommendation.serve --store sqlite   # local file runtime/nxt24.sqlite3
 ```
 
-With plain uvicorn or in tests, the default is SQLite. Set `NXT24_STORE=dynamodb` to switch.
+AWS is the default everywhere: `recommendation.serve`, plain uvicorn and `python -m recommendation.replay`
+all use DynamoDB + S3 and the AgentCore runtime. Set `NXT24_STORE=sqlite` (or `--store sqlite`,
+`replay --database <file>`) to keep state in a local file. The tests always use SQLite and the local engine.
 Override the resource names with `NXT24_DYNAMODB_TABLE`, `NXT24_RUNS_BUCKET` and
 `NXT24_AWS_REGION`.
 
