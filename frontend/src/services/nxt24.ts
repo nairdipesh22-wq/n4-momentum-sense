@@ -55,9 +55,10 @@ export interface Feedback {
   clicks: number | null; conversions: number | null; comments: string; recorded_at: string;
 }
 export interface Review { review_id: string; status: string; reviewer: string | null; reason: string | null; feedback: Feedback[] }
+export interface ActionPoint {action_id: string; role: string; name: string; total_cost_inr: number}
 export interface HistoryEntry {
-  kind: string; review_id: string; event_id: string; action_id: string; trigger_id: string; status: string | null;
-  total_cost_inr: number; recorded_at: string; reviewer: string | null; reason: string | null; feedback: Feedback | null;
+  kind: string; review_id: string; event_id: string; signal_name?: string | null; signal_description?: string | null; action_group_id?: string | null; action_id: string; trigger_id: string; status: string | null;
+  total_cost_inr: number; action_points?: ActionPoint[]; review_scope?: string | null; action_role?: string | null; recorded_at: string; reviewer: string | null; reason: string | null; feedback: Feedback | null;
 }
 export interface Finding {
   signal_id: string; brand: string; source: string; evidence_text: string; evidence_url: string;

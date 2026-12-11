@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Card, DataTable, EmptyState, PageHeader, ProvenanceChip, StatusBadge, type BadgeTone, type Column } from '../components/ui';
+import { Card, CostEstimate, DataTable, EmptyState, PageHeader, ProvenanceChip, StatusBadge, type BadgeTone, type Column } from '../components/ui';
 import { markStep } from '../features/demo/journey';
 import { useDrafts } from '../features/drafts/draftStore';
 import { STATUS_LABEL } from '../features/drafts/logic/workflow';
@@ -44,7 +44,7 @@ export function HistoryPage() {
     { key: 'sig', header: 'Signal', render: r => <Link to={`/decision-studio/${r.offerId}`}>{r.offerId}</Link> },
     { key: 'act', header: 'Action', render: r => r.action },
     { key: 'out', header: 'Decision', render: r => <StatusBadge tone={r.tone}>{r.outcome}</StatusBadge> },
-    { key: 'cost', header: 'Estimated cost', render: r => (r.cost == null ? 'n/a' : formatInr(r.cost)) },
+    { key: 'cost', header: 'Estimated cost', render: r => (r.cost == null ? 'n/a' : <CostEstimate>{formatInr(r.cost)}</CostEstimate>) },
     { key: 'det', header: 'Approvals and notes', render: r => <span className={styles.muted}>{r.detail}</span> },
     { key: 'fb', header: 'Feedback', render: r => (r.feedbackCount ? <StatusBadge tone="ok">{r.feedbackCount} recorded</StatusBadge> : null) },
   ];

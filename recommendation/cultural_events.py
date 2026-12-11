@@ -16,9 +16,6 @@ REGIONAL_REFERENCES = (
     {"id": "regional-sunburn-2026", "name": "Sunburn Festival Mumbai Weekend", "start": "2026-12-18",
      "end": "2026-12-18", "markets": ["Mumbai"], "terms": ("sunburn",),
      "source_url": "https://tripmojo.ai/blog/upcoming-events-india-2026-2027"},
-    {"id": "regional-secret-santa-2026", "name": "Secret Santa & Holiday Gifting", "start": "2026-12-25",
-     "end": "2026-12-25", "markets": ["Delhi NCR"], "terms": ("secret santa", "holiday gifting"),
-     "source_url": "https://etrain.info/page/calendar"},
 )
 CALENDAR_EVENTS = {
     "Diwali Fest": ("T08", ("diwali",)),

@@ -50,3 +50,5 @@
 @media (prefers-reduced-motion: no-preference) {
   .link { transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease; }
 }
+
+.brand { text-decoration: none; color: inherit; }

@@ -41,13 +41,18 @@ class FeedbackInput(BaseModel):
         return self
 
 
+# Stored for display only, so renaming a record or changing its listed costs never changes its review id.
+DISPLAY_ONLY = {"signal_name", "signal_description", "action_points", "action_group_id", "action_review_ids"}
+
+
 def review_snapshot(decision, scenario):
     """Return (review_id, snapshot). The id is a hash of the scenario and the decision, so
     replaying the same scenario finds the same review. Text that can vary between runs
     (justification, selection mode, AI note) is left out of the hash."""
     snapshot = {key: value for key, value in decision.items()
                 if key not in {"justification", "selection_mode", "review_id", "reasoning"}}
-    canonical = json.dumps({"scenario": scenario, "decision": snapshot}, sort_keys=True)
+    hashed = {key: value for key, value in snapshot.items() if key not in DISPLAY_ONLY}
+    canonical = json.dumps({"scenario": scenario, "decision": hashed}, sort_keys=True)
     return hashlib.sha256(canonical.encode()).hexdigest(), snapshot
 
 
@@ -57,12 +62,53 @@ def register_decision(store, decision, scenario):
     return review_id
 
 
+
+def open_action_reviews(store, parent, points):
+    """Prepare independent, resumable reviews of the parent's proposed actions."""
+    ordered = sorted(points, key=lambda item: ({"default": 0, "alternative": 1}.get(item["role"], 2), item["action_id"]))
+    prepared = []
+    for point in ordered:
+        decision = {
+            "event_id": parent["decision"]["event_id"],
+            "trigger_id": parent["decision"]["trigger_id"],
+            "signal_name": parent["decision"].get("signal_name"),
+            "signal_description": parent["decision"].get("signal_description"),
+            "action_id": point["action_id"],
+            "total_cost_inr": point["total_cost_inr"],
+            "status": "monitor",
+            "review_scope": "action_option",
+            "action_role": point["role"],
+            "action_points": [point],
+        }
+        review_id, snapshot = review_snapshot(decision, {
+            "source": "action_option", "parent_review_id": parent["review_id"], "role": point["role"],
+        })
+        prepared.append((point, review_id, snapshot))
+    ids = [review_id for _, review_id, _ in prepared]
+    group_id = hashlib.sha256(":".join(ids).encode()).hexdigest()
+    result = []
+    for point, review_id, snapshot in prepared:
+        metadata = {
+            "action_group_id": group_id, "action_review_ids": ids,
+            "signal_description": snapshot.get("signal_description"),
+        }
+        store.register_review(review_id, {**snapshot, **metadata})
+        saved = store.get_review(review_id)
+        if not saved["decision"].get("action_group_id"):
+            # Existing decisions remain immutable. Backfill their display metadata when reopened.
+            store.cache_put(f"action-review-display:{review_id}", metadata)
+        result.append({**point, "review_id": review_id, "status": saved["status"]})
+    return result
+
+
 def apply_review(store, review_id, *, review=None, feedback=None):
     """Read a review, record its one decision, or add feedback, enforcing the review rules."""
     if review:
         return store.record_review(review_id, review.status, review.reviewer, review.reason)
     if feedback:
         record = store.get_review(review_id)
+        if record["feedback"]:
+            raise ValueError("This recommendation already has feedback.")
         if feedback.provenance == "measured" and (
             record["status"] != "approved" or record["decision"]["status"] != "recommend"
         ):

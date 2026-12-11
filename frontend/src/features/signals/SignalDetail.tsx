@@ -22,7 +22,7 @@ export function SignalDetail({ view }: { view: SignalView }) {
       <div className={styles.badges}>
         <StatusBadge tone={view.status.tone}>{view.status.label}</StatusBadge>
         <StatusBadge tone={view.evidenceStatus.tone}>{view.evidenceStatus.label}</StatusBadge>
-        {offer.triggerId && <StatusBadge tone={offer.triggerId === 'UNMATCHED' ? 'neutral' : 'info'}>{offer.triggerId === 'UNMATCHED' ? 'No supported trigger' : offer.triggerId}</StatusBadge>}
+        {offer.triggerId && <StatusBadge tone={offer.triggerId === 'UNMATCHED' ? 'neutral' : 'info'}>{offer.triggerId === 'UNMATCHED' ? 'Non Relevant' : offer.triggerId}</StatusBadge>}
             <ProvenanceChip value={view.hasReal ? 'REAL' : 'SYNTHETIC'} />
         <StatusBadge tone="neutral">{view.category.label} (heuristic)</StatusBadge>
       </div>

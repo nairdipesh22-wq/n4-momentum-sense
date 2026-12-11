@@ -13,8 +13,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .agent import Selector
+from .display import display_name, replay_signal_description, replay_signal_name
 from .live_sources import run_live_watch
-from .playbook import action_item, resolve_playbook
+from .playbook import action_item, action_points, resolve_playbook
+from .reference import overview_reference
 from .trending import map_trending_signals, read_search_trends, summarize_trending_scan
 from .live_comparison import annotate_live_findings, build_live_comparison
 from .dataset import read_pack
@@ -24,8 +26,8 @@ from .workflow import configured_recommendation_graph
 from .pipeline import IST, run_replay
 from .insights import configured_focus_selector, ranked_facts, summarize_rank
 from .manual_signals import ManualSignalInput, analyze_manual, list_signals, load_signal, save_signal
-from .reviews import FeedbackInput, ReviewInput, apply_review, list_history, register_decision
-from .store import store_from_env
+from .reviews import FeedbackInput, ReviewInput, apply_review, list_history, open_action_reviews, register_decision
+from .store import history_entry, store_from_env
 from .schemas import RecommendationInput, RecommendationOutput  # noqa: F401 (re-exported)
 
 
@@ -186,9 +188,12 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
             raise HTTPException(404, "Finding is absent from the latest scan. Refresh Live Watch.")
         return finding
 
-    def open_monitoring_review(source: str, signal_id: str, trigger_id: str | None):
+    def open_monitoring_review(source: str, signal_id: str, trigger_id: str | None, name: str, points=(), description=None):
         decision = {
             "event_id": signal_id,
+            "action_points": list(points),
+            "signal_name": display_name(name),
+            "signal_description": display_name(description or name),
             "trigger_id": trigger_id or "UNMATCHED",
             "action_id": "A00",
             "status": "monitor",
@@ -208,9 +213,12 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         return result
 
     @app.post("/api/trending/{signal_id}/review")
-    def open_trending_review(signal_id: str):
+    def open_trending_review(signal_id: str, audience: Annotated[int, Query(ge=1, le=1200000)] = 1000):
         item = trending_finding(signal_id)
-        return open_monitoring_review("trending", signal_id, item["trigger_mapping"]["id"])
+        return open_monitoring_review("trending", signal_id, item["trigger_mapping"]["id"], item["title"],
+                                      action_points(item.get("action_preview", []) if audience == 1000 else
+                                                    compare_trending_finding(signal_id, audience)["action_items"]),
+                                      description=(item.get("trigger_mapping") or {}).get("basis"))
 
     @app.get("/api/trending/{signal_id}/comparison")
     def compare_trending_finding(signal_id: str, audience: Annotated[int, Query(ge=1, le=1200000)] = 1000):
@@ -228,9 +236,13 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         }
 
     @app.post("/api/live-watch/{signal_id}/review")
-    def open_live_review(signal_id: str):
+    def open_live_review(signal_id: str, audience: Annotated[int, Query(ge=1, le=1200000)] = 1000):
         finding = live_finding(signal_id)
-        return open_monitoring_review("live_watch", signal_id, (finding.get("trigger_mapping") or {}).get("id"))
+        return open_monitoring_review("live_watch", signal_id, (finding.get("trigger_mapping") or {}).get("id"),
+                                      f"{finding['brand']} · {finding['evidence_text']}",
+                                      action_points(finding.get("action_preview", []) if audience == 1000 else
+                                                    compare_live_finding(signal_id, audience)["action_items"]),
+                                      description=finding["evidence_text"])
 
     @app.get("/api/live-watch/{signal_id}/comparison")
     def compare_live_finding(signal_id: str, audience: Annotated[int, Query(ge=1, le=1200000)] = 1000):
@@ -242,7 +254,7 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
             raise HTTPException(503, "Company workbook missing. Set NXT24_DATASET_DIR.") from error
 
     @app.post("/api/cultural-events/{event_id}/review")
-    def open_cultural_review(event_id: str):
+    def open_cultural_review(event_id: str, audience: Annotated[int, Query(ge=1, le=1200000)] = 1000):
         try:
             sheets, _, _ = read_pack(dataset_root)
         except FileNotFoundError as error:
@@ -250,8 +262,13 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         event = next((item for item in cultural_event_inputs(sheets) if item["id"] == event_id), None)
         if event is None:
             raise HTTPException(404, "Cultural event not found.")
-        trigger, _ = resolve_playbook(sheets, event["trigger_id"])
-        return open_monitoring_review("cultural_event", event_id, trigger["trigger_id"] if trigger else None)
+        calendar = cultural_calendar(sheets, None, date.fromisoformat(event["start"]), 1, "", audience)
+        scoped_event = next(item for item in calendar["events"] if item["id"] == event_id)
+        trigger = scoped_event["trigger"]
+        return open_monitoring_review("cultural_event", event_id, trigger["id"] if trigger else None, event["name"],
+                                      action_points(scoped_event["action_items"]),
+                                      description=f"{event['name']} · {event['start']} to {event['end']} · " +
+                                      (", ".join(event["markets"]) or "Markets unspecified"))
 
     @app.get("/api/cultural-events")
     def cultural_events(
@@ -271,6 +288,14 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
                 raise
             scan = None
         return cultural_calendar(sheets, scan, as_of, days, market, audience)
+
+    @app.get("/api/workbook/reference")
+    def workbook_reference():
+        try:
+            sheets, _, _ = read_pack(dataset_root)
+        except FileNotFoundError as error:
+            raise HTTPException(503, "Company workbook missing. Set NXT24_DATASET_DIR.") from error
+        return overview_reference(sheets)
 
     @app.get("/api/manual-signals")
     def manual_signals():
@@ -293,7 +318,8 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         analysis = signal.get("analysis") or {}
         if analysis.get("review_id"):
             return {"review_id": analysis["review_id"]}
-        return open_monitoring_review("manual_signal_intake", signal_id, None)
+        return open_monitoring_review("manual_signal_intake", signal_id, None, signal["title"],
+                                      action_points(analysis.get("action_items", [])), description=signal.get("description"))
 
     @app.post("/api/manual-signals/{signal_id}/analyze")
     def analyze_manual_signal(signal_id: str, packet: ReplayInput):
@@ -320,13 +346,123 @@ def create_app(selector: Selector | None = None, insight_selector=None) -> FastA
         except ValueError as error:
             raise HTTPException(409, str(error)) from error
 
+    def signal_details_for(event_id: str, sources: dict) -> tuple[str | None, str | None]:
+        """Recover descriptions from still-available source records on older reviews."""
+        if event_id.startswith("MAN-"):
+            try:
+                signal = load_signal(store, event_id)
+            except LookupError:
+                return None, None
+            return signal["title"], signal.get("description") or signal.get("evidence_excerpt")
+        if event_id.startswith("live-"):
+            if "live" not in sources:
+                sources["live"] = (store.latest_live_scan() or {}).get("findings", [])
+            finding = next((item for item in sources["live"] if item["signal_id"] == event_id), None)
+            if not finding:
+                return None, None
+            title = (finding.get("details") or {}).get("product_title") or finding["evidence_text"]
+            return f"{finding['brand']} · {title}", finding["evidence_text"]
+        if event_id.startswith("trend-"):
+            if "trending" not in sources:
+                today = datetime.now(IST).date()
+                sources["trending"] = [store.cache_get(trending_cache_key)] + [
+                    store.cache_get(f"{trending_cache_key}:day:{today - timedelta(days=offset)}") for offset in range(14)
+                ]
+            for snapshot in filter(None, sources["trending"]):
+                item = next((row for row in snapshot.get("items", []) if row.get("signal_id") == event_id), None)
+                if item:
+                    return item["title"], (item.get("trigger_mapping") or {}).get("basis") or item["title"]
+            return None, None
+        if "/" in event_id:
+            if "replay" not in sources:
+                sources["replay"] = (store.latest_run() or {}).get("events", [])
+            event = next((row for row in sources["replay"] if row["decision"]["event_id"] == event_id), None)
+            return (replay_signal_name(event), replay_signal_description(event)) if event else (None, None)
+        if "cultural" not in sources:
+            try:
+                sheets, _, _ = read_pack(dataset_root)
+                sources["cultural"] = cultural_event_inputs(sheets)
+            except FileNotFoundError:
+                sources["cultural"] = []
+        event = next((row for row in sources["cultural"] if row["id"] == event_id), None)
+        if not event:
+            return None, None
+        markets = ", ".join(event["markets"]) or "Markets unspecified"
+        return event["name"], f"{event['name']} · {event['start']} to {event['end']} · {markets}"
+
     @app.get("/api/decision-history")
     def decision_history(
         kind: Literal["all", "review", "feedback"] = "all",
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
         offset: Annotated[int, Query(ge=0)] = 0,
     ):
-        return list_history(store, kind=kind, limit=limit, offset=offset)
+        history = list_history(store, kind=kind, limit=limit, offset=offset)
+        known = {entry["review_id"] for entry in history["entries"] if entry["kind"] == "review"}
+        related = {}
+        sources = {}
+        for entry in history["entries"]:
+            is_action = entry.get("review_scope") == "action_option"
+            if is_action and not entry.get("action_group_id"):
+                metadata = store.cache_get(f"action-review-display:{entry['review_id']}")
+                if metadata:
+                    entry.update(metadata)
+            if not entry.get("signal_name") or not entry.get("signal_description"):
+                name, description = signal_details_for(entry["event_id"], sources)
+                entry["signal_name"] = entry.get("signal_name") or display_name(name) or None
+                entry["signal_description"] = entry.get("signal_description") or display_name(description) or None
+            if not is_action:
+                continue
+            if entry["kind"] != "review":
+                continue
+            for sibling_id in entry["action_review_ids"]:
+                if sibling_id in known:
+                    continue
+                known.add(sibling_id)
+                try:
+                    sibling = store.get_review(sibling_id)
+                except LookupError:
+                    continue
+                if sibling["status"] == "pending" or not sibling["reviewed_at"]:
+                    continue
+                row = history_entry("review", sibling_id, sibling["decision"], sibling["reviewed_at"],
+                                    sibling["status"], sibling["reviewer"], sibling["reason"])
+                row.update({key: entry.get(key) for key in ("action_group_id", "signal_description", "signal_name")})
+                related[sibling_id] = row
+        history["related_action_entries"] = list(related.values())
+        return history
+
+    @app.post("/api/reviews/{review_id}/actions")
+    def prepare_action_reviews(review_id: str):
+        parent = review_response(review_id)
+        decision = parent["decision"]
+        if decision.get("review_scope") == "action_option":
+            raise HTTPException(409, "Action option reviews do not contain further options.")
+        points = decision.get("action_points")
+        if not points:
+            event_id = decision["event_id"]
+            if event_id.startswith("MAN-"):
+                try:
+                    event = load_signal(store, event_id).get("analysis") or {}
+                except LookupError:
+                    event = {}
+            else:
+                run = store.latest_run() or {}
+                event = next((row for row in run.get("events", []) if row["review_id"] == review_id), {})
+            points = action_points(event.get("action_items", [])) if event.get("review_id") == review_id else []
+        if not decision.get("signal_description"):
+            event_id = decision["event_id"]
+            if event_id.startswith("MAN-"):
+                try:
+                    signal = load_signal(store, event_id)
+                    decision["signal_description"] = display_name(signal.get("description") or signal.get("evidence_excerpt"))
+                except LookupError:
+                    pass
+            else:
+                run = store.latest_run() or {}
+                event = next((row for row in run.get("events", []) if row["review_id"] == review_id), None)
+                if event:
+                    decision["signal_description"] = replay_signal_description(event)
+        return {"actions": open_action_reviews(store, parent, points)}
 
     @app.get("/api/reviews/{review_id}")
     def get_review(review_id: str):

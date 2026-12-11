@@ -4,6 +4,8 @@ from dataclasses import asdict
 from datetime import datetime
 
 from .dataset import read_pack
+from .display import replay_signal_description, replay_signal_name
+from .playbook import action_points
 from .pipeline import IST, SimulatedEligibility, evaluate_event
 from .reviews import register_decision
 from .workflow import build_recommendation_graph
@@ -30,7 +32,8 @@ def run_eligible_demo(root, store):
     event = evaluate_event(*key, visible, as_of, sheets, build_recommendation_graph(), DEMO_AUDIENCE,
                            simulated_eligibility=DEMO_ELIGIBILITY)
     event["decision"]["event_id"] = "SIMULATED/" + event["decision"]["event_id"]
-    event["review_id"] = register_decision(store, event["decision"], {
+    event["review_id"] = register_decision(store, {**event["decision"], "signal_name": replay_signal_name(event), "signal_description": replay_signal_description(event),
+        "action_points": action_points(event["action_items"])}, {
         "source": "simulated_eligibility_demo", "as_of": as_of.isoformat(),
         "audience": DEMO_AUDIENCE, "eligibility": asdict(DEMO_ELIGIBILITY),
     })

@@ -41,7 +41,7 @@ export function SignalCard({ view, selected }: { view: SignalView; selected: boo
           <div className={styles.badges}>
             <StatusBadge tone={view.status.tone} title={view.status.detail}>{view.status.label}</StatusBadge>
             <StatusBadge tone={view.evidenceStatus.tone} title={view.evidenceStatus.detail}>{view.evidenceStatus.label}</StatusBadge>
-            {offer.triggerId && <StatusBadge tone={offer.triggerId === 'UNMATCHED' ? 'neutral' : 'info'}>{offer.triggerId === 'UNMATCHED' ? 'No supported trigger' : offer.triggerId}</StatusBadge>}
+            {offer.triggerId && <StatusBadge tone={offer.triggerId === 'UNMATCHED' ? 'neutral' : 'info'}>{offer.triggerId === 'UNMATCHED' ? 'Non Relevant' : offer.triggerId}</StatusBadge>}
             <ProvenanceChip value={view.hasReal ? 'REAL' : 'SYNTHETIC'} />
           </div>
           <div className={styles.foot}>

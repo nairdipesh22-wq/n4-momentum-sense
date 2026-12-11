@@ -574,3 +574,62 @@ details[open] > .findingSummary::after { transform: rotate(225deg); }
   height: 1rem;
   accent-color: var(--color-accent-strong);
 }
+
+.historyActions { display: grid; gap: var(--space-1); margin: 0; padding-left: var(--space-3); }
+.historyActions small { text-transform: capitalize; color: var(--color-text-muted); }
+
+
+.actionReviewSubject, .historyMeta, .historyToolbar, .historyFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.actionReviewSubject { padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-accent-soft); }
+.actionReviewSubject > span:first-child { font-size: var(--text-xs); text-transform: capitalize; }
+.actionReviewProgress ol { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.actionReviewProgress li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.actionReviewProgress li[aria-current="step"] { background: var(--color-accent-soft); }
+.historyToolbar {
+  justify-content: space-between;
+  padding: var(--space-2);
+  background: var(--color-surface-sunken);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+.historyToolbar small { color: var(--color-ink-700); padding-right: var(--space-2); }
+.historyGroup { display: grid; gap: var(--space-3); min-width: 0; }
+.historyGroup h2 { margin: 0; }
+.historyGroup > h2 { font-size: var(--text-base); color: var(--color-ink-700); }
+.historyCard { padding: var(--space-4); overflow-wrap: anywhere; }
+.historyCard > header { flex-wrap: wrap; }
+.historyByline, .historyOptions { font-size: var(--text-sm); color: var(--color-ink-700); }
+.historyOptions summary { cursor: pointer; padding-block: var(--space-1); }
+.historyComment {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+}
+.historyComment p { margin: var(--space-1) 0 0; white-space: pre-wrap; }
+
+.historySignalGroup { min-width: 0; border-left: 3px solid var(--color-accent); }
+.historyDescription { margin: 0 0 var(--space-3); color: var(--color-ink-700); line-height: 1.5; overflow-wrap: anywhere; }
+.historyActionGroup { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap: var(--space-3); }
+.historyActionGroup .historyCard { box-shadow: none; background: var(--color-bg); }
+.historyActionGroup .historyCard h2 { font-size: var(--text-base); }
+
+.tableWrap { overflow-x: auto; }
+.recordTable { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.recordTable th, .recordTable td { text-align: left; padding: var(--space-2); border-bottom: var(--border); vertical-align: top; }
+.recordTable th { color: var(--color-text-muted); font-weight: var(--weight-semibold); }

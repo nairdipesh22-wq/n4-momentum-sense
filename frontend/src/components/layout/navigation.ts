@@ -1,4 +1,4 @@
-import { CalendarDays, Compass, Radar, ClipboardPlus, History, LayoutDashboard, TrendingUp, type LucideIcon } from 'lucide-react';
+import { CalendarDays, Radar, ClipboardPlus, History, LayoutDashboard, TrendingUp, type LucideIcon } from 'lucide-react';
 
 import { demoMode } from '../../services/nxt24';
 
@@ -13,6 +13,5 @@ export const NAV_ITEMS: NavItem[] = [
     { path: '/manual-signals', label: 'Manual Signals', subtitle: 'Drop a Clue', stage: 'Sense', description: 'Saved evidence', icon: ClipboardPlus },
     { path: '/cultural-events', label: 'Cultural Events', subtitle: 'On the Roast Calendar', stage: 'Plan', description: 'Regional calendar', icon: CalendarDays },
   ] : []),
-  { path: '/decision-studio', label: 'Decision Studio', subtitle: 'Pick Your Play', stage: 'Decide', description: 'Actions and guardrails', icon: Compass },
   { path: '/history', label: 'History', subtitle: 'The Brew Log', stage: 'Record', description: 'Decisions taken', icon: History },
 ];

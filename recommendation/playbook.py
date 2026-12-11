@@ -39,6 +39,12 @@ def resolve_playbook(sheets, trigger_id):
     return trigger, options
 
 
+def action_points(items):
+    """Action statements with their cost estimate, kept on a review so History can show them."""
+    return [{"action_id": item["action_id"], "role": item["role"], "name": item["name"],
+             "total_cost_inr": item["total_cost_inr"]} for item in items]
+
+
 def action_item(role, action, audience, status, checks=()):
     cost = estimate(action, audience)
     return {

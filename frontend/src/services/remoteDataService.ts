@@ -1,7 +1,7 @@
 import type { DataService } from './dataService';
 import { mockDataService } from './mockDataService';
-import { currentReplay } from './nxt24';
-import type { Offer, Signal, SignalChannel } from '../types';
+import { api, currentReplay } from './nxt24';
+import type { BudgetsFile, CampaignCalendarFile, CompetitorsFile, Offer, Signal, SignalChannel } from '../types';
 
 const channels: Record<string, SignalChannel> = { Emails: 'email', SMS: 'sms', WhatsApp: 'whatsapp' };
 const names = (value: string) => value.split(',').map(name => name.trim()).filter(Boolean);
@@ -63,9 +63,15 @@ async function currentSignals() {
     offers: {...offers, _meta: {...offers._meta, asOf: run.as_of}, offers: mappedOffers} };
 }
 
+/** Budget, campaign calendar and competitor brands are read from the workbook on every call. */
+const workbookReference = () => api<{budgets: BudgetsFile; calendar: CampaignCalendarFile; competitors: CompetitorsFile}>('/api/workbook/reference');
+
 export const remoteDataService: DataService = {
   ...mockDataService,
   kind: 'remote',
   getSignals: async () => (await currentSignals()).signals,
   getOffers: async () => (await currentSignals()).offers,
+  getBudgets: async () => (await workbookReference()).budgets,
+  getCampaignCalendar: async () => (await workbookReference()).calendar,
+  getCompetitors: async () => ({...(await mockDataService.getCompetitors()), brands: (await workbookReference()).competitors.brands}),
 };

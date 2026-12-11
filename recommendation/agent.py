@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Mapping
 from typing import Any
+from .display import action_role_label
 
 Selector = Callable[[dict[str, Any]], Mapping[str, Any]]
 VALID_STATUSES = {"allowed", "blocked", "needs_data"}
@@ -85,7 +86,7 @@ def decide(packet: Mapping[str, Any], selector: Selector | None = None) -> dict[
             )
         else:
             justification = (
-                f"Select {chosen['action_id']}, the highest-priority eligible {chosen['role']} action. "
+                f"Select {chosen['action_id']}, the highest-priority eligible {action_role_label(chosen['role'])}. "
                 f"The upstream estimate is ₹{chosen['total_cost_inr']:,}."
             )
 

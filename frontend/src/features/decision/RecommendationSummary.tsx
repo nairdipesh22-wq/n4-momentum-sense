@@ -1,5 +1,5 @@
 import { ShieldAlert, Cpu } from 'lucide-react';
-import { StatusBadge, type BadgeTone } from '../../components/ui';
+import { CostEstimate, StatusBadge, type BadgeTone } from '../../components/ui';
 import { formatInr } from '../../utils';
 import type { DecisionResult, OutcomeKind } from './engine';
 import { fmtDate } from './engine/time';
@@ -7,7 +7,7 @@ import styles from './RecommendationSummary.module.css';
 
 const KIND: Record<OutcomeKind, { label: string; tone: BadgeTone }> = {
   recommend: { label: 'Recommended action', tone: 'ok' },
-  recommend_alternative: { label: 'Recommended: alternative action', tone: 'info' },
+  recommend_alternative: { label: 'Recommended: second action', tone: 'info' },
   hold_monitor: { label: 'Hold / Monitor (Do Nothing)', tone: 'warn' },
 };
 
@@ -38,7 +38,7 @@ export function RecommendationSummary({ result }: { result: DecisionResult }) {
         <div><dt>Matched trigger</dt><dd>{result.triggerMatch.trigger ? <><code>{result.triggerMatch.trigger.id}</code> {result.triggerMatch.trigger.name}</> : 'None'}</dd></div>
         <div><dt>Library default / alternative</dt><dd>{libraryActions.defaultId ?? 'n/a'} / {libraryActions.alternativeId ?? 'n/a'}</dd></div>
         {recommended && <div><dt>Estimated audience</dt><dd>{recommended.audience.audience.toLocaleString('en-IN')} members</dd></div>}
-        {recommended && <div><dt>Estimated cost</dt><dd>{formatInr(recommended.cost.totalInr)}</dd></div>}
+        {recommended && <div><dt>Estimated cost</dt><dd><CostEstimate variant="highlight">{formatInr(recommended.cost.totalInr)}</CostEstimate></dd></div>}
         <div><dt>Confidence</dt><dd>{confidence.level}</dd></div>
       </dl>
       <p className={styles.gate}><ShieldAlert size={14} aria-hidden /> This is a recommendation only. A person must review and approve it before anything is drafted or launched.</p>

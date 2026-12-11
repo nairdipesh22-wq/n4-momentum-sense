@@ -1,15 +1,22 @@
 import { ArrowUpRight, Check, ClipboardCheck, FlaskConical, Info, ImageOff, X } from 'lucide-react';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Card, PageHeader, StatusBadge } from '../components/ui';
-import { api, backendUrl, currentReplay, defaultDay, rerun, type ActionItem, type Event, type Finding, type Replay, type Review } from '../services/nxt24';
+import { Card, CostEstimate, PageHeader, StatusBadge } from '../components/ui';
+import { api, backendUrl, currentReplay, defaultDay, rerun, type ActionItem, type ActionPoint, type Event, type Finding, type Replay, type Review } from '../services/nxt24';
 import s from './Connected.module.css';
+import { useAsync } from '../hooks';
 import studio from './DecisionStudioPage.module.css';
 
 export const money = (amount: number) => new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2}).format(amount);
 export const ist = (value: string) => new Date(value).toLocaleString('en-IN', {timeZone:'Asia/Kolkata'});
 export const field = (data: FormData, key: string) => String(data.get(key) ?? '');
 export const errorText = (error: unknown) => error instanceof Error ? error.message : String(error);
+
+export function actionRoleLabel(role: string) {
+  if (role === 'default') return 'First action';
+  if (role === 'alternative') return 'Second action';
+  return role === 'monitor' ? 'Monitor' : role;
+}
 
 type ActionPreview = NonNullable<Finding['action_preview']>[number];
 
@@ -18,7 +25,7 @@ export function ActionEstimate({item}: {item: ActionPreview}) {
   if (!cost) return <span>Estimate unavailable</span>;
   const base = (cost.fixed ?? 0) + (cost.sends ?? 0) + (cost.rewards ?? 0);
   return <span className={s.inlineEstimate}>
-    Cost estimate - (<strong>{money(base)}</strong>)
+    Cost estimate - (<CostEstimate>{money(base)}</CostEstimate>)
     {!!cost.media && <> · {money(cost.media)} media budget · {money(base + cost.media)} including media</>}
   </span>;
 }
@@ -29,8 +36,8 @@ export function ActionPreviews({items}: {items?: ActionPreview[]}) {
   return <section className={s.actionPreview}>
     <h3>Action options</h3>
     {audience !== undefined && <small>Planning audience {audience.toLocaleString('en-IN')}</small>}
-    <ul>{items.map(item => <li key={item.role}>
-      <span><small>{item.role}</small><strong>{item.action_id} · {item.name}</strong></span>
+    <ul>{items.map(item => <li key={actionRoleLabel(item.role)}>
+      <span><small>{actionRoleLabel(item.role)}</small><strong>{item.action_id} · {item.name}</strong></span>
       <ActionEstimate item={item} />
     </li>)}</ul>
   </section>;
@@ -41,7 +48,7 @@ const costLabels: Record<string, string> = {fixed: 'Fixed cost', sends: 'Messagi
 export function Options({items}: {items: ActionItem[]}) {
   return <div className={s.grid}>{items.map(item => <article className={s.optionCard} key={item.role + item.action_id}>
     <StatusBadge tone={item.status === 'allowed' ? 'ok' : item.status === 'blocked' ? 'risk' : 'neutral'}>
-      {item.role} · {item.status.replaceAll('_', ' ')}
+      {actionRoleLabel(item.role)} · {item.status.replaceAll('_', ' ')}
     </StatusBadge>
     <h3>{item.action_id} · {item.name} · <ActionEstimate item={item} /></h3>
     {item.estimated_audience !== undefined && <small>Planning audience {item.estimated_audience.toLocaleString('en-IN')}</small>}
@@ -68,10 +75,13 @@ function FeedbackProvenance({monitoringOnly}: {monitoringOnly: boolean}) {
   </details>;
 }
 
-export function ReviewPanel({id, monitoringOnly = false, decisionFooter = false}: {
+export function ReviewPanel({id, monitoringOnly = false, decisionFooter = false, action, onRecorded, title = 'Review and feedback'}: {
   id: string;
   monitoringOnly?: boolean;
   decisionFooter?: boolean;
+  action?: ActionPoint;
+  onRecorded?: (review: Review) => void;
+  title?: string;
 }) {
   const decisionFormId = useId();
   const [review, setReview] = useState<Review>();
@@ -83,22 +93,43 @@ export function ReviewPanel({id, monitoringOnly = false, decisionFooter = false}
     api<Review>(path).then(value => { if (active) setReview(value); }, error => { if (active) setError(errorText(error)); });
     return () => { active = false; };
   }, [path]);
-  async function submit(e: FormEvent<HTMLFormElement>, mode: 'decision' | 'feedback') {
+  // One submission records the decision and, when anything was filled in, the feedback.
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
     const number = (key: string) => field(form, key) === '' ? null : Number(field(form, key));
-    const payload = mode === 'decision'
-      ? {status: field(form,'status'), reviewer: decisionFooter ? 'Roast Republic workspace' : field(form,'reviewer'),
-        reason: field(form, decisionFooter ? 'comments' : 'reason')}
-      : {provenance: field(form,'provenance'), actual_spend: number('spend'), engagement_change_pct: number('engagement'),
-        clicks: number('clicks'), conversions: number('conversions'), comments: field(form,'comments')};
+    const comments = field(form, 'comments').trim();
+    const status = field(form, 'status');
+    if (action && !comments) {
+      setError('Enter a comment before submitting your response.');
+      return;
+    }
+    const provenance = decisionFooter ? 'simulated' : field(form, 'provenance');
+    const measures = {actual_spend: number('spend'), engagement_change_pct: number('engagement'),
+      clicks: number('clicks'), conversions: number('conversions')};
+    const hasFeedback = !!comments || Object.values(measures).some(value => value !== null);
+    if (provenance === 'measured' && status !== 'approved') {
+      setError('Measured feedback requires an approved recommendation. Approve it, or choose Simulated.');
+      return;
+    }
+    const decision = {status, reviewer: decisionFooter ? 'Roast Republic workspace' : field(form, 'reviewer'),
+      reason: decisionFooter ? comments : field(form, 'reason')};
     setBusy(true); setError('');
-    try { setReview(await api<Review>(path + '/' + mode, payload)); } catch (error) {setError(errorText(error));} finally {setBusy(false);}
+    try {
+      const saved = await api<Review>(path + '/decision', decision);
+      setReview(saved);
+      if (action) onRecorded?.(saved);
+      else if (hasFeedback) setReview(await api<Review>(path + '/feedback', {provenance, comments, ...measures}));
+    } catch (error) {setError(errorText(error));} finally {setBusy(false);}
   }
-  return <Card title={<span className={s.reviewTitle}><span className={s.reviewIcon}><ClipboardCheck size={19} aria-hidden /></span>Review and feedback</span>}
+  return <Card title={<span className={s.reviewTitle}><span className={s.reviewIcon}><ClipboardCheck size={19} aria-hidden /></span>{title}</span>}
     className={s.reviewPanel}
     action={<Link className={s.reviewHistoryLink} to="/history">Decision History <ArrowUpRight size={14} aria-hidden /></Link>}>
     <div className={s.reviewContent}>
+      {action && <div className={s.actionReviewSubject}><span>{actionRoleLabel(action.role)}</span>
+        <strong>{action.action_id} · {action.name}</strong>
+        <CostEstimate>{money(action.total_cost_inr)}</CostEstimate>
+      </div>}
       {error && <p className={s.reviewError} role="alert">{error}</p>}
       {!review ? !error && <p role="status">Loading review…</p> : <>
         <div className={s.reviewStatus} data-status={review.status} aria-live="polite">
@@ -106,57 +137,90 @@ export function ReviewPanel({id, monitoringOnly = false, decisionFooter = false}
             {review.status === 'pending' ? 'Awaiting decision' : review.status.replaceAll('_', ' ')}
           </StatusBadge>
           {review.reviewer && <span className={s.reviewByline}>{review.reviewer}</span>}
-          {monitoringOnly && <span className={s.reviewNotice}><Info size={15} aria-hidden /> Approval confirms monitoring only.</span>}
+          {(action || monitoringOnly) && <span className={s.reviewNotice}><Info size={15} aria-hidden />
+            {action ? 'This response is about the action option.' : 'Approval confirms monitoring only.'}
+          </span>}
           {review.reason && <p>{review.reason}</p>}
         </div>
-        {!decisionFooter && review.status === 'pending' && <form className={s.reviewForm} onSubmit={e => void submit(e,'decision')}>
-          <h3>Review decision</h3>
+        {review.status === 'pending' && !decisionFooter && <form id={decisionFormId} className={s.reviewForm} onSubmit={e => void submit(e)}>
           <div className={s.reviewFields}>
             <label>Reviewer<input name="reviewer" required maxLength={120} /></label>
             <label>Reason<input name="reason" maxLength={2000} /></label>
+            <label>Actual spend (₹)<input name="spend" type="number" min="0" step="0.01" /></label>
+            <label>Engagement change (%)<input name="engagement" type="number" min="-100" step="any" /></label>
+            <label>Clicks<input name="clicks" type="number" min="0" /></label>
+            <label>Conversions<input name="conversions" type="number" min="0" /></label>
           </div>
+          <label>Comment or measurement source<textarea name="comments" maxLength={2000} /></label>
+          <FeedbackProvenance monitoringOnly={monitoringOnly} />
           <div className={s.reviewFormActions}>
             <button name="status" value="approved" disabled={busy}>{monitoringOnly ? 'Approve monitoring' : 'Approve'}</button>
             <button name="status" value="rejected" disabled={busy}>Reject</button>
             <button name="status" value="changes_requested" disabled={busy}>Request changes</button>
           </div>
         </form>}
-        {(!decisionFooter || review.status === 'pending') && <form id={decisionFormId} className={s.reviewForm}
-          onSubmit={e => void submit(e, decisionFooter ? 'decision' : 'feedback')}>
-          {!decisionFooter && <>
-            <h3>Feedback</h3>
-            <div className={s.reviewFields}>
-              <label>Actual spend (₹)<input name="spend" type="number" min="0" step="0.01" /></label>
-              <label>Engagement change (%)<input name="engagement" type="number" min="-100" step="any" /></label>
-              <label>Clicks<input name="clicks" type="number" min="0" /></label>
-              <label>Conversions<input name="conversions" type="number" min="0" /></label>
-            </div>
-          </>}
-          <label>Comment or measurement source
-            <textarea name="comments" maxLength={2000} required={decisionFooter}
-              aria-describedby={decisionFooter ? decisionFormId + '-hint' : undefined} />
-          </label>
-          {!decisionFooter && <FeedbackProvenance monitoringOnly={monitoringOnly} />}
-          {decisionFooter && <small id={decisionFormId + '-hint'}>A comment is required when rejecting.</small>}
-          {!decisionFooter && <div className={s.reviewFormActions}>
-            <span role="status">{review.feedback.length} saved feedback entries</span>
-            <button type="submit" disabled={busy}>Record feedback</button>
-          </div>}
+        {review.status === 'pending' && decisionFooter && <form id={decisionFormId} className={s.reviewForm} onSubmit={e => void submit(e)}>
+          <label>Comment<textarea name="comments" maxLength={2000} required
+            aria-describedby={decisionFormId + '-hint'} /></label>
+          <small id={decisionFormId + '-hint'}>{action ? 'Add a comment for this action before continuing.' : 'A comment is required when rejecting.'}</small>
         </form>}
-        {decisionFooter && <div className={s.dispositionActions}>
+        {review.status !== 'pending' && !!review.feedback.length && <div className={s.reviewForm}>
+          <h3>Feedback recorded</h3>
+          <ul className={s.feedbackList}>{review.feedback.map(item =>
+            <li key={item.id}><small>{new Date(item.recorded_at).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})} IST</small> {item.comments}</li>)}</ul>
+        </div>}
+        {decisionFooter && review.status === 'pending' && <div className={s.dispositionActions}>
           <div className={s.reviewFooterButtons}>
-            <button type="submit" form={decisionFormId} className={s.rejectFinding} name="status" value="rejected" disabled={busy || review.status !== 'pending'}>
+            <button type="submit" form={decisionFormId} className={s.rejectFinding} name="status" value="rejected" disabled={busy}>
               <X size={18} aria-hidden /> Reject
             </button>
-            <button type="submit" form={decisionFormId} className={s.acceptFinding} name="status" value="approved" formNoValidate disabled={busy || review.status !== 'pending'}>
+            <button type="submit" form={decisionFormId} className={s.acceptFinding} name="status" value="approved" formNoValidate={!action} disabled={busy}>
               <Check size={18} aria-hidden /> Accept
             </button>
           </div>
-          {review.status !== 'pending' && <span>Decision already recorded.</span>}
         </div>}
       </>}
     </div>
   </Card>;
+}
+
+type ActionReview = ActionPoint & {review_id: string; status: string};
+
+export function ActionReviewSequence({id, monitoringOnly = false, decisionFooter = false, keepCampaignApproval = false}: {
+  id: string;
+  monitoringOnly?: boolean;
+  decisionFooter?: boolean;
+  keepCampaignApproval?: boolean;
+}) {
+  const result = useAsync(() => api<{actions: ActionReview[]}>(
+    '/api/reviews/' + encodeURIComponent(id) + '/actions', undefined, 'POST',
+  ), [id]);
+  const [completed, setCompleted] = useState<Record<string, string>>({});
+  if (result.status === 'loading') return <p role="status">Loading action reviews…</p>;
+  if (result.status === 'error') return <p role="alert">{result.error.message}</p>;
+  const entries = result.data.actions;
+  if (!entries.length) return <ReviewPanel id={id} monitoringOnly={monitoringOnly} decisionFooter={decisionFooter} />;
+  const status = (entry: ActionReview) => completed[entry.review_id] ?? entry.status;
+  const next = entries.find(entry => status(entry) === 'pending');
+  const done = entries.filter(entry => status(entry) !== 'pending').length;
+  return <div className={s.stack}>
+    <Card className={s.actionReviewProgress} title="Action responses"
+      subtitle={`${done} of ${entries.length} recorded`}>
+      <ol>
+        {entries.map(entry => <li key={entry.review_id} aria-current={entry === next ? 'step' : undefined}>
+          <span>{actionRoleLabel(entry.role)} · {entry.action_id} · {entry.name}</span>
+          <StatusBadge tone={status(entry) === 'approved' ? 'ok' : status(entry) === 'rejected' ? 'risk' : 'neutral'}>
+            {entry === next ? 'In review' : status(entry) === 'pending' ? 'Waiting' : status(entry).replaceAll('_', ' ')}
+          </StatusBadge>
+        </li>)}
+      </ol>
+    </Card>
+    {next && <ReviewPanel key={next.review_id} id={next.review_id} action={next} decisionFooter
+      onRecorded={review => setCompleted(previous => ({...previous, [review.review_id]: review.status}))}
+      title={`Review and feedback · ${actionRoleLabel(next.role)}`} />}
+    {!next && <p role="status">All action responses recorded. <Link to="/history">View Decision History</Link></p>}
+    {!next && keepCampaignApproval && <ReviewPanel id={id} title="Campaign approval" />}
+  </div>;
 }
 
 function EvidencePoster({id}: {id: string}) {
@@ -179,10 +243,10 @@ export function EventDetails({event, decisionFooter = false}: {event: Event; dec
   return <div className={s.stack}>
     <Card className={s.decisionSummary} title={event.brand + ' · ' + event.offer_id}
       action={<StatusBadge tone={decision.status === 'recommend' ? 'ok' : 'warn'}>{decision.action_id} · {decision.status === 'recommend' ? 'Recommend' : 'Monitor'}</StatusBadge>}>
-      <p className={s.decisionMeta}>{decision.trigger_id === 'UNMATCHED' ? 'No supported trigger' : decision.trigger_id}</p>
+      <p className={s.decisionMeta}>{decision.trigger_id === 'UNMATCHED' ? 'Non Relevant' : decision.trigger_id}</p>
       <p className={s.decisionRationale}>{decision.justification}</p>
       <dl className={s.decisionMetrics}>
-        <div><dt>Selected cost</dt><dd>{money(decision.total_cost_inr)}</dd></div>
+        <div><dt>Selected cost</dt><dd><CostEstimate variant="highlight">{money(decision.total_cost_inr)}</CostEstimate></dd></div>
         <div><dt>Approval</dt><dd>{decision.approval_status.replaceAll('_', ' ')}</dd></div>
       </dl>
       {decision.required_approver && <p>Required approver · {decision.required_approver}</p>}
@@ -207,7 +271,8 @@ export function EventDetails({event, decisionFooter = false}: {event: Event; dec
         </div>
       </div>
     </Card>
-    {event.review_id && <ReviewPanel key={event.review_id} id={event.review_id} decisionFooter={decisionFooter} />}
+    {event.review_id && <ActionReviewSequence key={event.review_id} id={event.review_id}
+      decisionFooter={decisionFooter} keepCampaignApproval={!decisionFooter && decision.status === 'recommend'} />}
   </div>;
 }
 

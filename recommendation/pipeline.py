@@ -20,8 +20,9 @@ from .trigger_mapping import (
 from .workflow import configured_recommendation_graph, engine_identity
 from .insights import signal_summary
 from .reviews import review_snapshot
+from .display import replay_signal_description, replay_signal_name
 from .store import as_store
-from .playbook import action_item, estimate, resolve_playbook
+from .playbook import action_item, action_points, estimate, resolve_playbook
 
 IST = ZoneInfo("Asia/Kolkata")
 log = logging.getLogger("uvicorn.error").getChild("nxt24")
@@ -311,7 +312,8 @@ def run_replay(root: Path, store, as_of: datetime, audience: int, selector=None)
                              "messages": sum(len(e["evidence"]) for e in events)}}
         reviews = []
         for event in events:
-            event["review_id"], snapshot = review_snapshot(event["decision"], {
+            event["review_id"], snapshot = review_snapshot({**event["decision"], "signal_name": replay_signal_name(event), "signal_description": replay_signal_description(event),
+                "action_points": action_points(event["action_items"])}, {
                 "source": "workbook_replay", "as_of": result["as_of"], "audience": audience,
                 "action_items": event["action_items"],
             })

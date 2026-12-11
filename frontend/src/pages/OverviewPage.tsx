@@ -14,7 +14,7 @@ import {
 import { useEffect, useState } from 'react';
 import { DemoScenarios } from '../features/demo/DemoScenarios';
 import { markStep } from '../features/demo/journey';
-import { api, demoMode, refreshLatestReplay, type CulturalCalendar, type TrendingSnapshot } from '../services/nxt24';
+import { api, demoMode, refreshLatestReplay, type CulturalCalendar, type ManualSignal, type TrendingSnapshot } from '../services/nxt24';
 import { useDataService } from '../services';
 import { useAsync, type AsyncState } from '../hooks';
 import { useLiveScan } from '../hooks/useLiveScan';
@@ -33,8 +33,11 @@ export function OverviewPage() {
   const loadOverview = () =>
     Promise.all([service.getSignals(), service.getOffers(), service.getCompetitors(), service.getBudgets(), service.getCampaignCalendar()]);
   const loadCulture = () => demoMode ? Promise.resolve(null) : api<CulturalCalendar>('/api/cultural-events');
+  const loadManual = (): Promise<ManualSignal[]> => demoMode ? Promise.resolve([]) :
+    api<{signals: ManualSignal[]}>('/api/manual-signals').then(result => result.signals);
+  const initialManual = useAsync(loadManual, []);
   const initialOverview = useAsync(loadOverview, [service]);
-  const {state: live, refresh: refreshLive} = useLiveScan();
+  const {state: live, refresh: refreshLive, refreshSaved} = useLiveScan();
   const initialTrending = useAsync(() => demoMode ? Promise.resolve(null) :
     api<TrendingSnapshot>('/api/trending/latest'), []);
   const initialCulture = useAsync(loadCulture, []);
@@ -42,11 +45,42 @@ export function OverviewPage() {
     overview?: Awaited<ReturnType<typeof loadOverview>>;
     trending?: TrendingSnapshot;
     cultural?: CulturalCalendar | null;
+    manual?: ManualSignal[];
   }>({});
   const [sensing, setSensing] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<Date>();
+  // Re-reads everything the headline counters show. Each source keeps its last value if its read fails.
+  // The replay is cached in the browser, so it is re-fetched explicitly.
+  async function refreshMetrics() {
+    const [overview, trendingNow, cultureNow, manualNow] = await Promise.allSettled([
+      refreshLatestReplay().then(loadOverview),
+      api<TrendingSnapshot>('/api/trending/latest'),
+      loadCulture(),
+      loadManual(),
+      refreshSaved(),
+    ]);
+    setLatest(previous => ({
+      overview: overview.status === 'fulfilled' ? overview.value : previous.overview,
+      trending: trendingNow.status === 'fulfilled' ? trendingNow.value : previous.trending,
+      cultural: cultureNow.status === 'fulfilled' ? cultureNow.value : previous.cultural,
+      manual: manualNow.status === 'fulfilled' ? manualNow.value : previous.manual,
+    }));
+    setUpdatedAt(new Date());
+  }
+  useEffect(() => {
+    if (demoMode) return;
+    const refreshWhenVisible = () => { if (document.visibilityState === 'visible') void refreshMetrics(); };
+    const timer = window.setInterval(refreshWhenVisible, 30000);
+    window.addEventListener('focus', refreshWhenVisible);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refreshWhenVisible); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [senseMessage, setSenseMessage] = useState('');
   const state = latest.overview ? sectionState({status: 'fulfilled', value: latest.overview}) : initialOverview;
   const cultural = latest.cultural ? sectionState({status: 'fulfilled', value: latest.cultural}) : initialCulture;
+  const manualState = latest.manual ? sectionState({status: 'fulfilled', value: latest.manual }) : initialManual;
+  const manualSignals = manualState.status === 'ready' ? manualState.data : undefined;
+  useEffect(() => { if (state.status === 'ready' && !updatedAt) setUpdatedAt(new Date()); }, [state.status]);
 
   const trending = latest.trending ? sectionState({status: 'fulfilled', value: latest.trending}) : initialTrending;
   async function sense() {
@@ -85,7 +119,7 @@ export function OverviewPage() {
           <p className={styles.heroDescription}>Monitor competitor moves, market trends and cultural moments.</p>
         </div>
         <div className={styles.heroActions}>
-          <Link to="/decision-studio" className={styles.heroLink}>Open Decision Studio <ArrowUpRight size={16} aria-hidden /></Link>
+          <Link to="/history" className={styles.heroLink}>Open History <ArrowUpRight size={16} aria-hidden /></Link>
           {!demoMode && <button type="button" className={styles.senseButton}
             disabled={sensing} onClick={() => void sense()}>
             {sensing ? <LoaderCircle size={18} className={styles.senseSpinner} aria-hidden /> : <Radar size={18} aria-hidden />}
@@ -95,6 +129,8 @@ export function OverviewPage() {
       </header>
       {(sensing || senseMessage) && <p className={styles.senseStatus} role="status">{sensing ? 'Refreshing signals, search trends and cultural events…' : senseMessage}</p>}
       <OverviewHeadlineCards offers={state.status === 'ready' ? state.data[1].offers : undefined}
+        manual={manualSignals}
+        records={state.status === 'ready' && manualSignals ? state.data[0].signals.length + manualSignals.length : undefined}
         offersUnavailable={state.status === 'error'} live={live} cultural={cultural} trending={trending} />
       <DataState state={state}>
         {([signalsFile, offersFile, competitorsFile, budgetsFile, calendarFile]) => {
@@ -114,8 +150,9 @@ export function OverviewPage() {
 
               <section className={styles.overviewSection} aria-labelledby="replay-metrics">
               <h2 id="replay-metrics">Workbook replay metrics</h2>
+              {updatedAt && <small className={styles.muted}>Updated {updatedAt.toLocaleTimeString('en-IN', {timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'})} IST · refreshes every 30 seconds and on focus</small>}
               <Grid min={13}>
-                <StatTile to={demoMode ? "/signals" : "/manual-signals"} icon={<Inbox size={18} />} label="Signal records" value={signals.length}
+                <StatTile to={demoMode ? "/signals" : "/signal-records"} icon={<Inbox size={18} />} label="Signal records" value={signals.length + (manualSignals?.length ?? 0)}
                   hint={byChannel.map(c => `${c.messages} ${CHANNEL_LABEL[c.channel]}`).join(' · ')} />
                 <StatTile to={demoMode ? "/signals" : "/manual-signals"} icon={<Layers size={18} />} label="Unique competitor offers" value={offers.length}
                   hint={`${multi} seen in more than one message`} />

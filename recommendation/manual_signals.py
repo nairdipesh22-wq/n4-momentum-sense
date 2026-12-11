@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .live_comparison import infer_trigger
 from .pipeline import evaluate_event
+from .display import display_name
+from .playbook import action_points
 from .reviews import register_decision
 
 
@@ -81,7 +83,8 @@ def analyze_manual(store, signal_id, sheets, graph, as_of, audience):
         "The replay text rules proposed this trigger." if event["decision"]["trigger_id"] != "UNMATCHED" else basis
     )
     event["as_of"] = as_of.isoformat()
-    event["review_id"] = register_decision(store, event["decision"], {
+    event["review_id"] = register_decision(store, {**event["decision"], "signal_name": display_name(signal["title"]), "signal_description": display_name(signal["description"] or source_text),
+        "action_points": action_points(event["action_items"])}, {
         "source": "manual_signal", "signal_id": signal_id, "as_of": event["as_of"],
         "audience": audience, "action_items": event["action_items"],
     })

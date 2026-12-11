@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-
 import { AppShell } from './components/layout';
 import { DataServiceProvider } from './services';
 import { demoMode } from './services/nxt24';
+import { SignalRecordsPage } from './pages/SignalRecordsPage';
 
 // Route-level code splitting keeps Recharts out of the initial bundle.
 const OverviewPage = lazy(() => import('./pages/OverviewPage').then(m => ({ default: m.OverviewPage })));
@@ -39,6 +40,7 @@ export default function App() {
                 <Route path="/live-watch" element={<LiveWatchPage />} />
                 <Route path="/manual-signals" element={<ManualSignalsPage />} />
                 <Route path="/cultural-events" element={<CulturalPage />} />
+                <Route path="/signal-records" element={<SignalRecordsPage />} />
               </>}
               <Route path="*" element={<Navigate to="/overview" replace />} />
             </Route>

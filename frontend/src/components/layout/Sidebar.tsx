@@ -1,5 +1,5 @@
 import { Coffee } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { NAV_ITEMS } from './navigation';
 import { demoMode } from '../../services/nxt24';
 import styles from './Sidebar.module.css';
@@ -7,13 +7,13 @@ import styles from './Sidebar.module.css';
 export function Sidebar() {
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.brand}>
+      <Link to="/overview" className={styles.brand} aria-label="Momentum Sense home">
         <span className={styles.mark}><Coffee size={20} /></span>
         <div className={styles.brandText}>
           <span className={styles.appName}>Momentum Sense</span>
           <span className={styles.workspace}>Roast Republic</span>
         </div>
-      </div>
+      </Link>
       <nav className={styles.nav} aria-label="Primary">
         {NAV_ITEMS.map(({ path, label, subtitle, icon: Icon }) => (
           <NavLink key={path} to={path} aria-label={label} className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`} title={label}>

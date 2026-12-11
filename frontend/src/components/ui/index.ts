@@ -6,3 +6,4 @@ export { PageHeader } from './PageHeader';
 export { DataState, EmptyState } from './DataState';
 export { Grid } from './Grid';
 export { DataTable, type Column } from './DataTable';
+export { CostEstimate } from './CostEstimate';

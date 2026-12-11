@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, MessageSquareHeart, Pencil, Save, Send, Undo2, RotateCcw, Trash2 } from 'lucide-react';
-import { Card, StatusBadge, type BadgeTone } from '../../components/ui';
+import { Card, CostEstimate, StatusBadge, type BadgeTone } from '../../components/ui';
 import { formatInr } from '../../utils';
 import { ConstraintCheckList } from '../decision/ConstraintCheckList';
 import { fmtDate } from '../decision/engine/time';
@@ -64,7 +64,7 @@ export function DraftDetail({ draft, role, inputs }: { draft: Draft; role: strin
           <div><dt>Customer segment</dt><dd>{draft.segment}</dd></div>
           <div><dt>Channels</dt><dd>{draft.channels.join(', ')}</dd></div>
           <div><dt>Estimated audience</dt><dd>{draft.audience.toLocaleString('en-IN')} members</dd></div>
-          <div><dt>Estimated cost</dt><dd>{formatInr(draft.costInr)} <span className={styles.muted}>({formatInr(draft.costLowInr)} to {formatInr(draft.costHighInr)})</span></dd></div>
+          <div><dt>Estimated cost</dt><dd><CostEstimate variant="highlight">{formatInr(draft.costInr)}</CostEstimate> <span className={styles.muted}>({formatInr(draft.costLowInr)} to {formatInr(draft.costHighInr)})</span></dd></div>
           <div><dt>Approval level</dt><dd>{approver || 'n/a'}</dd></div>
           <div><dt>Planned window</dt><dd>{fmtDate(draft.playWindow.launchDate)} to {fmtDate(draft.playWindow.endDate)}</dd></div>
         </dl>

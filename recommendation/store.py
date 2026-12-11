@@ -79,13 +79,25 @@ class Store(Protocol):
 def history_entry(kind, review_id, snapshot, recorded_at, status=None, reviewer=None, reason=None, feedback=None):
     return {
         "kind": kind, "review_id": review_id, "recorded_at": recorded_at,
-        "event_id": snapshot["event_id"], "trigger_id": snapshot["trigger_id"],
+        "event_id": snapshot["event_id"], "signal_name": snapshot.get("signal_name"),
+        "signal_description": snapshot.get("signal_description"),
+        "trigger_id": snapshot["trigger_id"],
         "action_id": snapshot["action_id"], "total_cost_inr": snapshot["total_cost_inr"],
+        "action_points": snapshot.get("action_points") or [],
+        "review_scope": snapshot.get("review_scope"), "action_role": snapshot.get("action_role"),
+        "action_group_id": snapshot.get("action_group_id"), "action_review_ids": snapshot.get("action_review_ids") or [],
         "status": status, "reviewer": reviewer, "reason": reason, "feedback": feedback,
     }
 
 
 # --------------------------------------------------------------------------- SQLite
+
+# Re-registering a pending review refreshes only its display costs (action_points); the rest of the
+# snapshot and every decided review are left as they were.
+UPSERT_REVIEW = """INSERT INTO recommendation_reviews (id, decision) VALUES (?, ?)
+    ON CONFLICT(id) DO UPDATE SET decision = json_set(recommendation_reviews.decision, '$.action_points',
+        json(COALESCE(json_extract(excluded.decision, '$.action_points'), '[]')))
+    WHERE recommendation_reviews.status = 'pending'"""
 
 
 class SqliteStore:
@@ -135,12 +147,11 @@ class SqliteStore:
     # reviews
     def register_review(self, review_id, snapshot):
         with closing(self._connect()) as connection, connection:
-            connection.execute("INSERT OR IGNORE INTO recommendation_reviews (id, decision) VALUES (?, ?)",
-                               (review_id, json.dumps(snapshot)))
+            connection.execute(UPSERT_REVIEW, (review_id, json.dumps(snapshot)))
 
     def register_reviews(self, reviews):
         with closing(self._connect()) as connection, connection:
-            connection.executemany("INSERT OR IGNORE INTO recommendation_reviews (id, decision) VALUES (?, ?)",
+            connection.executemany(UPSERT_REVIEW,
                                    [(review_id, json.dumps(snapshot)) for review_id, snapshot in reviews])
 
     @staticmethod

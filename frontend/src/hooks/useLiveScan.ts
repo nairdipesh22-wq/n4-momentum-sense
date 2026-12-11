@@ -77,5 +77,17 @@ export function useLiveScan() {
       document.removeEventListener('visibilitychange', check);
     };
   }, [refresh]);
-  return {state, refresh};
+
+  /** Reads the saved scan without starting a new one, so counts follow the latest scan. */
+  const refreshSaved = useCallback(async () => {
+    if (pending.current) return;
+    try {
+      const saved = await api<LiveScan>('/api/live-watch/latest');
+      latest.current = saved;
+      setState({status: 'ready', data: saved});
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 404)) return;
+    }
+  }, []);
+  return {state, refresh, refreshSaved};
 }

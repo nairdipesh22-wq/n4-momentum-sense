@@ -1,10 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Card, PageHeader, StatusBadge } from '../components/ui';
 import { useAsync } from '../hooks';
 import { liveScanTime, useLiveScan } from '../hooks/useLiveScan';
-import { api, currentReplay, defaultDay, replayInput, type Comparison, type CulturalCalendar, type Event, type Finding, type ManualSignal, type TrendingSnapshot } from '../services/nxt24';
-import { ActionPreviews, EventDetails, errorText, field, ist, money, Options, ReviewPanel } from './ConnectedDecision';
+import { useDataService } from '../services';
+import { api, currentReplay, defaultDay, refreshLatestReplay, type Comparison, type CulturalCalendar, type Event, type Finding, type ManualSignal, type TrendingSnapshot } from '../services/nxt24';
+import { ActionPreviews, ActionReviewSequence, EventDetails, errorText, ist, money, Options } from './ConnectedDecision';
 import s from './Connected.module.css';
 
 const signalCollator = new Intl.Collator('en-IN', {sensitivity: 'base', numeric: true});
@@ -51,13 +52,13 @@ function DiscountedVariants({variants}: {variants: NonNullable<NonNullable<Findi
   </details>;
 }
 
-function MonitoringReview({id, source}: {id: string; source: 'live-watch' | 'manual-signals' | 'trending' | 'cultural-events'}) {
+function MonitoringReview({id, source, audience}: {id: string; source: 'live-watch' | 'manual-signals' | 'trending' | 'cultural-events'; audience?: number}) {
   const review = useAsync(() => api<{review_id: string}>(
-    '/api/' + source + '/' + encodeURIComponent(id) + '/review', undefined, 'POST',
-  ), [id, source]);
+    '/api/' + source + '/' + encodeURIComponent(id) + '/review' + (audience ? '?audience=' + audience : ''), undefined, 'POST',
+  ), [id, source, audience]);
   if (review.status === 'loading') return <p role="status">Loading review…</p>;
   if (review.status === 'error') return <p role="alert">{review.error.message}</p>;
-  return <ReviewPanel id={review.data.review_id} monitoringOnly decisionFooter />;
+  return <ActionReviewSequence key={review.data.review_id + ':' + (audience ?? 1000)} id={review.data.review_id} monitoringOnly decisionFooter />;
 }
 
 export function LiveWatchPage() {
@@ -134,7 +135,7 @@ export function LiveWatchPage() {
               {comparison.requirements.map(item => <p key={item}>{item}</p>)}
               {comparison.guardrails.map(item => <p key={item.id}>{item.id} · {item.rule}</p>)}
             </Card>}
-            <MonitoringReview id={finding.signal_id} source="live-watch" />
+            <MonitoringReview id={finding.signal_id} source="live-watch" audience={selected === finding.signal_id && comparison ? (comparison.action_items[0]?.estimated_audience ?? 1000) : 1000} />
           </div>}
         </details>
       </Card>
@@ -179,11 +180,10 @@ export function LiveWatchPage() {
       {([true, false] as const).map(matched => {
         const items = visible.filter(item => Boolean(item.trigger_mapping?.id) === matched);
         return <section key={String(matched)} className={s.signalGroup}>
-          <SignalGroupHeading title={matched ? 'Relevant' : 'No supported trigger'} count={items.length} />
+          <SignalGroupHeading title={matched ? 'Relevant' : 'Non Relevant'} count={items.length} />
           {items.length ? items.map(findingCard) : <p className={s.groupEmpty}>No findings in this group.</p>}
         </section>;
       })}
-      <Card title="Source scan results">{scan.sources.map((source,index) => <p key={index}>{source.brand} · {source.source} · {source.status} · {source.count ?? 0} findings</p>)}</Card>
     </>}
   </div>;
 }
@@ -251,7 +251,7 @@ export function TrendingPage() {
           .filter(item => Boolean(item.trigger_mapping?.id) === matched && (!triggerId || item.trigger_mapping?.id === triggerId))
           .sort((a,b) => newestFirst(a.published_at,b.published_at) || signalCollator.compare(a.title,b.title));
         return <section key={String(matched)} className={s.signalGroup}>
-          <SignalGroupHeading title={matched ? 'Relevant' : 'No supported trigger'} count={items.length} />
+          <SignalGroupHeading title={matched ? 'Relevant' : 'Non Relevant'} count={items.length} />
           {items.map(item => {
             const id = item.signal_id;
             const open = Boolean(id && id === targetId);
@@ -285,7 +285,7 @@ export function TrendingPage() {
                     <Card title="Conditional action estimates"><Options items={comparison.data.action_items} />
                       {comparison.data.requirements.map(requirement => <p key={requirement}>{requirement}</p>)}
                     </Card>}
-                  {id && <MonitoringReview key={id} id={id} source="trending" />}
+                  {id && <MonitoringReview key={id} id={id} source="trending" audience={comparison?.id === id && comparison.audience === audience ? audience : 1000} />}
                 </div>}
               </details></Card>
             </div>;
@@ -296,9 +296,39 @@ export function TrendingPage() {
   </div>;
 }
 
+/** Signal records (replay messages plus manual signals): the same total as the Overview's Custom Signal card.
+ *  Re-reads every 30 seconds and when the window regains focus; call refresh after a change. */
+function useSignalRecordCount() {
+  const service = useDataService();
+  const [total, setTotal] = useState<number>();
+  const [error, setError] = useState('');
+  const load = useCallback(async (fresh: boolean) => {
+    try {
+      if (fresh) await refreshLatestReplay();
+      const [replayFile, manual] = await Promise.all([
+        service.getSignals(),
+        api<{signals: ManualSignal[]}>('/api/manual-signals'),
+      ]);
+      setTotal(replayFile.signals.length + manual.signals.length);
+      setError('');
+    } catch (failure) {
+      setError(errorText(failure));
+    }
+  }, [service]);
+  useEffect(() => {
+    void load(false);
+    const refreshWhenVisible = () => { if (document.visibilityState === 'visible') void load(true); };
+    const timer = window.setInterval(refreshWhenVisible, 30000);
+    window.addEventListener('focus', refreshWhenVisible);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refreshWhenVisible); };
+  }, [load]);
+  return {total, error, refresh: () => load(true)};
+}
+
 export function ManualSignalsPage() {
   const [search, setSearch] = useSearchParams();
   const offerId = search.get('offer');
+  const counter = useSignalRecordCount();
   const replay = useAsync(currentReplay, []);
   const replayEvents = replay.status === 'ready' ? [...replay.data.events].sort((a,b) =>
     signalCollator.compare(a.brand,b.brand) || signalCollator.compare(replayTitle(a),replayTitle(b))) : [];
@@ -306,38 +336,30 @@ export function ManualSignalsPage() {
   useEffect(() => {
     if (replayEvent) document.getElementById('custom-offer-' + replayEvent.offer_id)?.scrollIntoView({block: 'start'});
   }, [replayEvent]);
-  const [signals,setSignals] = useState<ManualSignal[]>([]);
-  const [signal,setSignal] = useState<ManualSignal>();
   const [adding,setAdding] = useState(false);
-  const [busy,setBusy] = useState(true);
+  const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
-  const list = () => api<{signals: ManualSignal[]}>('/api/manual-signals').then(result => setSignals(result.signals));
-  useEffect(() => { void list().catch(error => setError(errorText(error))).finally(() => setBusy(false)); }, []);
+  const [notice,setNotice] = useState('');
   async function request(action: () => Promise<void>) {
-    setBusy(true); setError('');
+    setBusy(true); setError(''); setNotice('');
     try {await action();} catch (error) {setError(errorText(error));} finally {setBusy(false);}
   }
   function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
     void request(async () => {
-      setSignal(await api('/api/manual-signals', {...data, offer_start: data.offer_start || null, offer_end: data.offer_end || null}));
+      await api('/api/manual-signals', {...data, offer_start: data.offer_start || null, offer_end: data.offer_end || null});
+      await counter.refresh();
       setSearch({});
-      setAdding(false); await list();
-    });
-  }
-  function analyze(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); if (!signal) return;
-    const data = new FormData(e.currentTarget);
-    void request(async () => {
-      const analysis = await api<Event>('/api/manual-signals/' + encodeURIComponent(signal.signal_id) + '/analyze',
-        replayInput(field(data,'day'),Number(field(data,'audience'))));
-      setSignal({...signal,analysis}); await list();
+      setAdding(false);
+      setNotice('Signal saved.');
     });
   }
   return <div className={s.stack}>
     <PageHeader stage="Sense" title="Manual Signals" description="Save a source-backed observation or label it as simulated before analysis." actions={<button onClick={() => setAdding(!adding)} disabled={busy}>{adding ? 'Close form' : '+ Add signal'}</button>} />
     {error && <p role="alert">{error}</p>}
+    {notice && <p role="status">{notice}</p>}
+    {counter.error && <p role="alert">{counter.error}</p>}
     {adding && <Card className={s.signalFilters} title="Add a signal"><form className={s.form} onSubmit={save}>
       <label>Signal title<input name="title" required maxLength={160} /></label>
       <label>Signal type<select name="signal_type"><option value="competitor_offer">Competitor offer</option><option value="market_trend">Market trend</option><option value="scheduled_moment">Scheduled moment</option><option value="other">Other</option></select></label>
@@ -351,7 +373,7 @@ export function ManualSignalsPage() {
       <label>Markets (comma-separated)<input name="markets" maxLength={500} /></label><button disabled={busy}>Save signal</button>
     </form></Card>}
     <section className={s.signalGroup} aria-label="Custom Signals">
-      <SignalGroupHeading title="Custom Signals" count={replay.status === 'ready' ? replayEvents.length : undefined} />
+      <SignalGroupHeading title="Custom Signals" count={counter.total} />
       {replay.status === 'loading' && <p role="status">Loading custom signals…</p>}
       {replay.status === 'error' && <p role="alert">{replay.error.message}</p>}
       {replay.status === 'ready' && !replayEvents.length && <p>No offers in the latest replay.</p>}
@@ -364,7 +386,7 @@ export function ManualSignalsPage() {
               setSearch(open ? {} : {offer: event.offer_id});
             }}>
               <SignalHeading title={replayTitle(event)} detail={`${event.brand} · ${event.offer_id}`}
-                status={event.decision.trigger_id === 'UNMATCHED' ? 'No supported trigger' : event.decision.trigger_id} />
+                status={event.decision.trigger_id === 'UNMATCHED' ? 'Non Relevant' : event.decision.trigger_id} />
             </summary>
             {open && <div className={s.signalDetails}>
               <EventDetails event={event} decisionFooter />
@@ -373,41 +395,6 @@ export function ManualSignalsPage() {
         </Card>;
       })}
       {offerId && replay.status === 'ready' && !replayEvent && <p role="status">This offer is no longer in the latest replay.</p>}
-    </section>
-    <section className={s.signalGroup} aria-label="Saved manual signals">
-      <SignalGroupHeading title="Saved manual signals" count={signals.length} />
-      {!signals.length && <p>{busy ? 'Loading signals…' : 'No signals saved.'}</p>}
-      {[...signals].sort((a,b) => newestFirst(a.captured_at,b.captured_at) || signalCollator.compare(a.title,b.title)).map(item => {
-        const opened = signal?.signal_id === item.signal_id && !offerId ? signal : undefined;
-        return <Card key={item.signal_id} className={opened ? `${s.signalCard} ${s.highlightedFinding}` : s.signalCard}>
-          <details open={!!opened}>
-            <summary className={s.findingSummary} onClick={e => {
-              e.preventDefault();
-              if (busy) return;
-              if (opened) {setSignal(undefined); return;}
-              void request(async () => {
-                setSignal(await api('/api/manual-signals/' + encodeURIComponent(item.signal_id)));
-                setSearch({});
-              });
-            }}>
-              <SignalHeading title={item.title}
-                detail={item.provenance === 'source_backed' ? 'Source-backed' : 'Simulated'} status={item.analyzed ? 'Analyzed' : 'Saved'} />
-            </summary>
-            {opened && <div className={s.signalDetails}>
-              <section className={s.signalEvidence}><h3>Submitted evidence</h3><p>{opened.evidence_excerpt}</p>
-              {/^https?:\/\//i.test(opened.source_url) && <a href={opened.source_url} target="_blank" rel="noreferrer">Open evidence source</a>}
-              </section>
-              <form className={s.form} onSubmit={analyze}>
-                <label>Analysis date<input name="day" type="date" defaultValue={defaultDay} required /></label>
-                <label>Planning audience<input name="audience" type="number" min="1" max="1200000" defaultValue={1000} required /></label>
-                <button disabled={busy}>Analyze signal</button>
-              </form>
-              {opened.analysis ? <EventDetails event={opened.analysis} decisionFooter /> :
-                <MonitoringReview key={item.signal_id} id={item.signal_id} source="manual-signals" />}
-            </div>}
-          </details>
-        </Card>;
-      })}
     </section>
   </div>;
 }
@@ -432,14 +419,14 @@ export function CulturalPage() {
     card?.focus({preventScroll: true});
     card?.scrollIntoView({block: 'start'});
   }, [calendar, eventId]);
+  const events = (calendar?.events ?? []).filter(item => item.status !== 'restricted');
   const counts = new Map<string, number>();
-  for (const item of calendar?.events ?? []) {
+  for (const item of events) {
     if (item.trigger) counts.set(item.trigger.id, (counts.get(item.trigger.id) ?? 0) + 1);
   }
   const groups = [
-    {title: 'Relevant', items: calendar?.events.filter(item => item.trigger && item.status !== 'restricted' && (!triggerFilter || item.trigger.id === triggerFilter)) ?? []},
-    {title: 'Restricted', items: calendar?.events.filter(item => item.status === 'restricted' && (!triggerFilter || item.trigger?.id === triggerFilter)) ?? []},
-    {title: 'No supported trigger', items: calendar?.events.filter(item => !item.trigger && item.status !== 'restricted' && !triggerFilter) ?? []},
+    {title: 'Relevant', items: events.filter(item => item.trigger && (!triggerFilter || item.trigger.id === triggerFilter))},
+    {title: 'Non Relevant', items: events.filter(item => !item.trigger && !triggerFilter)},
   ];
   return <div className={s.stack}>
     <PageHeader stage="Regional planning" title="Cultural Events" description="Review upcoming calendar moments, competitor evidence and conditional Roast Republic actions." actions={<button type="button" disabled={busy} onClick={() => void fetchCalendar(query)}>Refresh events</button>} />
@@ -457,7 +444,7 @@ export function CulturalPage() {
     </form></Card>
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">Loading calendar…</p>}
-    {calendar && <><p>{calendar.events.length} events · {calendar.scan_at ? 'Saved competitor scan ' + ist(calendar.scan_at) + ' IST' : 'No saved competitor scan'}</p>
+    {calendar && <><p>{events.length} events · {calendar.scan_at ? 'Saved competitor scan ' + ist(calendar.scan_at) + ' IST' : 'No saved competitor scan'}</p>
       <Card title="Cultural trigger ranking">
         <div className={s.form}>{[...counts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id,count]) =>
           <button type="button" key={id} aria-pressed={id === triggerFilter} onClick={() => {
@@ -465,7 +452,7 @@ export function CulturalPage() {
             setSearch({});
           }}>{id} · {count} events</button>)}</div>
       </Card>
-      {eventId && !calendar.events.some(item => item.id === eventId) && <p role="status">This event is outside the selected calendar filters.</p>}
+      {eventId && !events.some(item => item.id === eventId) && <p role="status">This event is outside the selected calendar filters.</p>}
       {groups.map(group => <section key={group.title} className={s.signalGroup}>
         <SignalGroupHeading title={group.title} count={group.items.length} />
         {[...group.items].sort((a,b) => a.start.localeCompare(b.start) || signalCollator.compare(a.name,b.name)).map(item => {
@@ -479,7 +466,7 @@ export function CulturalPage() {
                 <SignalHeading title={item.name} detail={item.start === item.end ?
                   formatEventDate.format(new Date(item.start)) :
                   formatEventDate.formatRange(new Date(item.start), new Date(item.end))}
-                  status={[item.trigger?.id ?? 'No supported trigger', item.status === 'restricted' ? 'Restricted' : 'Watch'].join(' · ')} />
+                  status={[item.trigger?.id ?? 'Non Relevant', item.status === 'restricted' ? 'Restricted' : 'Watch'].join(' · ')} />
               </summary>
               {open && <div className={s.signalDetails}>
                 <section className={s.signalEvidence}>
@@ -502,7 +489,7 @@ export function CulturalPage() {
                   <summary>Compare with Roast Republic</summary>
                   <Options items={item.action_items} />
                 </details>}
-                <MonitoringReview key={item.id} id={item.id} source="cultural-events" />
+                <MonitoringReview key={item.id} id={item.id} source="cultural-events" audience={Number(new URLSearchParams(query).get('audience')) || 1000} />
               </div>}
             </details></Card>
           </div>;

@@ -764,7 +764,7 @@ const requestedBrand=new URLSearchParams(window.location.search).get('live_brand
 let selectedLiveBrand=liveBrands.includes(requestedBrand)?requestedBrand:'All brands';
 
 function optionRole(role){
-  return role==='default'?'Default · ':role==='alternative'?'Alternative · ':'';
+  return role==='default'?'First action · ':role==='alternative'?'Second action · ':'';
 }
 
 function decisionPath(stages){
@@ -804,7 +804,7 @@ function actionPreview(items,{costs=false,link}={}){
   const maxCost=Math.max(1,...items.map(item=>item.total_cost_inr ?? item.total_inr ?? 0));
   for(const item of items){
     const row=node('li');
-    row.append(node('small',item.role==='default'?'Default action':'Alternative action'),
+    row.append(node('small',item.role==='default'?'First action':'Second action'),
       node('strong',`${item.action_id} · ${item.name}`));
     if(costs){
       const status={not_evaluated:'Not evaluated',needs_data:'Needs data',blocked:'Blocked',monitor:'Monitor'};

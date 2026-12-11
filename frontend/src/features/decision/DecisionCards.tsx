@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Card, StatusBadge, type BadgeTone } from '../../components/ui';
+import { Card, CostEstimate, StatusBadge, type BadgeTone } from '../../components/ui';
 import { formatInr } from '../../utils';
 import { CheckStatusBadge } from './ConstraintCheckList';
 import type { CandidateEvaluation, DecisionResult } from './engine';
@@ -94,7 +94,7 @@ export function CostCard({ c }: { c: CandidateEvaluation }) {
   const k = c.cost;
   return (
     <Card title="Estimated cost" subtitle="README cost model: fixed + audience × send/1000 + audience × participation × reward + media">
-      <p className={styles.big}>{formatInr(k.totalInr)}</p>
+      <p className={styles.big}><CostEstimate variant="highlight">{formatInr(k.totalInr)}</CostEstimate></p>
       <p className={styles.muted}>Range {formatInr(k.lowInr)} to {formatInr(k.highInr)}</p>
       <table className={styles.table}>
         <thead><tr><th>Component</th><th>Calculation</th><th className={styles.num}>Amount</th></tr></thead>

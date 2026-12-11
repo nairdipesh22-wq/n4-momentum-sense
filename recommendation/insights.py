@@ -4,6 +4,7 @@ import json
 import logging
 import os
 from collections import defaultdict
+from .display import action_role_label
 
 LOG = logging.getLogger("uvicorn.error").getChild("nxt24.insights")
 
@@ -17,7 +18,7 @@ def signal_summary(brand, rows, trigger, trigger_source, decision, action_items)
         mapping = f"{qualifier}: {trigger}."
     else:
         mapping = "No verified trigger was established." if trigger_source != "heuristic" else "No supported trigger was inferred."
-    options = ", ".join(f"{item['role']} {item['action_id']}" for item in action_items)
+    options = ", ".join(f"{action_role_label(item['role'])} {item['action_id']}" for item in action_items)
     action = "Monitor the offer." if decision["status"] == "monitor" else f"Recommend {decision['action_id']} for review."
     return {
         "headline": headline or f"{brand} offer evidence",

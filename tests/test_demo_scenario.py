@@ -43,6 +43,38 @@ class DemoScenarioTests(unittest.TestCase):
                              "SIMULATED/Starbucks India/SB01")
 
     @unittest.skipUnless((DATASET / "01 Company brief").is_dir(), "Challenge workbooks unavailable")
+    def test_action_responses_resume_and_do_not_approve_the_campaign(self):
+        with TemporaryDirectory() as directory, patch.dict(os.environ, {
+            "NXT24_DATASET_DIR": str(DATASET), "NXT24_RUN_DB": str(Path(directory) / "runs.sqlite3"),
+            "NXT24_STORE": "sqlite", "RECOMMENDATION_ENGINE": "local",
+        }):
+            client = TestClient(create_app())
+            parent = client.post("/api/demo/eligible-recommendation").json()["event"]["review_id"]
+            url = f"/api/reviews/{parent}/actions"
+            actions = client.post(url).json()["actions"]
+            self.assertEqual([(item["role"], item["action_id"]) for item in actions],
+                             [("default", "A06"), ("alternative", "A11")])
+            for item, outcome, comment in zip(actions, ("approved", "rejected"), ("Run small", "Too expensive")):
+                response = client.post(f"/api/reviews/{item['review_id']}/decision", json={
+                    "status": outcome, "reviewer": "Test reviewer", "reason": comment,
+                })
+                self.assertEqual(response.status_code, 200, response.text)
+            resumed = client.post(url).json()["actions"]
+            self.assertEqual([item["review_id"] for item in resumed], [item["review_id"] for item in actions])
+            self.assertEqual([item["status"] for item in resumed], ["approved", "rejected"])
+            self.assertEqual(client.get(f"/api/reviews/{parent}").json()["status"], "pending")
+            history = client.get("/api/decision-history").json()["entries"]
+            self.assertEqual({(item["action_id"], item["action_role"], item["reason"]) for item in history},
+                             {("A06", "default", "Run small"), ("A11", "alternative", "Too expensive")})
+            first_page = client.get("/api/decision-history?limit=1").json()
+            entry = first_page["entries"][0]
+            sibling = first_page["related_action_entries"][0]
+            self.assertEqual(entry["action_group_id"], sibling["action_group_id"])
+            self.assertEqual({entry["action_id"], sibling["action_id"]}, {"A06", "A11"})
+            self.assertTrue(entry["signal_description"])
+            self.assertEqual(sibling["signal_description"], entry["signal_description"])
+
+    @unittest.skipUnless((DATASET / "01 Company brief").is_dir(), "Challenge workbooks unavailable")
     def test_trending_headline_examples(self):
         sheets, _, _ = read_pack(DATASET)
         examples = [

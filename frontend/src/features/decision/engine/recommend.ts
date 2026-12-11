@@ -75,8 +75,8 @@ export function analyseOffer(offerId: string, data: DecisionData): DecisionResul
         kind: first ? 'recommend' : 'recommend_alternative',
         headline: `${pick.action.id} ${pick.action.name}`,
         reason: first
-          ? `${t!.id} ${t!.name} matches and its default action passes every hard check that can be evaluated.${pick.counts.manual ? ` ${pick.counts.manual} check${pick.counts.manual === 1 ? '' : 's'} still need a person.` : ''}`
-          : `The default action ${def.id} is blocked by ${candidates[0].blockingRules.join(', ')}. The trigger's alternative ${pick.action.id} passes.${pick.counts.manual ? ` ${pick.counts.manual} check${pick.counts.manual === 1 ? '' : 's'} still need a person.` : ''}`,
+          ? `${t!.id} ${t!.name} matches and its first action passes every hard check that can be evaluated.${pick.counts.manual ? ` ${pick.counts.manual} check${pick.counts.manual === 1 ? '' : 's'} still need a person.` : ''}`
+          : `The first action ${def.id} is blocked by ${candidates[0].blockingRules.join(', ')}. The trigger’s second action ${pick.action.id} passes.${pick.counts.manual ? ` ${pick.counts.manual} check${pick.counts.manual === 1 ? '' : 's'} still need a person.` : ''}`,
         reviewDate: null,
       };
     } else {

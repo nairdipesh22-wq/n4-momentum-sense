@@ -3,7 +3,7 @@ import { useId, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { AsyncState } from '../../hooks';
 import { liveScanTime } from '../../hooks/useLiveScan';
-import { demoMode, type CulturalCalendar, type LiveScan, type TrendingSnapshot } from '../../services/nxt24';
+import { demoMode, type CulturalCalendar, type LiveScan, type ManualSignal, type TrendingSnapshot } from '../../services/nxt24';
 import type { Offer } from '../../types';
 import styles from './Overview.module.css';
 
@@ -24,8 +24,11 @@ function HeadlineCard({ title, count, children, split = false, to, icon: Icon }:
   );
 }
 
-export function OverviewHeadlineCards({ offers, offersUnavailable, live, cultural, trending }: {
+export function OverviewHeadlineCards({ offers, manual, records, offersUnavailable, live, cultural, trending }: {
   offers?: Offer[];
+  manual?: ManualSignal[];
+  /** Signal records (messages), the same count as the Signal records tile. */
+  records?: number;
   offersUnavailable: boolean;
   live: AsyncState<LiveScan | null>;
   cultural: AsyncState<CulturalCalendar | null>;
@@ -34,11 +37,12 @@ export function OverviewHeadlineCards({ offers, offersUnavailable, live, cultura
   const trends = trending.status === 'ready' ? trending.data : null;
   const events = cultural.status === 'ready' ? cultural.data?.events ?? [] : undefined;
   const findings = live.status === 'ready' ? live.data?.findings ?? [] : undefined;
-  const brandCount = offers && findings ? offers.length + findings.length : undefined;
+  // Brand Signals = Custom Signal records + Live Watch findings, the same figures the two cards show.
+  const brandCount = records !== undefined && findings ? records + findings.length : undefined;
 
   return (
     <div className={styles.headlineGrid}>
-      <HeadlineCard title="Brand Signals" icon={Radar} count={brandCount} split>
+      <HeadlineCard title="Brand Signals" icon={Radar} count={brandCount} split to={demoMode ? '/signals' : '/live-watch'}>
         <section className={styles.headlineSource} aria-label="Live Watch findings">
           <h3>{demoMode ? 'Live Watch' : <Link to="/live-watch">Live Watch</Link>} <span>{findings?.length ?? '—'}</span></h3>
           <div className={styles.headlineBody} tabIndex={0} role="group" aria-label="Live findings list">
@@ -55,11 +59,14 @@ export function OverviewHeadlineCards({ offers, offersUnavailable, live, cultura
           </div>
         </section>
         <section className={styles.headlineSource} aria-label="Custom signals">
-          <h3>{demoMode ? 'Custom Signal' : <Link to="/manual-signals">Custom Signal</Link>} <span>{offers?.length ?? '—'}</span></h3>
+          <h3>{demoMode ? 'Custom Signal' : <Link to="/manual-signals">Custom Signal</Link>} <span>{records ?? '—'}</span></h3>
           <div className={styles.headlineBody} tabIndex={0} role="group" aria-label="Custom signals list">
-            {offers?.length ? <ul>{offers.map(offer => <li key={offer.id}>
+            {offers?.length || manual?.length ? <ul>
+              {manual?.map(item => <li key={item.signal_id}><Link to="/manual-signals">Manual · {item.title}</Link></li>)}
+              {offers?.map(offer => <li key={offer.id}>
               <Link to={demoMode ? `/signals/${encodeURIComponent(offer.id)}` : `/manual-signals?offer=${encodeURIComponent(offer.id)}`}>{offer.summary || offer.brandName}</Link>
-            </li>)}</ul> : <p role="status">{offers ? 'No signals in this replay.' :
+            </li>)}
+            </ul> : <p role="status">{offers ? 'No signals in this replay.' :
               offersUnavailable ? 'Signals unavailable.' : 'Loading signals…'}</p>}
           </div>
         </section>
