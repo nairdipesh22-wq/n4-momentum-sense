@@ -25,15 +25,28 @@ export async function api<T>(path: string, body?: unknown, method?: 'POST', sign
 }
 
 export interface Check { rule_id: string; reason: string }
+export interface ReturnBand { low: number; expected: number; high: number }
+/** Return on the estimated spend, computed by the backend from 3.3 Campaign_History (never by the model). */
+export interface ReturnEstimate {
+  status: 'estimated' | 'not_applicable'; reason?: string; past_plays: number; campaign_ids: string[];
+  margin_pct: number; break_even_revenue_per_cost: number | null; confidence?: 'low' | 'medium'; basis?: string;
+  revenue_per_cost?: ReturnBand; incremental_revenue_inr?: ReturnBand; incremental_margin_inr?: ReturnBand;
+  net_return_inr?: ReturnBand; roi_pct?: ReturnBand;
+}
+export interface Reasoning {
+  summary: string; reasoning: string; watch_next: string[]; return_summary?: string;
+  suggested_trigger_id: string | null; confidence: string; model: string | null; mode: 'ai';
+}
 export interface ActionItem {
   action_id: string; role: string; name: string; description: string; status: string;
   estimated_audience?: number; total_cost_inr: number; cost: Record<string, number>; kpi: string; checks: Check[];
+  return_estimate?: ReturnEstimate | null;
 }
 export interface Decision {
   event_id: string; trigger_id: string; action_id: string; status: 'monitor' | 'recommend';
   approval_status: string; required_approver?: string | null; total_cost_inr: number; justification: string; review_id?: string;
   checks: Check[]; rejected_candidates: {candidate_id: string; action_id: string; status: string; checks: Check[]}[];
-  next_review_at: string | null;
+  next_review_at: string | null; reasoning?: Reasoning | null;
 }
 export interface Evidence {
   id: string; channel: string; received_at: string; provenance: string; text: string;
@@ -45,6 +58,7 @@ export interface Event {
   brand: string; offer_id: string; window: string[]; metros: string[]; evidence: Evidence[];
   poster_ids: string[]; decision: Decision; action_items: ActionItem[]; review_id: string;
   trigger_source: string; trigger_basis?: string; insight?: {headline: string; summary: string};
+  reasoning?: Reasoning | null;
 }
 export interface Replay {
   run_id: string; as_of: string; events: Event[]; stages?: {stage: string; timestamp: string}[]; trigger_labels?: Record<string, string>;
@@ -55,7 +69,10 @@ export interface Feedback {
   clicks: number | null; conversions: number | null; comments: string; recorded_at: string;
 }
 export interface Review { review_id: string; status: string; reviewer: string | null; reason: string | null; feedback: Feedback[] }
-export interface ActionPoint {action_id: string; role: string; name: string; total_cost_inr: number}
+export interface ActionPoint {
+  action_id: string; role: string; name: string; total_cost_inr: number;
+  expected_roi_pct?: number; expected_net_return_inr?: number;
+}
 export interface HistoryEntry {
   kind: string; review_id: string; event_id: string; signal_name?: string | null; signal_description?: string | null; action_group_id?: string | null; action_id: string; trigger_id: string; status: string | null;
   total_cost_inr: number; action_points?: ActionPoint[]; review_scope?: string | null; action_role?: string | null; recorded_at: string; reviewer: string | null; reason: string | null; feedback: Feedback | null;
@@ -65,7 +82,7 @@ export interface Finding {
   text_kind: string; source_type: string;
   details?: {product_title?: string; variants?: {variant_title: string; listed_price: string; compare_at_price: string}[]};
   trigger_mapping?: {id: string | null; name?: string; basis: string; evidence_required?: string; verification_note?: string};
-  action_preview?: (Pick<ActionItem, 'action_id' | 'role' | 'name'> & Partial<Pick<ActionItem, 'cost' | 'estimated_audience'>>)[];
+  action_preview?: (Pick<ActionItem, 'action_id' | 'role' | 'name'> & Partial<Pick<ActionItem, 'cost' | 'estimated_audience' | 'return_estimate'>>)[];
 }
 export interface TrendingDay {
   day: string;

@@ -642,6 +642,9 @@ function signalInsight(insight){
 function reasoningNote(note){
   const block=node('div',null,'signal-insight ai-note');
   block.append(node('strong','AI analyst note'),node('p',note.summary),node('p',note.reasoning));
+  if(note.return_summary){
+    block.append(node('small','Return on investment'),node('p',note.return_summary));
+  }
   if(note.watch_next?.length){
     block.append(node('small','What would change this decision'));
     const list=node('ul');

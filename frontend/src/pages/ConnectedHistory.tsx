@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CostEstimate, PageHeader, StatusBadge } from '../components/ui';
 import { api, type HistoryEntry } from '../services/nxt24';
-import { actionRoleLabel, errorText, ist, money } from './ConnectedDecision';
+import { actionRoleLabel, errorText, ist, money, percent } from './ConnectedDecision';
 import s from './Connected.module.css';
 
 const PAGE_SIZE = 20;
@@ -44,7 +44,7 @@ function HistoryCard({entry, grouped = false}: {entry: HistoryEntry; grouped?: b
     {!isAction && !!entry.action_points?.length && <details className={s.historyOptions}>
       <summary>Action options</summary>
       <ul className={s.historyActions}>{entry.action_points.map(option =>
-        <li key={option.role + option.action_id}><small>{actionRoleLabel(option.role)}</small> {option.action_id} · {option.name} · <CostEstimate>{money(option.total_cost_inr)}</CostEstimate></li>)}</ul>
+        <li key={option.role + option.action_id}><small>{actionRoleLabel(option.role)}</small> {option.action_id} · {option.name} · <CostEstimate>{money(option.total_cost_inr)}</CostEstimate>{option.expected_roi_pct != null && <> · expected ROI {percent(option.expected_roi_pct)}</>}</li>)}</ul>
     </details>}
     {entry.reason && <blockquote className={s.historyComment}><strong>Comment</strong><p>{entry.reason}</p></blockquote>}
     {entry.feedback && <blockquote className={s.historyComment}>

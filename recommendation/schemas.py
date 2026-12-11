@@ -42,6 +42,31 @@ class TriggerDefinition(BaseModel):
     condition_text: str = Field(default="", max_length=1000)
 
 
+class ReturnBand(BaseModel):
+    low: float
+    expected: float
+    high: float
+
+
+class ActionReturn(BaseModel):
+    """Return estimate for one action option, computed in code (playbook.estimate_return)."""
+    action_id: Identifier
+    role: ShortText = ""
+    name: ShortText = ""
+    option_status: ShortText = ""
+    total_cost_inr: Annotated[int, Field(ge=0)] = 0
+    return_status: Literal["estimated", "not_applicable"]
+    reason: ShortText = ""
+    past_plays: Annotated[int, Field(ge=0)] = 0
+    margin_pct: float | None = None
+    break_even_revenue_per_cost: float | None = None
+    confidence: Literal["low", "medium"] | None = None
+    revenue_per_cost: ReturnBand | None = None
+    incremental_revenue_inr: ReturnBand | None = None
+    net_return_inr: ReturnBand | None = None
+    roi_pct: ReturnBand | None = None
+
+
 class RecommendationInput(BaseModel):
     event_id: Identifier
     trigger_id: Identifier
@@ -56,6 +81,7 @@ class RecommendationInput(BaseModel):
     trigger_name: ShortText = ""
     signals: list[SignalEvidence] = Field(default_factory=list, max_length=40)
     trigger_catalog: list[TriggerDefinition] = Field(default_factory=list, max_length=80)
+    action_returns: list[ActionReturn] = Field(default_factory=list, max_length=10)
 
 
 class RejectedCandidate(BaseModel):
@@ -71,6 +97,7 @@ class OfferReasoningOutput(BaseModel):
     watch_next: list[str]
     suggested_trigger_id: str | None
     suggested_trigger_conditions: list[dict[str, Any]]
+    return_summary: str = ""
     confidence: Literal["low", "medium", "high"]
     model: str | None
     mode: Literal["ai"]
