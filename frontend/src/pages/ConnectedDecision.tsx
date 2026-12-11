@@ -2,7 +2,7 @@ import { ArrowUpRight, Check, ClipboardCheck, FlaskConical, Info, ImageOff, X } 
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card, CostEstimate, PageHeader, StatusBadge } from '../components/ui';
-import { api, backendUrl, currentReplay, defaultDay, rerun, type ActionItem, type ActionPoint, type Event, type Finding, type Replay, type Review } from '../services/nxt24';
+import { api, backendUrl, currentReplay, defaultDay, rerun, type ActionItem, type ActionPoint, type Event, type Finding, type Reasoning, type Replay, type Review, type ReturnEstimate } from '../services/nxt24';
 import s from './Connected.module.css';
 import { useAsync } from '../hooks';
 import studio from './DecisionStudioPage.module.css';
@@ -30,6 +30,44 @@ export function ActionEstimate({item}: {item: ActionPreview}) {
   </span>;
 }
 
+export const percent = (value: number) => (value > 0 ? '+' : '') + value.toLocaleString('en-IN', {maximumFractionDigits: 1}) + '%';
+export const signedMoney = (amount: number) => (amount < 0 ? '-' : '') + money(Math.abs(amount));
+
+/** Expected return on the estimated spend. Figures come from past campaigns, computed by the backend. */
+export function ActionReturn({estimate, compact = false}: {estimate?: ReturnEstimate | null; compact?: boolean}) {
+  if (!estimate) return null;
+  if (estimate.status !== 'estimated' || !estimate.roi_pct || !estimate.net_return_inr || !estimate.revenue_per_cost) {
+    return <p className={s.returnEstimate}><span className={s.returnLabel}>Return estimate</span> <span className={s.muted}>{estimate.reason}</span></p>;
+  }
+  const {roi_pct: roi, net_return_inr: net, revenue_per_cost: ratio} = estimate;
+  const tone = roi.expected >= 0 ? 'ok' : 'risk';
+  if (compact) return <span className={s.inlineEstimate}>
+    Expected return <StatusBadge tone={tone}>ROI {percent(roi.expected)}</StatusBadge> {signedMoney(net.expected)} net
+  </span>;
+  return <div className={s.returnEstimate}>
+    <p><span className={s.returnLabel}>Return estimate</span> <StatusBadge tone={tone}>ROI {percent(roi.expected)}</StatusBadge>{' '}
+      <strong>{signedMoney(net.expected)}</strong> expected net return
+    </p>
+    <dl className={s.costBreakdown}>
+      <div><dt>ROI range (25th to 75th percentile)</dt><dd>{percent(roi.low)} to {percent(roi.high)}</dd></div>
+      <div><dt>Revenue per ₹1 spent</dt><dd>₹{ratio.expected.toFixed(2)} (break-even ₹{estimate.break_even_revenue_per_cost?.toFixed(2)})</dd></div>
+      {estimate.incremental_revenue_inr && <div><dt>Incremental revenue</dt><dd>{money(estimate.incremental_revenue_inr.expected)}</dd></div>}
+      <div><dt>Evidence</dt><dd>{estimate.past_plays} past play{estimate.past_plays === 1 ? '' : 's'} · {estimate.confidence} confidence</dd></div>
+    </dl>
+    {estimate.basis && <small className={s.muted}>{estimate.basis}</small>}
+  </div>;
+}
+
+/** The model's short return-on-investment summary, written after the analysis from the figures above. */
+export function ReturnSummary({note}: {note?: Reasoning | null}) {
+  if (!note?.return_summary) return null;
+  return <section className={s.returnSummary} aria-label="Return on investment summary">
+    <h3>Return on investment</h3>
+    <p>{note.return_summary}</p>
+    <small className={s.muted}>AI summary{note.model ? ' · ' + note.model : ''} · figures computed from past campaigns</small>
+  </section>;
+}
+
 export function ActionPreviews({items}: {items?: ActionPreview[]}) {
   if (!items?.length) return null;
   const audience = items[0].estimated_audience;
@@ -39,6 +77,7 @@ export function ActionPreviews({items}: {items?: ActionPreview[]}) {
     <ul>{items.map(item => <li key={actionRoleLabel(item.role)}>
       <span><small>{actionRoleLabel(item.role)}</small><strong>{item.action_id} · {item.name}</strong></span>
       <ActionEstimate item={item} />
+      <ActionReturn estimate={item.return_estimate} compact />
     </li>)}</ul>
   </section>;
 }
@@ -55,6 +94,7 @@ export function Options({items}: {items: ActionItem[]}) {
     {item.description && <p>{item.description}</p>}
     <dl className={s.costBreakdown}>{Object.entries(item.cost ?? {}).filter(([name, value]) => name !== 'media' || value > 0).map(([name, value]) =>
       <div key={name}><dt>{costLabels[name] ?? name}</dt><dd>{money(value)}</dd></div>)}</dl>
+    <ActionReturn estimate={item.return_estimate} />
     {item.checks?.map((check, index) => <p key={index}>{check.rule_id} · {check.reason}</p>)}
   </article>)}</div>;
 }
@@ -240,6 +280,7 @@ function EvidencePoster({id}: {id: string}) {
 
 export function EventDetails({event, decisionFooter = false}: {event: Event; decisionFooter?: boolean}) {
   const { decision } = event;
+  const note = event.reasoning ?? decision.reasoning;
   return <div className={s.stack}>
     <Card className={s.decisionSummary} title={event.brand + ' · ' + event.offer_id}
       action={<StatusBadge tone={decision.status === 'recommend' ? 'ok' : 'warn'}>{decision.action_id} · {decision.status === 'recommend' ? 'Recommend' : 'Monitor'}</StatusBadge>}>
@@ -254,6 +295,7 @@ export function EventDetails({event, decisionFooter = false}: {event: Event; dec
       {decision.next_review_at && <p>Next review {ist(decision.next_review_at)} IST</p>}
       {event.insight?.summary && <p>{event.insight.summary}</p>}
       {decision.checks.map((check, index) => <p key={index}>{check.rule_id} · {check.reason}</p>)}
+      <ReturnSummary note={note} />
     </Card>
     <Card title="Roast Republic action options"><Options items={event.action_items} /></Card>
     <Card title="Source evidence" subtitle={[event.window.join(' to '),event.metros.join(', ')].filter(Boolean).join(' · ')}>

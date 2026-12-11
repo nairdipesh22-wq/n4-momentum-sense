@@ -22,7 +22,7 @@ from .insights import signal_summary
 from .reviews import review_snapshot
 from .display import replay_signal_description, replay_signal_name
 from .store import as_store
-from .playbook import action_item, action_points, estimate, resolve_playbook
+from .playbook import action_item, action_points, estimate, resolve_playbook, return_context
 
 IST = ZoneInfo("Asia/Kolkata")
 log = logging.getLogger("uvicorn.error").getChild("nxt24")
@@ -250,7 +250,8 @@ def evaluate_event(brand, offer_id, observations, as_of, sheets, graph, audience
                            "title": item.get("title"), "text": item["text"] or ""} for item in rows],
               "trigger_catalog": [{"trigger_id": row["trigger_id"], "name": row["name"],
                                    "condition_text": row["condition_text"]}
-                                  for row in sheets["brand", "4.2 Triggers"]]}
+                                  for row in sheets["brand", "4.2 Triggers"]],
+              "action_returns": [context for item in items if (context := return_context(item))]}
     decision = graph.invoke({"recommendation_input": packet})["recommendation"]
     if rationale:
         decision["justification"] = " ".join(rationale)

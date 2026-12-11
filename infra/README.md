@@ -149,6 +149,9 @@ runtime. The note contains:
 - **summary**: about 40 words on what the competitor is offering, to whom, where and when.
 - **reasoning**: about 40 words explaining the engine's decision, naming the rule IDs behind it.
 - **watch_next**: up to three items that would change the decision.
+- **return_summary**: about 45 words on return on investment, quoting only the figures the code
+  computed (see "Return on investment" below): expected ROI, net return, revenue per rupee and
+  how many past plays it rests on, and whether that beats break-even.
 - **suggested trigger**: for `UNMATCHED` offers only. Claude splits a catalog trigger's
   `condition_text` into its conditions and marks each one met or not met. The suggestion is kept
   only if it names a catalog trigger and every condition is met. It is labelled unverified and
@@ -173,6 +176,24 @@ fails, times out or refuses, the decision is returned without a note.
   prices. Notes are cached in the run database by packet, engine and prompt version, so
   repeating a replay is instant and free. Bump `PROMPT_VERSION` in `reasoning.py` whenever
   the prompt changes.
+
+## Return on investment
+
+Every action option carries a `return_estimate` next to its cost estimate
+(`recommendation/playbook.py`, `estimate_return`). It is computed in code from the workbook:
+
+- **Revenue per ₹1 spent**: the 25th, 50th and 75th percentile of `revenue_per_cost_rupee` over the
+  action's past reactive plays in `3.3 Campaign_History`.
+- **Incremental revenue** = estimated spend x revenue per ₹1; **incremental margin** = revenue x the
+  ROI margin from `2.6 Economics` (30%); **net return** = margin - spend; **ROI %** = net / spend.
+- At a 30% margin an action breaks even at ₹3.33 of revenue per ₹1, so many defensive plays show a
+  negative direct return; that is reported, not hidden.
+- No estimate (with the reason) when the action has no spend (A00, A17), no past plays (A16), or
+  past plays measured on a non-revenue KPI (A13).
+
+The figures go to the reasoning step as `action_returns`, and Claude writes `return_summary` from them
+automatically after each analysis (replay, manual signals, the eligible demo). Review History keeps
+each option's expected ROI. Changing the prompt bumps `PROMPT_VERSION`, so cached notes regenerate.
 
 ## App state: DynamoDB + S3
 

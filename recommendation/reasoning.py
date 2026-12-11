@@ -26,7 +26,7 @@ Reasoner = Callable[[dict[str, Any]], Mapping[str, Any]]
 DEFAULT_REASONING_MODEL_ID = "us.anthropic.claude-sonnet-5-5"
 FALLBACK_MODEL_ID = "us.anthropic.claude-sonnet-5"
 # Bump when SYSTEM_PROMPT or OfferReasoning changes so cached notes are regenerated.
-PROMPT_VERSION = "5"
+PROMPT_VERSION = "6"
 
 SYSTEM_PROMPT = """You are a competitive-intelligence analyst for Roast Republic, an Indian coffee chain, \
 writing for its loyalty marketing team.
@@ -47,6 +47,15 @@ its condition_text into the separate conditions it states, and mark each one met
 the messages. List only conditions written in condition_text; do not add conditions of your own, \
 such as participation or verification requirements. Use an ID from the catalog \
 below and nothing else. Return null when no catalog trigger is close.
+- return_summary: at most two sentences and about 45 words on return on investment, using only \
+action_returns. Cover the chosen action, or the best-returning option when the engine chose A00: \
+its expected ROI %, expected net return and revenue per rupee, and how many past plays it rests on. \
+Say plainly when the expected revenue per rupee is below break_even_revenue_per_cost (the action \
+loses money on direct margin; it may still protect share) and when the evidence is thin (low \
+confidence). When there are no action options, say in one short sentence that no playbook action \
+applies, so there is no return to estimate; when options exist but none has an estimate, give the \
+stated reason. Quote figures exactly as given; do not calculate new ones. Write money as ₹63,350 and \
+losses as -₹25,530. Write for marketers: never mention input field names.
 - confidence: how well the messages support the summary.
 
 Use only facts in the input. Do not invent costs, dates, audiences, markets or rule outcomes. \
@@ -72,6 +81,7 @@ class OfferReasoning(BaseModel):
     reasoning: str = Field(max_length=900)
     watch_next: list[str] = Field(default_factory=list, max_length=3)
     suggested_trigger: TriggerSuggestion | None = None
+    return_summary: str = Field(max_length=700)
     confidence: Literal["low", "medium", "high"]
 
 
@@ -93,6 +103,8 @@ def reasoning_context(packet: Mapping[str, Any], decision: Mapping[str, Any]) ->
             "justification", "checks",
         )},
         "rejected_candidates": decision.get("rejected_candidates", []),
+        # Return estimates per action option, computed in code from 3.3 Campaign_History.
+        "action_returns": packet.get("action_returns", []),
         "trigger_catalog": packet.get("trigger_catalog", []),
     }
 
@@ -112,6 +124,7 @@ def clean_reasoning(raw: Mapping[str, Any], context: Mapping[str, Any]) -> dict[
     note["suggested_trigger_id"] = suggestion["trigger_id"] if keep else None
     note["suggested_trigger_conditions"] = suggestion["conditions"] if keep else []
     note["watch_next"] = [item.strip() for item in note["watch_next"] if item.strip()]
+    note["return_summary"] = note["return_summary"].strip()
     return note
 
 

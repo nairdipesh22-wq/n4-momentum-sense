@@ -28,6 +28,7 @@ DATASET = Path(os.getenv("NXT24_DATASET_DIR", Path.home() / "Downloads" / "OneDr
 def note(**overrides):
     return {"summary": "CCD runs 2X Beans on 19-20 Dec.", "reasoning": "R29 and R30 block both actions.",
             "watch_next": ["Audience overlap", " "], "suggested_trigger": None,
+            "return_summary": " A06 returns -40.3% on ₹63,350 from 5 past plays. ",
             "confidence": "high", "model": "fake-model", **overrides}
 
 
@@ -44,6 +45,7 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(result["reasoning"]["mode"], "ai")
         self.assertEqual(result["reasoning"]["model"], "fake-model")
         self.assertEqual(result["reasoning"]["watch_next"], ["Audience overlap"])
+        self.assertEqual(result["reasoning"]["return_summary"], "A06 returns -40.3% on ₹63,350 from 5 past plays.")
 
     def test_reasoner_sees_signals_and_decision(self):
         seen = {}
@@ -52,6 +54,12 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(seen["competitor_messages"], [{"id": "S1", "text": "2X Beans"}])
         self.assertEqual(seen["decision"]["action_id"], "A00")
         self.assertEqual(seen["trigger_catalog"], CATALOG)
+        self.assertEqual(seen["action_returns"], [])
+
+    def test_note_without_a_return_summary_is_rejected(self):
+        decision = decide(PACKET)
+        raw = {key: value for key, value in note().items() if key != "return_summary"}
+        self.assertEqual(explain(PACKET, decision, lambda context: dict(raw)), decision)
 
     def test_failure_leaves_decision_unchanged(self):
         decision = decide(PACKET)
@@ -93,10 +101,17 @@ class ExplainTests(unittest.TestCase):
         self.assertNotIn("reasoning", snapshot)
 
     def test_agentcore_returns_note(self):
-        client = TestClient(create_agentcore_app(reasoner=lambda context: note()))
-        body = client.post("/invocations", json={**PACKET, "signals": [{"id": "S1", "text": "x"}]}).json()
+        seen = {}
+        client = TestClient(create_agentcore_app(reasoner=lambda context: seen.update(context) or note()))
+        returns = [{"action_id": "A06", "return_status": "estimated", "total_cost_inr": 63350, "past_plays": 5,
+                    "roi_pct": {"low": -72.1, "expected": -40.3, "high": -38.8}},
+                   {"action_id": "A00", "return_status": "not_applicable", "reason": "No spend."}]
+        body = client.post("/invocations", json={**PACKET, "signals": [{"id": "S1", "text": "x"}],
+                                                 "action_returns": returns}).json()
         self.assertEqual(body["action_id"], "A00")
         self.assertEqual(body["reasoning"]["summary"], "CCD runs 2X Beans on 19-20 Dec.")
+        self.assertTrue(body["reasoning"]["return_summary"].startswith("A06 returns"))
+        self.assertEqual(seen["action_returns"][0]["roi_pct"]["expected"], -40.3)
 
 
 class CacheTests(unittest.TestCase):
@@ -156,6 +171,13 @@ class ReplayReasoningTests(unittest.TestCase):
         self.assertTrue(all(event["decision"]["action_id"] == "A00" for event in events))
         self.assertTrue(all(context["competitor_messages"] for context in packets))
         self.assertTrue(all(len(context["trigger_catalog"]) == 32 for context in packets))
+        # Every configured action reaches the model with its code-computed return facts.
+        for event in events:
+            context = next(c for c in packets if c["event_id"] == event["decision"]["event_id"])
+            self.assertEqual([r["action_id"] for r in context["action_returns"]],
+                             [item["action_id"] for item in event["action_items"]])
+            self.assertTrue(all(item["return_estimate"] for item in event["action_items"]))
+            self.assertTrue(event["reasoning"]["return_summary"])
         self.assertEqual([e["decision"] for e in cached["events"]], [e["decision"] for e in events])
         self.assertEqual([e["review_id"] for e in cached["events"]], [e["review_id"] for e in events])
 
